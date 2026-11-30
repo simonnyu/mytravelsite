@@ -2300,26 +2300,41 @@
             background: var(--emerald-soft);
             color: var(--emerald);
         }
+        .live-query-chip.x-live {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+        }
         .live-query-chip:active { transform: scale(0.95); }
 
-        /* 重點先出來：繁中維基結構化重點卡片 */
-        .wiki-brief {
+        /* 現地實戰檔案卡（OpenStreetMap 結構化屬性 ＋ Wikidata QID 直連，零模糊搜尋） */
+        .fact-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 13px;
-            padding: 11px 13px;
-            font-size: 0.81rem;
+            overflow: hidden;
+            font-size: 0.8rem;
             color: var(--text-secondary);
-            line-height: 1.62;
         }
-        .wiki-brief-head {
+        .fact-hero-img {
+            width: 100%;
+            max-height: 132px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--bg-card-alt);
+        }
+        .fact-body {
+            padding: 11px 13px;
+        }
+        .fact-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             margin-bottom: 6px;
         }
-        .wiki-type-pill {
+        .fact-type-pill {
             display: inline-flex;
             align-items: center;
             gap: 4px;
@@ -2331,12 +2346,70 @@
             color: var(--accent);
             white-space: nowrap;
         }
-        .wiki-tldr {
-            font-size: 0.85rem;
-            font-weight: 800;
+        .fact-desc {
+            font-size: 0.83rem;
+            font-weight: 700;
             color: var(--text-primary);
-            line-height: 1.48;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .fact-kv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px 10px;
+            padding: 7px 0;
+            border-top: 1px dashed var(--border-subtle);
+            border-bottom: 1px dashed var(--border-subtle);
+            margin-bottom: 8px;
+        }
+        .fact-kv {
+            min-width: 0;
+        }
+        .fact-kv.full {
+            grid-column: 1 / -1;
+        }
+        .fact-k {
+            font-size: 0.64rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            display: block;
+        }
+        .fact-v {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.38;
+            overflow-wrap: anywhere;
+        }
+        .fact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
             margin-bottom: 6px;
+        }
+        .fact-link-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 0.71rem;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .fact-link-pill:active { transform: scale(0.95); }
+        .fact-source-foot {
+            font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
         }
         .wiki-bullets {
             margin: 0 0 6px;
@@ -2346,26 +2419,80 @@
             line-height: 1.52;
         }
         .wiki-bullets li { margin-bottom: 2px; }
-        .wiki-details summary {
-            font-size: 0.71rem;
-            font-weight: 800;
-            color: var(--sky);
-            cursor: pointer;
-            user-select: none;
-            margin-top: 4px;
+
+        .sheet-seg-bar {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: 11px;
+            padding: 3px;
+            margin-bottom: 10px;
         }
-        .wiki-details p {
-            margin: 6px 0 0;
-            font-size: 0.77rem;
+        .sheet-seg-btn {
+            border: none;
+            background: transparent;
             color: var(--text-secondary);
-            line-height: 1.62;
-        }
-        .wiki-link {
-            font-size: 0.7rem;
+            font-size: 0.74rem;
             font-weight: 800;
-            color: var(--sky);
-            text-decoration: none;
+            padding: 6px 8px;
+            border-radius: 8px;
+            cursor: pointer;
             white-space: nowrap;
+        }
+        .sheet-seg-btn.active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+        }
+        .radar-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .radar-card {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 10px 11px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: transform 0.14s ease;
+        }
+        .radar-card:active { transform: scale(0.96); }
+        .radar-card-title {
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+        .radar-card-sub {
+            font-size: 0.67rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+        .radar-note {
+            font-size: 0.71rem;
+            color: var(--text-secondary);
+            background: var(--bg-card-alt);
+            border-radius: 9px;
+            padding: 7px 10px;
+            margin-bottom: 10px;
+            line-height: 1.48;
+        }
+        .rec-reason-pill {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--emerald);
+            background: var(--emerald-soft);
+            padding: 2px 7px;
+            border-radius: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         /* 探索推薦控制列 */
@@ -4687,7 +4814,7 @@
                 </div>
                 <div style="font-size: 0.76rem; color: var(--text-secondary); line-height: 1.52;">
                     ${gCfg.apiKey
-                        ? `金鑰僅存於此手機 <code>localStorage</code>（<code>${maskApiKey(gCfg.apiKey)}</code>），點擊任一行程或餐廳卡片時會自動結合即時氣象與周邊圖資進行適中模型重排與新景點探索。`
+                        ? `金鑰僅存於此手機 <code>localStorage</code>（<code>${maskApiKey(gCfg.apiKey)}</code>），已改為「手動點擊才觸發」，平時優先顯示本趟行程順路口袋名單，絕不自動消耗額度；需要時在「找周邊新店」手動點選即可。`
                         : `綁定您個人的 Gemini API Key（僅存於手機本機，不上傳雲端），即可在點擊卡片時啟用「自動適中模型」即時推薦與搜尋驗證。`}
                 </div>
             </div>`;
@@ -4999,9 +5126,10 @@
     let lastOpenDiscoveries = [];
 
     const RECOMMENDER_PROFILE_KEY = 'trip_micro_moment_profile_v1';
-    const WIKI_ZHTW_CACHE_KEY = 'trip_wiki_zhtw_cache_v2';
+    const PLACE_FACT_CACHE_KEY = 'trip_place_fact_cache_v3';
+    const WIKIDATA_CACHE_KEY = 'trip_wikidata_entity_cache_v1';
     const SPOT_WEATHER_CACHE_KEY = 'trip_spot_weather_cache_v1';
-    const OPEN_DISCOVERY_CACHE_KEY = 'trip_open_discovery_cache_v1';
+    const OPEN_DISCOVERY_CACHE_KEY = 'trip_open_discovery_cache_v4';
     const CUSTOM_SAVED_POIS_KEY = 'trip_custom_saved_pois_v1';
 
     const DEFAULT_TASTE_WEIGHTS = {
@@ -5018,7 +5146,8 @@
     };
 
     let userTasteProfile = { ...DEFAULT_TASTE_WEIGHTS };
-    let wikiZhtwCache = {};
+    let placeFactCache = {};
+    let wikidataEntityCache = {};
     let spotWeatherCache = {};
     let openDiscoveryCache = {};
     let customSavedPois = [];
@@ -5028,7 +5157,8 @@
         if (savedProfile && typeof savedProfile === 'object') {
             userTasteProfile = { ...DEFAULT_TASTE_WEIGHTS, ...savedProfile };
         }
-        wikiZhtwCache = JSON.parse(localStorage.getItem(WIKI_ZHTW_CACHE_KEY) || '{}') || {};
+        placeFactCache = JSON.parse(localStorage.getItem(PLACE_FACT_CACHE_KEY) || '{}') || {};
+        wikidataEntityCache = JSON.parse(localStorage.getItem(WIKIDATA_CACHE_KEY) || '{}') || {};
         spotWeatherCache = JSON.parse(localStorage.getItem(SPOT_WEATHER_CACHE_KEY) || '{}') || {};
         openDiscoveryCache = JSON.parse(localStorage.getItem(OPEN_DISCOVERY_CACHE_KEY) || '{}') || {};
         customSavedPois = JSON.parse(localStorage.getItem(CUSTOM_SAVED_POIS_KEY) || '[]') || [];
@@ -5046,7 +5176,7 @@
         if (/酒|精釀|酒館|酒吧|微醺|小酌|bar|pub|brewery|wine|cocktail|izakaya|biergarten/.test(s)) dims.push('酒吧小酌');
         if (/甜點|烘焙|麵包|蛋糕|蛋塔|可頌|冰淇淋|和菓子|年輪|菓子|伴手|bakery|pastry|dessert|gelato|patisserie|confectionery|ice_cream/.test(s)) dims.push('甜點伴手');
         if (/雨雪|雨天|室內|備案|indoor|rain/.test(s)) dims.push('雨雪備案');
-        return dims.length ? dims : ['建築美學'];
+        return dims;
     }
 
     function recordMicroMomentSignal(text, delta = 0.08, explicitCountry = null) {
@@ -5229,81 +5359,246 @@
         return { level, text: parts.join(' ｜ ') };
     }
 
-    /* 2. 精準座標對照（涵蓋日本與全球主要旅遊城市，並優先動態讀取行程座標） */
+    /* 2. 精準單點定位 ＋ 即時動態地理編碼引擎（絕不跨城錯置） */
+    const GEOCODE_CACHE_KEY = 'trip_geocode_cache_v1';
+    let geocodeCache = {};
+    try {
+        geocodeCache = JSON.parse(localStorage.getItem(GEOCODE_CACHE_KEY) || '{}') || {};
+    } catch (e) { geocodeCache = {}; }
+
+    function saveGeocodeCache() {
+        try { localStorage.setItem(GEOCODE_CACHE_KEY, JSON.stringify(geocodeCache)); } catch (e) {}
+    }
+
+    function parseCoordsString(str) {
+        if (!str) return null;
+        const parts = String(str).split(',').map(v => parseFloat(v.trim()));
+        if (parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+            return { lat: parts[0], lon: parts[1] };
+        }
+        return null;
+    }
+
+    /* 僅保留精確單一地標／市區核心（絕不把多個不同城市混綁在同一個座標） */
     const SPOT_COORDS_DB = [
-        { kw: ['牧野水杉', '水杉', 'namiki', 'pic-land'], lat: 35.4832, lon: 136.0405, label: '高島・牧野水杉大道', mode: 'bike', city: '高島' },
-        { kw: ['陽光海灘', '知內濱', '高木濱'], lat: 35.4628, lon: 136.0652, label: '高島・牧野陽光海灘', mode: 'bike', city: '高島' },
-        { kw: ['牧野站'], lat: 35.4694, lon: 136.0589, label: 'JR 牧野站', mode: 'bike', city: '高島' },
-        { kw: ['今津', 'imazu', '西友', '沃里斯'], lat: 35.3982, lon: 136.0342, label: '高島・近江今津', mode: 'bike', city: '高島' },
-        { kw: ['白鬚', 'shirahige', '鵜川', '萩之濱', '白鬚そば'], lat: 35.2741, lon: 136.0112, label: '高島・白鬚湖岸', mode: 'bike', city: '高島' },
-        { kw: ['水鳥'], lat: 35.3578, lon: 136.0485, label: '高島・新旭水鳥湖岸', mode: 'bike', city: '高島' },
-        { kw: ['針江'], lat: 35.3442, lon: 136.0458, label: '高島・針江生水之鄉', mode: 'bike', city: '高島' },
-        { kw: ['新旭'], lat: 35.3532, lon: 136.0345, label: 'JR 新旭站', mode: 'bike', city: '高島' },
-        { kw: ['玄宮園', '鳳翔台'], lat: 35.2788, lon: 136.2528, label: '彥根・玄宮園', mode: 'walk', city: '彦根' },
-        { kw: ['彥根', 'hikone', '夢京橋', '伽羅'], lat: 35.2764, lon: 136.2518, label: '彥根城區', mode: 'walk', city: '彦根' },
-        { kw: ['collina'], lat: 35.1618, lon: 136.0985, label: '近江八幡・La Collina', mode: 'bike', city: '近江八幡' },
-        { kw: ['長命寺'], lat: 35.1636, lon: 136.0642, label: '近江八幡・長命寺港', mode: 'bike', city: '近江八幡' },
-        { kw: ['八幡堀', '日牟禮', '千成亭', '尾賀', '毛利志滿', '近江八幡'], lat: 35.1422, lon: 136.0915, label: '近江八幡水鄉', mode: 'bike', city: '近江八幡' },
-        { kw: ['石山寺', '茶丈藤村'], lat: 34.9604, lon: 135.9056, label: '大津・石山寺', mode: 'walk', city: '大津' },
-        { kw: ['三井寺', '大津'], lat: 35.0133, lon: 135.8531, label: '大津・三井寺疏水', mode: 'walk', city: '大津' },
-        { kw: ['關西機場', 'kix', 'haruka'], lat: 34.4342, lon: 135.2440, label: '關西國際機場', mode: 'walk', city: '大阪' },
-        { kw: ['涉成園'], lat: 34.9912, lon: 135.7634, label: '京都・涉成園周邊', mode: 'walk', city: '京都' },
-        { kw: ['東本願寺'], lat: 34.9915, lon: 135.7586, label: '京都・東本願寺', mode: 'walk', city: '京都' },
-        { kw: ['開化堂', 'kaikado'], lat: 34.9888, lon: 135.7676, label: '京都・七條河原町', mode: 'walk', city: '京都' },
-        { kw: ['walden'], lat: 34.9942, lon: 135.7618, label: '京都・五條涉成園北', mode: 'walk', city: '京都' },
-        { kw: ['murmur'], lat: 34.9901, lon: 135.7654, label: '京都・七條高瀨川', mode: 'walk', city: '京都' },
-        { kw: ['kurasu'], lat: 34.9852, lon: 135.7548, label: '京都站西側', mode: 'walk', city: '京都' },
-        { kw: ['市比賣'], lat: 34.9945, lon: 135.7668, label: '京都・五條河原町', mode: 'walk', city: '京都' },
-        { kw: ['len'], lat: 34.9968, lon: 135.7685, label: '京都・五條河原町', mode: 'walk', city: '京都' },
-        { kw: ['before 9'], lat: 35.0085, lon: 135.7598, label: '京都・烏丸御池', mode: 'walk', city: '京都' },
-        { kw: ['goodman'], lat: 35.0005, lon: 135.7575, label: '京都・四條烏丸', mode: 'walk', city: '京都' },
-        { kw: ['弘', '第一旭', '御宿野乃', '京都站', '空中徑路', '京都'], lat: 34.9875, lon: 135.7605, label: '京都站・七條', mode: 'walk', city: '京都' },
-        { kw: ['東京', 'tokyo', '新宿', '銀座', '羽田', '成田', '橫濱', 'yokohama'], lat: 35.6812, lon: 139.7671, label: '東京灣區', mode: 'walk', city: '東京' },
-        { kw: ['札幌', 'sapporo', '北海道', '函館', '釧路'], lat: 43.0618, lon: 141.3545, label: '札幌・北海道', mode: 'walk', city: '札幌' },
-        { kw: ['高松', '松山', '四國', '道後', '今治'], lat: 34.3428, lon: 134.0466, label: '瀨戶內・四國', mode: 'walk', city: '高松' },
-        { kw: ['曼谷', 'bangkok', 'silom', 'sukhumvit', '羅勇', 'rayong'], lat: 13.7563, lon: 100.5018, label: '曼谷市區', mode: 'walk', city: 'Bangkok' },
-        { kw: ['布拉格', 'prague'], lat: 50.0755, lon: 14.4378, label: '布拉格舊城', mode: 'walk', city: 'Prague' },
-        { kw: ['布達佩斯', 'budapest'], lat: 47.4979, lon: 19.0402, label: '布達佩斯', mode: 'walk', city: 'Budapest' },
-        { kw: ['里斯本', 'lisbon'], lat: 38.7223, lon: -9.1393, label: '里斯本', mode: 'walk', city: 'Lisbon' },
-        { kw: ['波多', 'porto'], lat: 41.1579, lon: -8.6291, label: '波多', mode: 'walk', city: 'Porto' },
-        { kw: ['巴塞隆納', 'barcelona'], lat: 41.3874, lon: 2.1686, label: '巴塞隆納', mode: 'walk', city: 'Barcelona' },
-        { kw: ['馬德里', 'madrid'], lat: 40.4168, lon: -3.7038, label: '馬德里', mode: 'walk', city: 'Madrid' },
-        { kw: ['倫敦', 'london'], lat: 51.5074, lon: -0.1278, label: '倫敦市區', mode: 'walk', city: 'London' },
-        { kw: ['首爾', 'seoul', '濟州', 'jeju'], lat: 37.5665, lon: 126.9780, label: '首爾市區', mode: 'walk', city: 'Seoul' },
-        { kw: ['香港', 'hong kong', '東涌'], lat: 22.3193, lon: 114.1694, label: '香港', mode: 'walk', city: 'Hong Kong' },
-        { kw: ['新加坡', 'singapore', '馬六甲', 'melaka', '吉隆坡'], lat: 1.3521, lon: 103.8198, label: '星馬區域', mode: 'walk', city: 'Singapore' },
-        { kw: ['峇里', 'bali', '龍目', 'lombok'], lat: -8.6500, lon: 115.2167, label: '峇里・龍目島', mode: 'walk', city: 'Bali' },
-        { kw: ['台北', '台中', '高雄'], lat: 25.0330, lon: 121.5654, label: '台灣', mode: 'walk', city: '台北' }
+        { kw: ['橫濱格蘭洲際', 'intercontinental yokohama grand', '港未來', 'minatomirai'], lat: 35.4576, lon: 139.6372, label: '橫濱・港未來', mode: 'walk', city: '橫濱', precision: 'exact' },
+        { kw: ['橫濱紅磚倉庫', 'yokohama red brick'], lat: 35.4526, lon: 139.6429, label: '橫濱・紅磚倉庫', mode: 'walk', city: '橫濱', precision: 'exact' },
+        { kw: ['新橫濱', 'shin-yokohama'], lat: 35.5075, lon: 139.6176, label: '橫濱・新橫濱站', mode: 'walk', city: '橫濱', precision: 'exact' },
+        { kw: ['jal sky museum', '新整備場', 'shin-seibijo'], lat: 35.5415, lon: 139.7889, label: '羽田・新整備場 JAL', mode: 'walk', city: '東京', precision: 'exact' },
+        { kw: ['羽田機場', '羽田 t3', 'haneda'], lat: 35.5494, lon: 139.7798, label: '東京・羽田機場', mode: 'walk', city: '東京', precision: 'exact' },
+        { kw: ['濱離宮', 'hama-rikyu'], lat: 35.6596, lon: 139.7634, label: '東京・濱離宮庭園', mode: 'walk', city: '東京', precision: 'exact' },
+        { kw: ['銀座', 'ginza', '新橋', 'shimbashi'], lat: 35.6712, lon: 139.7649, label: '東京・銀座／新橋', mode: 'walk', city: '東京', precision: 'exact' },
+        { kw: ['犬山有樂苑英迪格', '犬山英迪格', 'indigo inuyama', '有樂苑', 'urakuen'], lat: 35.3888, lon: 136.9414, label: '愛知・犬山有樂苑', mode: 'walk', city: '犬山', precision: 'exact' },
+        { kw: ['犬山城下町', 'inuyama castle town'], lat: 35.3845, lon: 136.9395, label: '愛知・犬山城下町', mode: 'walk', city: '犬山', precision: 'exact' },
+        { kw: ['國寶犬山城', '犬山城', 'inuyama castle', '三光稻荷', 'sanko inari'], lat: 35.3883, lon: 136.9392, label: '愛知・犬山城', mode: 'walk', city: '犬山', precision: 'exact' },
+        { kw: ['犬山遊園'], lat: 35.3905, lon: 136.9470, label: '愛知・犬山遊園站', mode: 'walk', city: '犬山', precision: 'exact' },
+        { kw: ['media cosmos', '媒體宇宙', 'ぎふメディアコスモス'], lat: 35.4275, lon: 136.7599, label: '岐阜・Media Cosmos', mode: 'walk', city: '岐阜', precision: 'exact' },
+        { kw: ['伊奈波神社', 'inaba shrine'], lat: 35.4288, lon: 136.7712, label: '岐阜・伊奈波神社', mode: 'walk', city: '岐阜', precision: 'exact' },
+        { kw: ['正法寺', '岐阜大佛'], lat: 35.4326, lon: 136.7718, label: '岐阜・正法寺大佛', mode: 'walk', city: '岐阜', precision: 'exact' },
+        { kw: ['川原町', 'kawaramachi', 'kawaramachiya'], lat: 35.4359, lon: 136.7725, label: '岐阜・川原町老街', mode: 'walk', city: '岐阜', precision: 'exact' },
+        { kw: ['豐田產業技術紀念館', 'toyota commemorative museum', '榮生站'], lat: 35.1825, lon: 136.8763, label: '名古屋・豐田紀念館', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['則武之森', 'noritake garden'], lat: 35.1788, lon: 136.8825, label: '名古屋・則武之森', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['名古屋站', 'jr gate tower', '大名古屋', 'nagoya station'], lat: 35.1709, lon: 136.8815, label: '名古屋站', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['y.market brewing', 'y.market'], lat: 35.1726, lon: 136.8887, label: '名古屋・名站東側', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['安心お宿', 'anshin oyado'], lat: 35.1687, lon: 136.9065, label: '名古屋・榮區', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['綠洲 21', 'oasis 21', 'mirai tower'], lat: 35.1709, lon: 136.9094, label: '名古屋・綠洲 21', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['q.o.l. coffee', 'q.o.l.'], lat: 35.1753, lon: 136.9001, label: '名古屋・丸之內 Q.O.L.', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['本丸御殿', '名古屋城', 'honmaru palace', 'nagoya castle'], lat: 35.1856, lon: 136.8997, label: '名古屋城本丸御殿', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['四間道', 'shikemichi', '圓頓寺'], lat: 35.1754, lon: 136.8919, label: '名古屋・四間道古街', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['trunk coffee'], lat: 35.1756, lon: 136.9163, label: '名古屋・高岳 TRUNK', mode: 'walk', city: '名古屋', precision: 'exact' },
+        { kw: ['flight of dreams', '波音 787', '風之湯', 'kaze no yu', 'まるや本店', 'maruya honten', '中部國際機場', '中部機場', 'centrair'], lat: 34.8584, lon: 136.8054, label: '愛知・中部國際機場', mode: 'walk', city: '常滑', precision: 'exact' },
+        { kw: ['牧野水杉', '水杉', 'namiki', 'pic-land'], lat: 35.4832, lon: 136.0405, label: '高島・牧野水杉大道', mode: 'bike', city: '高島', precision: 'exact' },
+        { kw: ['今津', 'imazu', '西友'], lat: 35.3982, lon: 136.0342, label: '高島・近江今津', mode: 'bike', city: '高島', precision: 'exact' },
+        { kw: ['白鬚', 'shirahige'], lat: 35.2741, lon: 136.0112, label: '高島・白鬚湖岸', mode: 'bike', city: '高島', precision: 'exact' },
+        { kw: ['針江'], lat: 35.3442, lon: 136.0458, label: '高島・針江生水之鄉', mode: 'bike', city: '高島', precision: 'exact' },
+        { kw: ['玄宮園', '彥根', 'hikone'], lat: 35.2764, lon: 136.2518, label: '彥根城區', mode: 'walk', city: '彦根', precision: 'exact' },
+        { kw: ['collina'], lat: 35.1618, lon: 136.0985, label: '近江八幡・La Collina', mode: 'bike', city: '近江八幡', precision: 'exact' },
+        { kw: ['八幡堀', '日牟禮', '近江八幡'], lat: 35.1422, lon: 136.0915, label: '近江八幡水鄉', mode: 'bike', city: '近江八幡', precision: 'exact' },
+        { kw: ['石山寺'], lat: 34.9604, lon: 135.9056, label: '大津・石山寺', mode: 'walk', city: '大津', precision: 'exact' },
+        { kw: ['三井寺'], lat: 35.0133, lon: 135.8531, label: '大津・三井寺', mode: 'walk', city: '大津', precision: 'exact' },
+        { kw: ['關西機場', 'kix'], lat: 34.4342, lon: 135.2440, label: '關西國際機場', mode: 'walk', city: '大阪', precision: 'exact' },
+        { kw: ['涉成園', '東本願寺', '開化堂', 'kaikado', 'walden', 'murmur', 'kurasu', '京都站'], lat: 34.9888, lon: 135.7615, label: '京都站・七條', mode: 'walk', city: '京都', precision: 'exact' }
     ];
 
-    function resolveContextCoords(ctx) {
-        if (typeof ctx.lat === 'number' && typeof ctx.lon === 'number' && !isNaN(ctx.lat) && !isNaN(ctx.lon)) {
-            return { lat: ctx.lat, lon: ctx.lon, label: ctx.area || ctx.title || '現地座標', mode: ctx.mode || 'walk', city: ctx.area || '' };
-        }
-        const hay = `${ctx.title || ''} ${ctx.area || ''} ${ctx.kicker || ''}`.toLowerCase();
-        for (const entry of SPOT_COORDS_DB) {
-            if (entry.kw.some(k => hay.includes(k))) return entry;
-        }
+    function getDayBiasCoords(ctx) {
         const allDays = (globalData && globalData.itinerary) || [];
-        if (ctx.dayNum) {
+        if (ctx && ctx.dayNum) {
             const d = allDays.find(item => Number(item.day) === Number(ctx.dayNum));
-            if (d && d.coords) {
-                const [lat, lon] = String(d.coords).split(',').map(Number);
-                if (!isNaN(lat) && !isNaN(lon)) return { lat, lon, label: d.date || `Day ${d.day}`, mode: 'walk', city: '' };
+            const p = d && parseCoordsString(d.coords);
+            if (p) return { lat: p.lat, lon: p.lon, label: `Day ${d.day} 區域參考`, city: '' };
+        }
+        return null;
+    }
+
+    function resolveContextCoords(ctx) {
+        if (!ctx) return { lat: 35.6812, lon: 139.7671, label: '區域參考', mode: 'walk', city: '', precision: 'fallback' };
+
+        // 1. 最優先：該節點 / POI / 絕景本身明確提供的單點 lat/lon 或 coords
+        if (typeof ctx.lat === 'number' && typeof ctx.lon === 'number' && !isNaN(ctx.lat) && !isNaN(ctx.lon)) {
+            return {
+                lat: ctx.lat,
+                lon: ctx.lon,
+                label: ctx._resolvedLabel || ctx.area || ctx.title || '精準座標',
+                mode: ctx.mode || 'walk',
+                city: ctx._resolvedCity || ctx.area || '',
+                precision: 'exact'
+            };
+        }
+        const parsedSelf = parseCoordsString(ctx.coords);
+        if (parsedSelf) {
+            return {
+                lat: parsedSelf.lat,
+                lon: parsedSelf.lon,
+                label: ctx.area || ctx.title || '精準座標',
+                mode: ctx.mode || 'walk',
+                city: ctx.area || '',
+                precision: 'exact'
+            };
+        }
+
+        // 2. 查本機地理編碼快取（若先前已透過 Nominatim/Photon 精準定位過）
+        const mapQ = extractMapUrlQuery(ctx.mapUrl || ctx.map_url || '');
+        const cacheKey = (mapQ || `${ctx.title || ''} ${ctx.area || ''}`).trim().toLowerCase();
+        const cachedGeo = cacheKey && geocodeCache[cacheKey];
+        if (cachedGeo && cachedGeo.lat && cachedGeo.lon && (Date.now() - cachedGeo.ts < 30 * 24 * 60 * 60 * 1000)) {
+            return {
+                lat: cachedGeo.lat,
+                lon: cachedGeo.lon,
+                label: cachedGeo.label || ctx.area || ctx.title || '精準定位',
+                mode: ctx.mode || 'walk',
+                city: cachedGeo.city || ctx.area || '',
+                precision: 'exact'
+            };
+        }
+
+        // 3. 比對精確地標對照表（同時掃描 map_url 查詢詞、標題、地區，長詞優先匹配）
+        const hay = `${mapQ} ${ctx.title || ''} ${ctx.area || ''}`.toLowerCase();
+        for (const entry of SPOT_COORDS_DB) {
+            if (entry.kw.some(k => hay.includes(k))) return { ...entry };
+        }
+
+        // 4. 若當下尚無精準單點座標，先暫用當日 coords 標記為 area（後續由 resolveCoordsAsync 即時精準地理編碼覆蓋）
+        const dayBias = getDayBiasCoords(ctx);
+        if (dayBias) {
+            return { ...dayBias, mode: 'walk', precision: 'area' };
+        }
+
+        // 5. 探索分頁無 dayNum 時，僅嘗試依 area 名稱比對行程日，不亂抓第 1 天
+        const allDays = (globalData && globalData.itinerary) || [];
+        if (ctx.area) {
+            const areaTokens = String(ctx.area).split(/[・／/\s]+/).filter(t => t.length >= 2);
+            const matchedDay = allDays.find(d => {
+                const dText = `${d.title || ''} ${d.subtitle || ''}`;
+                return areaTokens.some(tok => dText.includes(tok));
+            });
+            const p = matchedDay && parseCoordsString(matchedDay.coords);
+            if (p) {
+                return { lat: p.lat, lon: p.lon, label: `${ctx.area}（待精準定位）`, mode: 'walk', city: ctx.area, precision: 'area' };
             }
         }
-        // 嘗試比對與該地點同區的行程日座標
-        const matchedDay = allDays.find(d => {
-            const dText = `${d.title || ''} ${d.subtitle || ''} ${(d.schedule || []).map(s => s.activity).join(' ')}`.toLowerCase();
-            return (ctx.area && dText.includes(String(ctx.area).toLowerCase())) || (ctx.title && dText.includes(String(ctx.title).toLowerCase()));
-        }) || allDays[0];
-        if (matchedDay && matchedDay.coords) {
-            const [lat, lon] = String(matchedDay.coords).split(',').map(Number);
-            if (!isNaN(lat) && !isNaN(lon)) {
-                return { lat, lon, label: ctx.area || matchedDay.title || `Day ${matchedDay.day}`, mode: 'walk', city: ctx.area || '' };
+        return { lat: 35.6812, lon: 139.7671, label: '待精準定位', mode: 'walk', city: ctx.area || '', precision: 'fallback' };
+    }
+
+    /* 動態即時地理編碼（Photon + Nominatim 雙備援）：徹底消除跨城錯置，全球適用 */
+    async function geocodePlaceAsync(queryStr, biasCoords = null) {
+        const cleanQ = String(queryStr || '').replace(/\s+/g, ' ').trim();
+        if (!cleanQ || cleanQ.length < 2) return null;
+        const cKey = cleanQ.toLowerCase();
+        const cached = geocodeCache[cKey];
+        if (cached && cached.lat && cached.lon && (Date.now() - cached.ts < 30 * 24 * 60 * 60 * 1000)) {
+            return cached;
+        }
+
+        // Source A: Photon (Komoot OpenStreetMap Geocoder - CORS friendly & fast)
+        try {
+            const biasParam = (biasCoords && typeof biasCoords.lat === 'number' && typeof biasCoords.lon === 'number')
+                ? `&lat=${biasCoords.lat.toFixed(4)}&lon=${biasCoords.lon.toFixed(4)}`
+                : '';
+            const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(cleanQ)}&limit=5${biasParam}`);
+            if (res.ok) {
+                const json = await res.json();
+                const feats = Array.isArray(json?.features) ? json.features : [];
+                if (feats.length) {
+                    const picked = feats[0];
+                    const coords = picked.geometry?.coordinates;
+                    const props = picked.properties || {};
+                    if (Array.isArray(coords) && coords.length >= 2) {
+                        const out = {
+                            ts: Date.now(),
+                            lat: Number(coords[1]),
+                            lon: Number(coords[0]),
+                            city: props.city || props.county || props.state || '',
+                            label: props.name ? `${props.city ? props.city + '・' : ''}${props.name}` : cleanQ
+                        };
+                        geocodeCache[cKey] = out;
+                        saveGeocodeCache();
+                        return out;
+                    }
+                }
+            }
+        } catch (e) {}
+
+        // Source B: Nominatim OpenStreetMap fallback
+        try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=3&accept-language=zh-TW,en&q=${encodeURIComponent(cleanQ)}`);
+            if (res.ok) {
+                const list = await res.json();
+                if (Array.isArray(list) && list.length) {
+                    const hit = list[0];
+                    const lat = parseFloat(hit.lat);
+                    const lon = parseFloat(hit.lon);
+                    if (!isNaN(lat) && !isNaN(lon)) {
+                        const shortLabel = String(hit.display_name || cleanQ).split(',').slice(0, 2).join('・').trim();
+                        const out = {
+                            ts: Date.now(),
+                            lat,
+                            lon,
+                            city: String(hit.display_name || '').split(',')[1]?.trim() || '',
+                            label: shortLabel || cleanQ
+                        };
+                        geocodeCache[cKey] = out;
+                        saveGeocodeCache();
+                        return out;
+                    }
+                }
+            }
+        } catch (e) {}
+
+        return null;
+    }
+
+    async function resolveCoordsAsync(ctx) {
+        const initial = resolveContextCoords(ctx);
+        if (initial.precision === 'exact') return initial;
+
+        const mapQ = extractMapUrlQuery(ctx.mapUrl || ctx.map_url || '');
+        const cleanEntities = extractSmartEntities(ctx);
+        const candidates = [];
+        if (mapQ) candidates.push(mapQ);
+        if (cleanEntities[0] && cleanEntities[0].local) {
+            const areaHint = ctx.area ? String(ctx.area).split(/[・／/]/)[0] : '';
+            candidates.push(`${cleanEntities[0].local} ${areaHint}`.trim());
+        }
+
+        const bias = getDayBiasCoords(ctx);
+        for (const q of [...new Set(candidates.filter(Boolean))]) {
+            const geo = await geocodePlaceAsync(q, bias);
+            if (geo && !isNaN(geo.lat) && !isNaN(geo.lon)) {
+                ctx.lat = geo.lat;
+                ctx.lon = geo.lon;
+                ctx._resolvedLabel = geo.label;
+                ctx._resolvedCity = geo.city;
+                return {
+                    lat: geo.lat,
+                    lon: geo.lon,
+                    label: geo.label,
+                    mode: initial.mode || 'walk',
+                    city: geo.city || initial.city || '',
+                    precision: 'exact'
+                };
             }
         }
-        return { lat: 25.0330, lon: 121.5654, label: '現地座標', mode: 'walk', city: '' };
+        return initial;
     }
 
     function calcHaversineMeters(lat1, lon1, lat2, lon2) {
@@ -5320,10 +5615,10 @@
         if (typeof meters !== 'number' || isNaN(meters) || meters <= 0) return '';
         const distLabel = meters >= 1000 ? `${(meters / 1000).toFixed(1)} km` : `${meters} m`;
         if (mode === 'bike' || meters > 1200) {
-            const mins = Math.max(2, Math.round(meters / 260)); // ~15.6 km/h 休閒騎行
+            const mins = Math.max(2, Math.round(meters / 260));
             return `${distLabel} · 單車約 ${mins} 分`;
         }
-        const mins = Math.max(1, Math.round(meters / 75)); // ~4.5 km/h 步行
+        const mins = Math.max(1, Math.round(meters / 75));
         return `${distLabel} · 步行約 ${mins} 分`;
     }
 
@@ -5354,29 +5649,28 @@
         return data;
     }
 
-    /* 3. 100% 繁體中文（zh-tw）維基百科即時檢索 ＋ 重點萃取引擎 */
-    const ZHTW_WIKI_MAP = [
-        { match: /白鬚神社/, query: '白鬚神社' },
-        { match: /水杉|メタセコイア/, query: '水杉' },
-        { match: /針江/, query: '針江生水之鄉' },
-        { match: /La Collina|たねや/, query: 'たねや' },
-        { match: /八幡堀/, query: '八幡堀' },
-        { match: /日牟禮/, query: '日牟禮八幡宮' },
-        { match: /長命寺/, query: '長命寺' },
-        { match: /玄宮園/, query: '玄宮園' },
-        { match: /彥根城/, query: '彥根城' },
-        { match: /東本願寺/, query: '東本願寺' },
-        { match: /涉成園/, query: '涉成園' },
-        { match: /開化堂|Kaikado/i, query: '開化堂' },
-        { match: /石山寺/, query: '石山寺' },
-        { match: /三井寺/, query: '園城寺' },
-        { match: /市比賣/, query: '市比賣神社' },
-        { match: /京都站|空中徑路/, query: '京都車站' },
-        { match: /關西機場|KIX/i, query: '關西國際機場' },
-        { match: /高瀨川/, query: '高瀨川 (京都府)' },
-        { match: /比良山/, query: '比良山地' },
-        { match: /琵琶湖/, query: '琵琶湖' }
-    ];
+    /* 3. 地標實景與實用基本資訊（嚴格過濾空泛英文與公廁雜訊，去工程術語） */
+    const NOMINATIM_UTILITY_BLACKLIST = new Set([
+        'toilets', 'bench', 'waste_basket', 'parking', 'bicycle_parking',
+        'vending_machine', 'atm', 'post_box', 'telephone', 'drinking_water',
+        'recycling', 'shelter', 'clock', 'fountain'
+    ]);
+
+    const GENERIC_EN_DESC_RE = /^(a\s+|an\s+|the\s+)?(facility|building|structure|complex|park|public park|garden|station|railway station|train station|tower|street|road|bridge|town|city|district|ward|quarter|statue|monument|place|area|location|site|landmark|commercial building|office building|skyscraper|hotel|river|canal)\b/i;
+
+    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 4500) {
+        const ctrl = new AbortController();
+        const tId = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+            const res = await fetch(url, { ...options, signal: ctrl.signal });
+            clearTimeout(tId);
+            if (!res.ok) return null;
+            return await res.json();
+        } catch (e) {
+            clearTimeout(tId);
+            return null;
+        }
+    }
 
     function classifyEntityBadge(title, text = '') {
         const s = `${title} ${text}`.toLowerCase();
@@ -5384,205 +5678,39 @@
         if (/酒吧|精釀|酒館|小酌|bar|pub|brewery|wine|cocktail|izakaya/.test(s)) return { icon: '🍺', label: '酒吧・精釀小酌', cls: 'rec-cat-bar', dim: '酒吧小酌' };
         if (/甜點|烘焙|麵包|蛋糕|蛋塔|冰淇淋|和菓子|年輪|菓子|麻糬|bakery|pastry|dessert|gelato|patisserie/.test(s)) return { icon: '🥐', label: '甜點・烘焙・伴手', cls: 'rec-cat-sweet', dim: '甜點伴手' };
         if (/餐|食|料理|燒肉|焼肉|牛|鰻|拉麵|蕎麥|そば|食堂|海鮮|bistro|tapas|warung|restaurant|dining/.test(s)) return { icon: '🍽️', label: '在地餐食・料理', cls: 'rec-cat-food', dim: '在地美食' };
-        if (/神社|神宮|八幡宮|大社|寺院|寺|教堂|大教堂|修道院|清真寺|遺址|shrine|temple|cathedral|church|basilica|mosque|monument/.test(s)) return { icon: '🏛️', label: '宗教聖地・歷史古蹟', cls: 'rec-cat-shrine', dim: '文化古蹟' };
-        if (/城|天守|美術館|博物館|紀念館|建築|老街|古城|町家|橋|塔|館|museum|castle|gallery|architecture|palace/.test(s)) return { icon: '🏛️', label: '建築・博物館・街區', cls: 'rec-cat-arch', dim: '建築美學' };
+        if (/神社|神宮|八幡宮|大社|寺院|寺|教堂|大教堂|修道院|清真寺|遺址|shrine|temple|cathedral|church|basilica|mosque|monument/.test(s)) return { icon: '⛩️', label: '宗教聖地・古蹟', cls: 'rec-cat-shrine', dim: '文化古蹟' };
+        if (/城|天守|美術館|博物館|紀念館|圖書館|媒體宇宙|建築|老街|古城|町家|橋|塔|館|茶室|museum|castle|gallery|library|architecture|palace/.test(s)) return { icon: '🏛️', label: '建築・博物館・街區', cls: 'rec-cat-arch', dim: '建築美學' };
         if (/庭園|公園|展望|海灘|湖|濕地|林蔭|大道|瀑布|峽谷|冰川|火山|garden|park|viewpoint|beach|cliff|waterfall/.test(s)) return { icon: '📸', label: '自然風景・庭園・展望', cls: 'rec-cat-view', dim: '攝影光線' };
-        if (/車站|駅|機場|港|碼頭|station|airport|terminal|harbor/.test(s)) return { icon: '🚉', label: '交通樞紐・車站', cls: 'rec-cat-other', dim: '建築美學' };
-        return { icon: '📍', label: '周邊探索點', cls: 'rec-cat-other', dim: '建築美學' };
+        if (/溫泉|泡湯|spa|onsen/.test(s)) return { icon: '♨️', label: '溫泉・放鬆休憩', cls: 'rec-cat-view', dim: '雨雪備案' };
+        if (/車站|駅|機場|港|碼頭|station|airport|terminal|harbor/.test(s)) return { icon: '🚉', label: '交通樞紐・車站', cls: 'rec-cat-other', dim: '' };
+        return { icon: '📍', label: '景點・地標', cls: 'rec-cat-other', dim: '' };
     }
 
-    function distillWikiKeyPoints(title, extract) {
-        const clean = String(extract || '').replace(/\s+/g, ' ').trim();
-        const badge = classifyEntityBadge(title, clean);
-        const sentences = clean.split(/(?<=[。！？])/).map(s => s.trim()).filter(Boolean);
+    function normalizeInstagramUrl(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        if (/^https?:\/\//i.test(s)) return s;
+        const handle = s.replace(/^@/, '').replace(/^instagram\.com\//i, '').replace(/\/+$/, '');
+        return handle ? `https://www.instagram.com/${encodeURIComponent(handle)}/` : '';
+    }
 
-        // 第一句通常為定義句，移除括號內冗長日文注音讓重點更乾淨
-        let tldr = (sentences[0] || clean).replace(/（[^）]{6,}）/g, '').trim();
-        if (tldr.length > 78) tldr = tldr.slice(0, 78) + '…';
+    function normalizeWebsiteUrl(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        if (/^https?:\/\//i.test(s)) return s;
+        if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(s)) return `https://${s}`;
+        return '';
+    }
 
-        // 從後續句子抓取關鍵亮點（年代、國寶/文化財、建築師、特色）
-        const highlights = [];
-        const keyPattern = /(建於|創建|始建|世界遺產|國寶|重要文化財|名勝|建築師|藤森照信|沃里斯|原廣司|供奉|主祭|以.{1,14}聞名|特色|賞梅|賞櫻|楓葉|庭園|天守|鳥居)/;
-        for (const sent of sentences.slice(1)) {
-            if (highlights.length >= 2) break;
-            if (keyPattern.test(sent)) {
-                let compact = sent.replace(/（[^）]{6,}）/g, '').trim();
-                if (compact.length > 64) compact = compact.slice(0, 64) + '…';
-                if (compact && compact !== tldr) highlights.push(compact);
-            }
+    function computeNameMatchScore(candidateNames, targetTokens) {
+        const candStr = candidateNames.filter(Boolean).join(' ').toLowerCase();
+        if (!candStr) return 0;
+        let score = 0;
+        for (const tok of targetTokens) {
+            if (!tok || tok.length < 2) continue;
+            if (candStr.includes(tok)) score += Math.min(20, tok.length * 3);
         }
-        if (!highlights.length && sentences[1]) {
-            let s2 = sentences[1].replace(/（[^）]{6,}）/g, '').trim();
-            if (s2.length > 64) s2 = s2.slice(0, 64) + '…';
-            if (s2) highlights.push(s2);
-        }
-
-        return { badge, tldr, highlights, fullText: clean };
-    }
-
-    function resolveZhtwWikiKeyword(titleStr) {
-        const s = String(titleStr || '');
-        for (const item of ZHTW_WIKI_MAP) {
-            if (item.match.test(s)) return item.query;
-        }
-        return s.replace(/[（(][^）)]*[）)]/g, '').split(/[×＆&➔→｜|：:]/)[0].trim();
-    }
-
-    async function fetchZhtwWikipediaBrief(titleStr) {
-        const kw = resolveZhtwWikiKeyword(titleStr);
-        if (!kw) return null;
-        if (wikiZhtwCache[kw] !== undefined) return wikiZhtwCache[kw];
-
-        try {
-            const searchUrl = `https://zh.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(kw)}&srlimit=1&variant=zh-tw&format=json&origin=*`;
-            const sRes = await fetch(searchUrl);
-            if (!sRes.ok) return null;
-            const sJson = await sRes.json();
-            const hit = sJson?.query?.search?.[0];
-            if (!hit || !hit.pageid) {
-                wikiZhtwCache[kw] = null;
-                return null;
-            }
-
-            const detailUrl = `https://zh.wikipedia.org/w/api.php?action=query&prop=extracts|info&exintro=1&explaintext=1&inprop=url&redirects=1&converttitles=1&variant=zh-tw&pageids=${hit.pageid}&format=json&origin=*`;
-            const dRes = await fetch(detailUrl);
-            if (!dRes.ok) return null;
-            const dJson = await dRes.json();
-            const page = dJson?.query?.pages?.[String(hit.pageid)];
-            const extract = String(page?.extract || '').trim();
-            if (!extract || /消歧義|消歧义/.test(extract.slice(0, 40))) {
-                wikiZhtwCache[kw] = null;
-                return null;
-            }
-
-            const baseUrl = page.fullurl || `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(page.title || kw)}`;
-            const zhtwUrl = baseUrl.includes('variant=') ? baseUrl : `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}variant=zh-tw`;
-
-            const result = {
-                title: page.title || kw,
-                extract,
-                url: zhtwUrl
-            };
-            wikiZhtwCache[kw] = result;
-            try { localStorage.setItem(WIKI_ZHTW_CACHE_KEY, JSON.stringify(wikiZhtwCache)); } catch (e) {}
-            return result;
-        } catch (e) {
-            return null;
-        }
-    }
-
-    /* 4. 開放世界即時周邊探索引擎（支援分批擴大半徑、扇區偏移與全要素圖資重新查詢） */
-    let recBatchIndex = 0;
-    let recIsFetching = false;
-    let shownDiscoveryHistory = new Set();
-
-    function isAlreadyInUserTrip(name) {
-        const clean = String(name || '').toLowerCase().replace(/[（(][^）)]*[）)]/g, '').trim();
-        if (!clean) return false;
-        const pool = [
-            ...((globalData && globalData.poi_database) || []).map(p => p.name),
-            ...((globalData && globalData.theme_guide) || []).map(g => g.name),
-            ...((globalData && globalData.itinerary) || []).flatMap(d => (d.schedule || []).map(s => s.activity))
-        ];
-        return pool.some(existing => {
-            const eLower = String(existing || '').toLowerCase();
-            return eLower.includes(clean) || clean.includes(eLower);
-        });
-    }
-
-    function offsetLatLon(lat, lon, metersNorth, metersEast) {
-        const dLat = metersNorth / 111320;
-        const dLon = metersEast / (111320 * Math.cos(lat * Math.PI / 180));
-        return { lat: +(lat + dLat).toFixed(5), lon: +(lon + dLon).toFixed(5) };
-    }
-
-    function getBatchSearchCenterAndRadius(coordsInfo, batchIdx) {
-        const baseWalk = 1100;
-        const baseBike = 1800;
-        if (batchIdx === 0) {
-            return {
-                lat: coordsInfo.lat,
-                lon: coordsInfo.lon,
-                osmRadius: coordsInfo.mode === 'bike' ? baseBike : baseWalk,
-                wikiRadius: coordsInfo.mode === 'bike' ? 2800 : 1600,
-                sectorLabel: '核心周邊'
-            };
-        }
-        if (batchIdx === 1) {
-            return {
-                lat: coordsInfo.lat,
-                lon: coordsInfo.lon,
-                osmRadius: coordsInfo.mode === 'bike' ? 3600 : 2200,
-                wikiRadius: coordsInfo.mode === 'bike' ? 5000 : 3500,
-                sectorLabel: '擴大生活圈'
-            };
-        }
-        // Batch 2+: 依方位角（北、東、南、西）偏移搜尋圓心，探索不同街區
-        const dirs = [
-            { n: 1, e: 0, name: '北側街區' },
-            { n: 0, e: 1, name: '東側街區' },
-            { n: -1, e: 0, name: '南側街區' },
-            { n: 0, e: -1, name: '西側街區' }
-        ];
-        const dir = dirs[(batchIdx - 2) % dirs.length];
-        const stepMeters = coordsInfo.mode === 'bike' ? 1600 : 800;
-        const shifted = offsetLatLon(coordsInfo.lat, coordsInfo.lon, dir.n * stepMeters, dir.e * stepMeters);
-        return {
-            lat: shifted.lat,
-            lon: shifted.lon,
-            osmRadius: coordsInfo.mode === 'bike' ? 2800 : 1600,
-            wikiRadius: coordsInfo.mode === 'bike' ? 4500 : 3000,
-            sectorLabel: dir.name
-        };
-    }
-
-    async function fetchWikiNearbyZhtw(coordsInfo, batchIdx = 0) {
-        const cfg = getBatchSearchCenterAndRadius(coordsInfo, batchIdx);
-        const limit = batchIdx === 0 ? 14 : 25;
-        const geoUrl = `https://zh.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord=${cfg.lat}|${cfg.lon}&gsradius=${cfg.wikiRadius}&gslimit=${limit}&variant=zh-tw&format=json&origin=*`;
-        const res = await fetch(geoUrl);
-        if (!res.ok) return [];
-        const json = await res.json();
-        const items = json?.query?.geosearch || [];
-        if (!items.length) return [];
-
-        // 過濾掉已經看過的，優先抓取新條目的摘要
-        const unseen = items.filter(i => !shownDiscoveryHistory.has(String(i.title || '').toLowerCase().trim()));
-        const targetSlice = (unseen.length >= 4 ? unseen : items).slice(0, 14);
-        const pageIds = targetSlice.map(i => i.pageid).join('|');
-
-        const extUrl = `https://zh.wikipedia.org/w/api.php?action=query&prop=extracts|info&exintro=1&explaintext=1&exsentences=2&inprop=url&converttitles=1&variant=zh-tw&pageids=${pageIds}&format=json&origin=*`;
-        const extRes = await fetch(extUrl);
-        const extJson = extRes.ok ? await extRes.json() : {};
-        const pages = extJson?.query?.pages || {};
-
-        return targetSlice.map(it => {
-            const p = pages[String(it.pageid)] || {};
-            const title = p.title || it.title;
-            const extract = String(p.extract || '').trim();
-            const distilled = distillWikiKeyPoints(title, extract);
-            const baseUrl = p.fullurl || `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(title)}`;
-            const zhtwUrl = baseUrl.includes('variant=') ? baseUrl : `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}variant=zh-tw`;
-            const realDist = calcHaversineMeters(coordsInfo.lat, coordsInfo.lon, it.lat, it.lon) || Math.round(it.dist || 0);
-            return {
-                source: '維基繁中地標',
-                isOpenWorld: true,
-                name: title,
-                lat: it.lat,
-                lon: it.lon,
-                distMeters: realDist,
-                catBadge: distilled.badge,
-                tag: distilled.badge.label,
-                keyPoint: distilled.tldr || '歷史與文化地標建築',
-                hours: '',
-                closed: '',
-                price: '',
-                extract,
-                wikiUrl: zhtwUrl,
-                mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${title} ${coordsInfo.city || coordsInfo.label}`)}`,
-                rawText: `${title} ${distilled.badge.label} ${extract}`
-            };
-        });
+        return score;
     }
 
     const CUISINE_ZHTW_MAP = {
@@ -5591,170 +5719,328 @@
         izakaya: '居酒屋', coffee_shop: '手沖咖啡', cafe: '咖啡喫茶',
         tea: '日本茶・抹茶', bakery: '手作烘焙', pastry: '甜點洋菓子',
         italian: '義式料理', french: '法式料理', pizza: '窯烤披薩',
-        burger: '漢堡輕食', thai: '泰式料理', seafood: '海鮮料理'
+        burger: '漢堡輕食', thai: '泰式料理', seafood: '海鮮料理', curry: '咖哩料理'
     };
 
     function classifyOsmFeature(tags) {
-        if (!tags) return { badge: { icon: '📍', label: '周邊探索點', cls: 'rec-cat-other', dim: '建築美學' }, keyPoint: '在地探索地點' };
+        if (!tags) return { badge: { icon: '📍', label: '景點・地標', cls: 'rec-cat-other', dim: '' }, keyPoint: '' };
         const cuisineRaw = String(tags.cuisine || '').split(';')[0].trim().toLowerCase();
-        const cuisineZh = CUISINE_ZHTW_MAP[cuisineRaw] || (cuisineRaw ? cuisineRaw : '');
-
+        const cuisineZh = CUISINE_ZHTW_MAP[cuisineRaw] || '';
         if (tags.amenity === 'cafe' || tags.shop === 'coffee' || tags.shop === 'tea') {
-            const spec = cuisineZh || (tags.shop === 'tea' ? '精品茶館／茶葉專賣' : '獨立咖啡・精品烘焙');
-            return {
-                badge: { icon: '☕', label: '獨立咖啡・茶館', cls: 'rec-cat-cafe', dim: '精品咖啡' },
-                keyPoint: `主打：${spec}${tags.outdoor_seating === 'yes' ? ' · 附戶外座位' : ''}`
-            };
+            return { badge: { icon: '☕', label: '獨立咖啡・茶館', cls: 'rec-cat-cafe', dim: '精品咖啡' }, keyPoint: cuisineZh || '咖啡・茶館' };
         }
-        if (tags.amenity === 'bar' || tags.amenity === 'pub' || tags.amenity === 'biergarten') {
-            return {
-                badge: { icon: '🍺', label: '酒吧・精釀小酌', cls: 'rec-cat-bar', dim: '酒吧小酌' },
-                keyPoint: `類型：${tags.amenity === 'pub' ? '在地特色酒館' : '精釀／夜間小酌吧'}`
-            };
-        }
-        if (tags.shop === 'bakery' || tags.shop === 'pastry' || tags.shop === 'confectionery' || tags.amenity === 'ice_cream') {
-            const labelMap = { bakery: '職人烘焙麵包', pastry: '精緻甜點洋菓子', confectionery: '傳統糕點・伴手禮', ice_cream: '手工冰淇淋' };
-            const sub = labelMap[tags.shop || tags.amenity] || '甜點伴手';
-            return {
-                badge: { icon: '🥐', label: '甜點・烘焙・伴手', cls: 'rec-cat-sweet', dim: '甜點伴手' },
-                keyPoint: `主打：${sub}${cuisineZh ? `（${cuisineZh}）` : ''}`
-            };
+        if (tags.amenity === 'bar' || tags.amenity === 'pub' || tags.craft === 'brewery') {
+            return { badge: { icon: '🍺', label: '酒吧・精釀小酌', cls: 'rec-cat-bar', dim: '酒吧小酌' }, keyPoint: '酒吧・小酌' };
         }
         if (tags.amenity === 'restaurant' || tags.amenity === 'izakaya') {
-            return {
-                badge: { icon: '🍽️', label: '在地餐食・料理', cls: 'rec-cat-food', dim: '在地美食' },
-                keyPoint: `料理類型：${cuisineZh || '在地特色餐館'}`
-            };
+            return { badge: { icon: '🍽️', label: '在地餐食・料理', cls: 'rec-cat-food', dim: '在地美食' }, keyPoint: cuisineZh || '在地餐館' };
         }
-        if (tags.tourism === 'viewpoint') {
-            return {
-                badge: { icon: '📸', label: '自然風景・庭園・展望', cls: 'rec-cat-view', dim: '攝影光線' },
-                keyPoint: '看點：高處視野／自然地景與光影取景點'
-            };
+        if (tags.tourism === 'museum' || tags.tourism === 'gallery' || tags.amenity === 'library') {
+            return { badge: { icon: '🏛️', label: '建築・博物館・街區', cls: 'rec-cat-arch', dim: '建築美學' }, keyPoint: '展覽・建築空間' };
         }
-        if (tags.tourism === 'museum' || tags.tourism === 'gallery') {
-            return {
-                badge: { icon: '🏛️', label: '建築・博物館・街區', cls: 'rec-cat-arch', dim: '建築美學' },
-                keyPoint: `看點：${tags.tourism === 'gallery' ? '藝術展演空間' : '主題文物與建築展示'}`
-            };
+        if (tags.historic === 'shrine' || tags.historic === 'temple' || tags.amenity === 'place_of_worship') {
+            return { badge: { icon: '⛩️', label: '宗教聖地・古蹟', cls: 'rec-cat-shrine', dim: '文化古蹟' }, keyPoint: '宗教古蹟' };
         }
-        if (tags.historic === 'shrine' || tags.amenity === 'place_of_worship') {
-            const relMap = {
-                shinto: '神道教神社建築',
-                buddhist: '佛教寺院建築',
-                christian: '歷史教堂／修道院建築',
-                muslim: '清真寺文化建築'
-            };
-            const rel = relMap[tags.religion] || '宗教文化古蹟建築';
-            return {
-                badge: { icon: '🏛️', label: '宗教聖地・歷史古蹟', cls: 'rec-cat-shrine', dim: '文化古蹟' },
-                keyPoint: `看點：${rel}`
-            };
+        if (tags.leisure === 'garden' || tags.leisure === 'park' || tags.tourism === 'viewpoint') {
+            return { badge: { icon: '📸', label: '自然風景・庭園・展望', cls: 'rec-cat-view', dim: '攝影光線' }, keyPoint: '庭園・景觀' };
         }
-        if (tags.historic) {
-            return {
-                badge: { icon: '🏛️', label: '建築・博物館・街區', cls: 'rec-cat-arch', dim: '建築美學' },
-                keyPoint: `看點：歷史遺構／文化建築（${tags.historic}）`
-            };
-        }
-        if (tags.leisure === 'garden' || tags.leisure === 'park') {
-            return {
-                badge: { icon: '📸', label: '自然風景・庭園・展望', cls: 'rec-cat-view', dim: '攝影光線' },
-                keyPoint: `看點：${tags.leisure === 'garden' ? '景觀庭園造景' : '自然綠地／水岸公園'}`
-            };
-        }
+        return { badge: { icon: '📍', label: '景點・地標', cls: 'rec-cat-other', dim: '' }, keyPoint: cuisineZh };
+    }
+
+    function extractOsmFactsFromTags(tags) {
+        if (!tags) return null;
+        const website = normalizeWebsiteUrl(tags.website || tags['contact:website'] || tags.url || '');
+        const instagram = normalizeInstagramUrl(tags.instagram || tags['contact:instagram'] || '');
+        const phone = String(tags.phone || tags['contact:phone'] || '').trim();
+        const openingHours = String(tags.opening_hours || '').trim();
+        const cuisineRaw = String(tags.cuisine || '').split(';').map(x => x.trim().toLowerCase()).filter(Boolean);
+        const cuisineZh = cuisineRaw.map(c => CUISINE_ZHTW_MAP[c] || '').filter(Boolean).slice(0, 2).join('・');
+
+        const perks = [];
+        if (tags.outdoor_seating === 'yes') perks.push('戶外座位');
+        if (tags.wheelchair === 'yes') perks.push('無障礙友善');
+        if (tags.internet_access === 'wlan' || tags.internet_access === 'yes') perks.push('提供 Wi-Fi');
+        if (tags['payment:credit_cards'] === 'yes') perks.push('可刷卡');
+        if (tags['payment:ic_cards'] === 'yes') perks.push('支援交通卡');
+        if (tags['payment:cash'] === 'only') perks.push('僅收現金');
+
+        const qidRaw = String(tags.wikidata || '').trim();
+        const wikidataId = /^Q\d+$/.test(qidRaw) ? qidRaw : '';
+
         return {
-            badge: { icon: '📍', label: '周邊探索點', cls: 'rec-cat-other', dim: '建築美學' },
-            keyPoint: cuisineZh ? `特色：${cuisineZh}` : '周邊在地探索點'
+            name: tags['name:zh-Hant'] || tags['name:zh'] || tags.name || '',
+            openingHours,
+            website,
+            instagram,
+            phone,
+            cuisineZh,
+            perks,
+            wikidataId,
+            classified: classifyOsmFeature(tags)
         };
     }
 
-    async function fetchOsmNearbyPois(coordsInfo, batchIdx = 0) {
-        const cfg = getBatchSearchCenterAndRadius(coordsInfo, batchIdx);
-        const r = cfg.osmRadius;
-        // 批次 1+ 擴充查詢 shop（咖啡豆/茶鋪/烘焙/和菓子）與 leisure（庭園/公園），並同時搜尋 node 與 way 建築輪廓
-        const extraBlock = batchIdx >= 1
-            ? `nwr["shop"~"coffee|tea|bakery|pastry|confectionery"]["name"](around:${r},${cfg.lat},${cfg.lon});nwr["leisure"~"garden|park"]["name"](around:${r},${cfg.lat},${cfg.lon});`
-            : '';
-        const query = `[out:json][timeout:10];(nwr["amenity"~"cafe|bar|pub|restaurant|ice_cream"]["name"](around:${r},${cfg.lat},${cfg.lon});nwr["tourism"~"viewpoint|museum|gallery"]["name"](around:${r + 350},${cfg.lat},${cfg.lon});nwr["historic"~"castle|shrine|temple|monument|memorial"]["name"](around:${r + 350},${cfg.lat},${cfg.lon});${extraBlock});out center 40;`;
-
-        const res = await fetch('https://overpass-api.de/api/interpreter', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-            body: 'data=' + encodeURIComponent(query)
-        });
-        if (!res.ok) return [];
-        const json = await res.json();
-        const elements = Array.isArray(json?.elements) ? json.elements : [];
-
-        return elements
-            .filter(el => el.tags && el.tags.name)
-            .map(el => {
-                const t = el.tags;
-                const elLat = typeof el.lat === 'number' ? el.lat : (el.center && el.center.lat);
-                const elLon = typeof el.lon === 'number' ? el.lon : (el.center && el.center.lon);
-                const displayName = t['name:zh-Hant'] || t['name:zh'] || t.name;
-                const classified = classifyOsmFeature(t);
-                const dist = calcHaversineMeters(coordsInfo.lat, coordsInfo.lon, elLat, elLon);
-                const externalSite = t.website || t['contact:website'] || t['contact:instagram'] || '';
-                const kpParts = [classified.keyPoint];
-                if (t.opening_hours) kpParts.push(`營業：${t.opening_hours}`);
-                if (t.description) kpParts.push(t.description);
-
-                return {
-                    source: 'OSM 現地圖資',
-                    isOpenWorld: true,
-                    name: displayName,
-                    lat: elLat,
-                    lon: elLon,
-                    distMeters: dist || 0,
-                    catBadge: classified.badge,
-                    tag: classified.badge.label,
-                    keyPoint: kpParts.join(' ｜ '),
-                    hours: t.opening_hours || '',
-                    closed: '',
-                    price: '',
-                    externalSite,
-                    extract: t.description || classified.keyPoint,
-                    mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${t.name} ${coordsInfo.city || ''}`.trim())}`,
-                    rawText: `${displayName} ${t.name} ${classified.badge.label} ${classified.badge.dim} ${t.cuisine || ''} ${t.description || ''}`
-                };
-            });
+    function pickWikidataText(obj) {
+        return obj?.['zh-tw']?.value || obj?.['zh-hant']?.value || obj?.['zh']?.value || obj?.['en']?.value || obj?.['ja']?.value || '';
     }
 
-    async function fetchOpenWorldNearby(coordsInfo, batchIdx = 0, forceRefresh = false) {
-        const key = `${coordsInfo.lat.toFixed(3)},${coordsInfo.lon.toFixed(3)}|b${batchIdx}`;
-        const cached = openDiscoveryCache[key];
-        if (!forceRefresh && cached && (Date.now() - cached.ts < 6 * 60 * 60 * 1000)) {
-            return cached.items;
+    function pickMeaningfulDescription(descObj) {
+        const zh = descObj?.['zh-tw']?.value || descObj?.['zh-hant']?.value || descObj?.['zh']?.value || '';
+        if (zh && zh.length >= 4 && !/^(日本|位於日本)?(的)?(建築物?|公園|設施|地名|車站|街道)$/.test(zh.trim())) {
+            return zh;
+        }
+        const en = descObj?.['en']?.value || '';
+        if (!en || GENERIC_EN_DESC_RE.test(en.trim())) return '';
+        return '';
+    }
+
+    async function fetchWikidataByQid(qid) {
+        if (!qid || !/^Q\d+$/.test(qid)) return null;
+        const cached = wikidataEntityCache[qid];
+        if (cached !== undefined && (Date.now() - cached.ts < 14 * 24 * 60 * 60 * 1000)) {
+            return cached.data;
+        }
+        const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(qid)}&languages=zh-tw|zh-hant|zh|en|ja&props=labels|descriptions|claims&format=json&origin=*`;
+        const json = await fetchJsonWithTimeout(url, {}, 4500);
+        const ent = json?.entities?.[qid];
+        if (!ent) return null;
+
+        const label = pickWikidataText(ent.labels);
+        const description = pickMeaningfulDescription(ent.descriptions);
+        const claims = ent.claims || {};
+
+        const imgFile = claims.P18?.[0]?.mainsnak?.datavalue?.value || '';
+        const imageUrl = imgFile ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(imgFile)}?width=520` : '';
+
+        const incTime = claims.P571?.[0]?.mainsnak?.datavalue?.value?.time || '';
+        const incMatch = incTime.match(/^([+-]?)(\d{3,4})-/);
+        const inception = incMatch ? `${incMatch[1] === '-' ? '西元前 ' : ''}${parseInt(incMatch[2], 10)} 年` : '';
+
+        const officialSite = normalizeWebsiteUrl(claims.P856?.[0]?.mainsnak?.datavalue?.value || '');
+
+        const archIds = (claims.P84 || []).map(c => c?.mainsnak?.datavalue?.value?.id).filter(Boolean).slice(0, 2);
+        const heritIds = (claims.P1435 || []).map(c => c?.mainsnak?.datavalue?.value?.id).filter(Boolean).slice(0, 2);
+        const refIds = [...new Set([...archIds, ...heritIds])];
+        const refLabels = {};
+        if (refIds.length) {
+            const lJson = await fetchJsonWithTimeout(
+                `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(refIds.join('|'))}&languages=zh-tw|zh-hant|zh|en|ja&props=labels&format=json&origin=*`,
+                {},
+                4000
+            );
+            if (lJson?.entities) {
+                refIds.forEach(id => {
+                    refLabels[id] = pickWikidataText(lJson.entities[id]?.labels) || '';
+                });
+            }
         }
 
-        const [wikiRes, osmRes] = await Promise.allSettled([
-            fetchWikiNearbyZhtw(coordsInfo, batchIdx),
-            fetchOsmNearbyPois(coordsInfo, batchIdx)
+        const architects = archIds.map(id => refLabels[id]).filter(Boolean).join('、');
+        const heritage = heritIds.map(id => refLabels[id]).filter(Boolean).join('・');
+
+        const data = { qid, label, description, imageUrl, inception, officialSite, architects, heritage };
+        wikidataEntityCache[qid] = { ts: Date.now(), data };
+        try { localStorage.setItem(WIKIDATA_CACHE_KEY, JSON.stringify(wikidataEntityCache)); } catch (e) {}
+        return data;
+    }
+
+    const WIKIDATA_NON_TRAVEL_RE = /(車站|火車站|地鐵站|鐵路車站|路線|高速公路|國道|縣道|道路|隧道|交流道|小學|中學|高等學校|大學|學校|醫院|病院|銀行|郵局|郵便局|市役所|區役所|縣廳|警察署|消防署|町$|丁目|行政區|自治體|市町村|地震|選舉|公司|企業|人物|railway station|train station|subway station|metro station|school|university|hospital|bank|post office|highway|road|ward of|district of|municipality|city in|town in|village in|neighborhood|company|corporation|human)/i;
+
+    async function findNearestWikidataQid(lat, lon, targetTokens) {
+        const geoUrl = `https://www.wikidata.org/w/api.php?action=query&list=geosearch&gscoord=${lat}|${lon}&gsradius=220&gslimit=8&format=json&origin=*`;
+        const geoJson = await fetchJsonWithTimeout(geoUrl, {}, 4000);
+        const hits = Array.isArray(geoJson?.query?.geosearch) ? geoJson.query.geosearch : [];
+        if (!hits.length) return '';
+
+        const qids = hits.map(h => h.title).filter(id => /^Q\d+$/.test(id)).slice(0, 8);
+        if (!qids.length) return '';
+
+        const entJson = await fetchJsonWithTimeout(
+            `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(qids.join('|'))}&languages=zh-tw|zh-hant|zh|en|ja&props=labels|descriptions|aliases&format=json&origin=*`,
+            {},
+            4000
+        );
+        const entities = entJson?.entities || {};
+
+        let bestQid = '';
+        let bestScore = -1;
+        hits.forEach(h => {
+            const qid = h.title;
+            const ent = entities[qid];
+            if (!ent) return;
+            const labelVals = Object.values(ent.labels || {}).map(x => x.value);
+            const aliasVals = Object.values(ent.aliases || {}).flat().map(x => x.value);
+            const descText = pickWikidataText(ent.descriptions);
+            if (WIKIDATA_NON_TRAVEL_RE.test(descText) && computeNameMatchScore([...labelVals, ...aliasVals], targetTokens) === 0) return;
+
+            const nameScore = computeNameMatchScore([...labelVals, ...aliasVals], targetTokens);
+            const dist = typeof h.dist === 'number' ? h.dist : 999;
+            if (nameScore === 0 && dist > 60) return;
+            const total = nameScore * 4 + (dist <= 60 ? 12 : 0) - (dist / 20);
+            if (total > bestScore) {
+                bestScore = total;
+                bestQid = qid;
+            }
+        });
+        return bestQid;
+    }
+
+    async function fetchStructuredPlaceFact(ctx, coordsInfo, primaryTerm) {
+        if (!coordsInfo || coordsInfo.precision === 'fallback') return null;
+        const cKey = `${coordsInfo.lat.toFixed(4)},${coordsInfo.lon.toFixed(4)}|${String(primaryTerm || ctx.title || '').toLowerCase()}`;
+        const cached = placeFactCache[cKey];
+        if (cached && cached.data && (Date.now() - cached.ts < 7 * 24 * 60 * 60 * 1000)) {
+            return cached.data;
+        }
+
+        const rawTarget = `${primaryTerm || ''} ${ctx.title || ''} ${extractMapUrlQuery(ctx.mapUrl || '')}`.toLowerCase();
+        const targetTokens = [...new Set(
+            rawTarget.split(/[\s・／/（）()「」『』➔→×＆&,、:：]+/)
+                .map(s => s.trim())
+                .filter(s => s.length >= 2 && !/^(the|and|for|with|nagoya|tokyo|yokohama|gifu|inuyama|kyoto|japan|station|hotel)$/.test(s))
+        )];
+
+        const revUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${coordsInfo.lat}&lon=${coordsInfo.lon}&zoom=18&extratags=1&namedetails=1&accept-language=zh-TW,ja,en`;
+        const [revData, geoQid] = await Promise.all([
+            fetchJsonWithTimeout(revUrl, {}, 4200),
+            (ctx.wikidataId && /^Q\d+$/.test(ctx.wikidataId))
+                ? Promise.resolve(ctx.wikidataId)
+                : findNearestWikidataQid(coordsInfo.lat, coordsInfo.lon, targetTokens)
         ]);
 
-        const combined = [
-            ...(wikiRes.status === 'fulfilled' ? wikiRes.value : []),
-            ...(osmRes.status === 'fulfilled' ? osmRes.value : [])
-        ];
+        let osmFacts = null;
+        if (revData && !revData.error) {
+            const cat = String(revData.category || revData.class || '').toLowerCase();
+            const typ = String(revData.type || '').toLowerCase();
+            const extra = revData.extratags || {};
+            const nd = revData.namedetails || {};
+            const revDist = calcHaversineMeters(coordsInfo.lat, coordsInfo.lon, parseFloat(revData.lat), parseFloat(revData.lon));
+            const isUtilityJunk = cat === 'amenity' && NOMINATIM_UTILITY_BLACKLIST.has(typ);
+            const isBareRoadOrArea = /^(highway|boundary|place)$/.test(cat) && !extra.wikidata && !extra.website && !extra.opening_hours;
 
-        const seen = new Set();
-        const deduped = combined.filter(item => {
-            const k = item.name.toLowerCase().trim();
-            if (!k || seen.has(k)) return false;
-            seen.add(k);
-            return true;
-        });
-
-        if (deduped.length) {
-            openDiscoveryCache[key] = { ts: Date.now(), items: deduped };
-            try { localStorage.setItem(OPEN_DISCOVERY_CACHE_KEY, JSON.stringify(openDiscoveryCache)); } catch (e) {}
+            if (!isUtilityJunk && !isBareRoadOrArea && (revDist === null || revDist <= 180)) {
+                const synthTags = {
+                    ...extra,
+                    name: nd['name:zh-Hant'] || nd['name:zh'] || revData.name || nd.name || ''
+                };
+                if (cat && typ) synthTags[cat] = typ;
+                osmFacts = extractOsmFactsFromTags(synthTags);
+            }
         }
-        return deduped;
+
+        if (!osmFacts || (!osmFacts.wikidataId && !osmFacts.openingHours && !osmFacts.website)) {
+            const nomQ = extractMapUrlQuery(ctx.mapUrl || '') || primaryTerm || '';
+            if (nomQ && nomQ.length >= 2) {
+                const d = 0.015;
+                const vb = `${(coordsInfo.lon - d).toFixed(4)},${(coordsInfo.lat + d).toFixed(4)},${(coordsInfo.lon + d).toFixed(4)},${(coordsInfo.lat - d).toFixed(4)}`;
+                const list = await fetchJsonWithTimeout(
+                    `https://nominatim.openstreetmap.org/search?format=jsonv2&extratags=1&namedetails=1&bounded=1&viewbox=${vb}&limit=3&accept-language=zh-TW,ja,en&q=${encodeURIComponent(nomQ)}`,
+                    {},
+                    3800
+                );
+                const hit = Array.isArray(list) ? list.find(item => {
+                    const dist = calcHaversineMeters(coordsInfo.lat, coordsInfo.lon, parseFloat(item.lat), parseFloat(item.lon));
+                    const isUtil = String(item.category || '').toLowerCase() === 'amenity' && NOMINATIM_UTILITY_BLACKLIST.has(String(item.type || '').toLowerCase());
+                    return !isUtil && dist !== null && dist <= 450;
+                }) : null;
+                if (hit && hit.extratags) {
+                    const nd = hit.namedetails || {};
+                    const synth = { ...hit.extratags, name: nd['name:zh-Hant'] || hit.name || nomQ };
+                    if (hit.category && hit.type) synth[hit.category] = hit.type;
+                    const nomFacts = extractOsmFactsFromTags(synth);
+                    if (!osmFacts) {
+                        osmFacts = nomFacts;
+                    } else {
+                        osmFacts.wikidataId = osmFacts.wikidataId || nomFacts.wikidataId;
+                        osmFacts.openingHours = osmFacts.openingHours || nomFacts.openingHours;
+                        osmFacts.website = osmFacts.website || nomFacts.website;
+                        osmFacts.instagram = osmFacts.instagram || nomFacts.instagram;
+                        osmFacts.phone = osmFacts.phone || nomFacts.phone;
+                    }
+                }
+            }
+        }
+
+        const qid = (ctx.wikidataId && /^Q\d+$/.test(ctx.wikidataId))
+            ? ctx.wikidataId
+            : (osmFacts?.wikidataId || geoQid || '');
+        const wd = qid ? await fetchWikidataByQid(qid) : null;
+
+        const merged = {
+            badge: osmFacts?.classified?.badge || classifyEntityBadge(ctx.title, wd?.description || ''),
+            label: wd?.label || osmFacts?.name || primaryTerm || ctx.title || '',
+            description: wd?.description || '',
+            imageUrl: wd?.imageUrl || '',
+            openingHours: osmFacts?.openingHours || '',
+            cuisineZh: osmFacts?.cuisineZh || '',
+            perks: osmFacts?.perks || [],
+            inception: wd?.inception || '',
+            architects: wd?.architects || '',
+            heritage: wd?.heritage || '',
+            website: osmFacts?.website || wd?.officialSite || '',
+            instagram: osmFacts?.instagram || '',
+            phone: osmFacts?.phone || '',
+            qid
+        };
+
+        const hasUseful = Boolean(
+            merged.imageUrl || merged.description || merged.openingHours || merged.cuisineZh ||
+            merged.perks.length || merged.inception || merged.architects || merged.heritage ||
+            merged.website || merged.instagram || merged.phone
+        );
+        const result = hasUseful ? merged : null;
+
+        if (result) {
+            placeFactCache[cKey] = { ts: Date.now(), data: result };
+            try { localStorage.setItem(PLACE_FACT_CACHE_KEY, JSON.stringify(placeFactCache)); } catch (e) {}
+        }
+        return result;
     }
 
-    /* 5. 混合式微時刻推薦引擎（重點先出來 + 明確類型標記 + 真正重新查詢換一批） */
+    function renderStructuredFactCardHtml(fact) {
+        if (!fact) return '';
+        const kvs = [];
+        if (fact.openingHours) kvs.push({ k: '🕒 營業時間', v: fact.openingHours, full: fact.openingHours.length > 18 });
+        if (fact.cuisineZh) kvs.push({ k: '🍽️ 料理類型', v: fact.cuisineZh, full: false });
+        if (fact.heritage) kvs.push({ k: '🏅 文化資產', v: fact.heritage, full: fact.heritage.length > 14 });
+        if (fact.inception) kvs.push({ k: '📅 落成年代', v: fact.inception, full: false });
+        if (fact.architects) kvs.push({ k: '📐 建築設計', v: fact.architects, full: fact.architects.length > 14 });
+        if (fact.perks && fact.perks.length) kvs.push({ k: '✨ 現場設施', v: fact.perks.join(' · '), full: true });
+
+        const kvHtml = kvs.length ? `
+            <div class="fact-kv-grid tabular-nums">
+                ${kvs.map(item => `
+                    <div class="fact-kv ${item.full ? 'full' : ''}">
+                        <span class="fact-k">${item.k}</span>
+                        <span class="fact-v">${item.v}</span>
+                    </div>`).join('')}
+            </div>` : '';
+
+        const links = [];
+        if (fact.website) links.push(`<a href="${fact.website}" target="_blank" rel="noopener" class="fact-link-pill">🌐 官方網站 ↗</a>`);
+        if (fact.instagram) links.push(`<a href="${fact.instagram}" target="_blank" rel="noopener" class="fact-link-pill">📸 官方 IG ↗</a>`);
+        if (fact.phone) {
+            const cleanTel = fact.phone.replace(/[^\d+]/g, '');
+            links.push(`<a href="tel:${cleanTel}" class="fact-link-pill">📞 ${fact.phone}</a>`);
+        }
+
+        const hasBody = Boolean(fact.description || kvHtml || links.length);
+        return `
+            ${fact.imageUrl ? `<img class="fact-hero-img" src="${fact.imageUrl}" alt="${fact.label}" loading="lazy" onerror="this.style.display='none'">` : ''}
+            ${hasBody ? `
+            <div class="fact-body">
+                ${fact.description ? `<div class="fact-desc">${fact.description}</div>` : ''}
+                ${kvHtml}
+                ${links.length ? `<div class="fact-links" style="margin-bottom:0;">${links.join('')}</div>` : ''}
+            </div>` : ''}
+        `;
+    }
+
+    /* 4 & 5. 聚焦本趟順路口袋推薦引擎 ＋ 座標鎖定 Google Maps 原生周邊雷達（零 OSM 路邊雜訊） */
+    let sheetExploreTab = 'pocket'; // 'pocket' | 'radar'
+    let recBatchIndex = 0;
+    let shownDiscoveryHistory = new Set();
+
     function detectTimeWindowFromContext(ctx) {
         const m = String(ctx.timeStr || '').match(/(\d{1,2}):(\d{2})/);
         if (!m) return 'any';
@@ -5765,321 +6051,256 @@
         return 'evening';
     }
 
-    function matchIntentFilter(dims, intent) {
-        if (!intent || intent === '全部') return true;
-        if (intent === '☕ 咖啡休憩') return dims.includes('精品咖啡') || dims.includes('甜點伴手');
-        if (intent === '🏛️ 建築古蹟') return dims.includes('建築美學') || dims.includes('御朱印');
-        if (intent === '🍽️ 餐飲小酌') return dims.includes('在地美食') || dims.includes('酒吧小酌');
-        if (intent === '📸 風景視野') return dims.includes('攝影光線') || dims.includes('湖岸騎行');
-        return true;
+    function shareAreaToken(areaA, areaB) {
+        const tokenize = s => String(s || '').toLowerCase().split(/[\s・／/（）()\-—]+/).filter(t => t.length >= 2);
+        const aTokens = tokenize(areaA);
+        const bTokens = tokenize(areaB);
+        if (!aTokens.length || !bTokens.length) return false;
+        return aTokens.some(ta => bTokens.some(tb => ta.includes(tb) || tb.includes(ta)));
     }
 
-    function computeHybridRecommendations(ctx, coordsInfo, weatherData, openWorldItems) {
+    function computeCuratedNearbyRecs(ctx, coordsInfo, weatherData) {
         const pool = [];
+        const maxLocalDist = coordsInfo.mode === 'bike' ? 14000 : 5500;
+        const curAreaRef = `${ctx.area || ''} ${coordsInfo.city || ''} ${coordsInfo.label || ''}`;
+        const curTitleLower = String(ctx.title || '').toLowerCase();
+        const curMapQ = extractMapUrlQuery(ctx.mapUrl || '').toLowerCase();
 
-        // A. 開放世界即時探索候選
-        (openWorldItems || []).forEach(ow => {
-            const inTrip = isAlreadyInUserTrip(ow.name);
-            pool.push({
-                ...ow,
-                inTrip,
-                mode: coordsInfo.mode || 'walk'
-            });
-        });
+        function considerEntry(entry) {
+            const nLower = String(entry.name || '').toLowerCase();
+            if (!nLower || curTitleLower.includes(nLower) || nLower.includes(curTitleLower)) return;
+            const eMapQ = extractMapUrlQuery(entry.mapUrl || '').toLowerCase();
+            if (curMapQ && eMapQ && curMapQ === eMapQ) return;
 
-        // B. 本地 JSON 口袋庫（僅在關閉「只看新發現」時納入）
-        if (!recNovelOnly) {
-            ((globalData && globalData.poi_database) || []).forEach(p => {
-                const pCoords = resolveContextCoords({ title: p.name, area: p.area });
-                const dist = calcHaversineMeters(coordsInfo.lat, coordsInfo.lon, pCoords.lat, pCoords.lon);
-                const badge = classifyEntityBadge(p.name, `${p.tag || ''} ${p.signature || ''}`);
-                pool.push({
-                    source: '行程口袋庫',
-                    isOpenWorld: false,
-                    inTrip: true,
-                    kind: 'poi',
-                    name: p.name,
-                    area: p.area || '',
-                    catBadge: badge,
-                    tag: badge.label,
-                    keyPoint: p.signature ? `必點重點：${p.signature}` : (p.desc || ''),
-                    hours: p.hours || '',
-                    closed: p.closed || '',
-                    price: p.price || '',
-                    distMeters: dist || 0,
-                    mode: coordsInfo.mode || 'walk',
-                    extract: p.desc || '',
-                    mapUrl: p.map_url || '',
-                    rawText: `${p.name} ${p.tag} ${p.signature} ${p.desc} ${p.tips} ${(p.highlights || []).join(' ')}`
-                });
-            });
-
-            ((globalData && globalData.theme_guide) || []).forEach((g, idx) => {
-                const gCoords = resolveContextCoords({ title: g.name, area: g.area });
-                const dist = calcHaversineMeters(coordsInfo.lat, coordsInfo.lon, gCoords.lat, gCoords.lon);
-                const badge = classifyEntityBadge(g.name, `${g.tag || ''} ${g.best || ''}`);
-                pool.push({
-                    source: '主題絕景庫',
-                    isOpenWorld: false,
-                    inTrip: true,
-                    kind: 'theme',
-                    themeIdx: idx,
-                    name: g.name,
-                    area: g.area || '',
-                    catBadge: badge,
-                    tag: badge.label,
-                    keyPoint: g.best ? `核心看點：${g.best}` : (g.desc || ''),
-                    hours: g.hours || g.time || '',
-                    closed: '',
-                    price: g.fee || '',
-                    distMeters: dist || 0,
-                    mode: coordsInfo.mode || 'walk',
-                    extract: g.desc || '',
-                    mapUrl: g.map_url || '',
-                    rawText: `${g.name} ${g.tag} ${g.best} ${g.desc} ${g.photo_tip || ''} ${g.goshuin || ''} ${(g.highlights || []).join(' ')}`
-                });
-            });
+            let dist = null;
+            if (coordsInfo.precision === 'exact' && entry.coordsInfo && entry.coordsInfo.precision === 'exact') {
+                dist = calcHaversineMeters(coordsInfo.lat, coordsInfo.lon, entry.coordsInfo.lat, entry.coordsInfo.lon);
+                if (dist !== null && dist > maxLocalDist) return;
+            } else {
+                if (!shareAreaToken(entry.area, curAreaRef)) return;
+            }
+            pool.push({ ...entry, distMeters: dist !== null ? dist : 0, mode: coordsInfo.mode || 'walk' });
         }
 
-        const curTitleLower = String(ctx.title || '').toLowerCase();
-        const timeWin = detectTimeWindowFromContext(ctx);
-        const isColdOrWindy = weatherData && ((weatherData.windKmh !== null && weatherData.windKmh >= 18) || (weatherData.temp !== null && weatherData.temp <= 6));
-
-        const baseFiltered = pool.filter(item => {
-            const nLower = item.name.toLowerCase();
-            if (curTitleLower.includes(nLower) || nLower.includes(curTitleLower)) return false;
-            if (recNovelOnly && item.inTrip) return false;
-            const dims = inferFeatureDimensions(item.rawText);
-            return matchIntentFilter(dims, recIntentFilter);
+        ((globalData && globalData.poi_database) || []).forEach(p => {
+            const pCoords = resolveContextCoords({ title: p.name, area: p.area, lat: p.lat, lon: p.lon, coords: p.coords, mapUrl: p.map_url });
+            const badge = classifyEntityBadge(p.name, `${p.tag || ''} ${p.signature || ''}`);
+            considerEntry({
+                kind: 'poi',
+                source: '本趟口袋美食',
+                name: p.name,
+                area: p.area || '',
+                coordsInfo: pCoords,
+                catBadge: badge,
+                tag: p.tag || badge.label,
+                keyPointText: p.signature ? `招牌必點：${p.signature}` : (p.desc ? p.desc.slice(0, 64) : badge.label),
+                hours: p.hours || '',
+                closed: p.closed || '',
+                price: p.price || '',
+                mapUrl: p.map_url || '',
+                rawText: `${p.name} ${p.tag} ${p.signature} ${p.desc} ${p.tips} ${(p.highlights || []).join(' ')}`
+            });
         });
 
-        // 在「換一批」時，優先排除已經看過的項目；若新項目不足 4 個才補上舊項目
-        const unseenFiltered = recBatchIndex > 0
-            ? baseFiltered.filter(item => !shownDiscoveryHistory.has(item.name.toLowerCase().trim()))
-            : baseFiltered;
-        const effectivePool = unseenFiltered.length >= 2 ? unseenFiltered : baseFiltered;
+        ((globalData && globalData.theme_guide) || []).forEach((g, idx) => {
+            const gCoords = resolveContextCoords({ title: g.name, area: g.area, lat: g.lat, lon: g.lon, coords: g.coords, mapUrl: g.map_url });
+            const badge = classifyEntityBadge(g.name, `${g.tag || ''} ${g.best || ''}`);
+            considerEntry({
+                kind: 'theme',
+                themeIdx: idx,
+                source: '本趟主題絕景',
+                name: g.name,
+                area: g.area || '',
+                coordsInfo: gCoords,
+                catBadge: badge,
+                tag: g.tag || badge.label,
+                keyPointText: g.best ? `核心看點：${g.best}` : (g.desc ? g.desc.slice(0, 64) : badge.label),
+                hours: g.hours || g.time || '',
+                closed: '',
+                price: g.fee || '',
+                mapUrl: g.map_url || '',
+                rawText: `${g.name} ${g.tag} ${g.best} ${g.desc} ${g.photo_tip || ''} ${(g.highlights || []).join(' ')}`
+            });
+        });
 
-        const scored = effectivePool.map((item) => {
+        const timeWin = detectTimeWindowFromContext(ctx);
+        const isColdOrWindy = weatherData && ((weatherData.windKmh !== null && weatherData.windKmh >= 18) || (weatherData.temp !== null && weatherData.temp <= 6));
+        const targetDayObj = ctx.dayNum
+            ? ((globalData && globalData.itinerary) || []).find(d => Number(d.day) === Number(ctx.dayNum))
+            : null;
+        const tripWd = targetDayObj ? parseTripDateWeekday(targetDayObj.date_full) : null;
+
+        const scored = pool.map(item => {
             const dims = inferFeatureDimensions(item.rawText);
-            let score = 48;
-            const whyParts = [];
+            let score = 50;
+            let badgeReason = '同區順路';
 
-            if (item.distMeters > 0) {
-                if (item.distMeters <= 450) {
-                    score += 24;
-                    whyParts.push('就在旁邊');
-                } else if (item.distMeters <= 1200) {
-                    score += 17;
-                    whyParts.push('順路可達');
-                } else if (item.distMeters <= 3200 && item.mode === 'bike') {
-                    score += 14;
-                    whyParts.push('騎行延伸順路');
-                } else {
-                    score -= 6;
+            if (tripWd && item.closed && !/無休/.test(item.closed) && item.closed.includes(tripWd.label)) {
+                score -= 60;
+                badgeReason = `${tripWd.label}公休留意`;
+            } else {
+                if (item.distMeters > 0) {
+                    if (item.distMeters <= 500) { score += 26; badgeReason = '就在步行旁'; }
+                    else if (item.distMeters <= 1200) { score += 18; badgeReason = '步行順路'; }
+                    else if (item.distMeters <= 3000) { score += 10; badgeReason = '同區延伸'; }
+                }
+
+                if (timeWin === 'morning' && dims.includes('精品咖啡')) { score += 16; badgeReason = '晨間手沖首選'; }
+                else if (timeWin === 'midday' && dims.includes('在地美食')) { score += 16; badgeReason = '午間用餐順路'; }
+                else if (timeWin === 'afternoon' && dims.includes('精品咖啡')) { score += 14; badgeReason = '午後休憩咖啡'; }
+                else if (timeWin === 'evening' && (dims.includes('酒吧小酌') || dims.includes('在地美食'))) { score += 16; badgeReason = '晚間餐酒順路'; }
+                else if (isColdOrWindy && (dims.includes('精品咖啡') || dims.includes('建築美學'))) { score += 8; badgeReason = '室內避風順路'; }
+
+                if (dims.length) {
+                    const avgPref = dims.reduce((a, d) => a + (userTasteProfile[d] || 0.5), 0) / dims.length;
+                    score += Math.round(avgPref * 10);
                 }
             }
 
-            if (timeWin === 'morning' && dims.includes('精品咖啡')) {
-                score += 15;
-                whyParts.push('適合晨間手沖開機');
-            } else if (timeWin === 'midday' && dims.includes('在地美食')) {
-                score += 16;
-                whyParts.push('契合午間用餐時段');
-            } else if (timeWin === 'afternoon' && (dims.includes('攝影光線') || dims.includes('精品咖啡'))) {
-                score += 14;
-                whyParts.push('適合午後斜光拍攝／休憩');
-            } else if (timeWin === 'evening' && (dims.includes('酒吧小酌') || dims.includes('在地美食'))) {
-                score += 15;
-                whyParts.push('適合傍晚放鬆餐酒');
-            }
-
-            let prefSum = 0;
-            dims.forEach(d => { prefSum += (userTasteProfile[d] || 0.5); });
-            const avgPref = prefSum / dims.length;
-            score += Math.round(avgPref * 15);
-            if (avgPref >= 0.9) {
-                whyParts.push(`符合「${dims.slice(0, 2).join('＋')}」偏好`);
-            }
-
-            if (isColdOrWindy && (dims.includes('精品咖啡') || dims.includes('建築美學'))) {
-                score += 7;
-                whyParts.push('室內空間可避冷風');
-            }
-
-            const pct = Math.min(99, Math.max(66, score));
-            const catBadge = item.catBadge || classifyEntityBadge(item.name, item.rawText);
-            const cleanKeyPoint = item.keyPoint || (item.extract ? (item.extract.length > 68 ? item.extract.slice(0, 68) + '…' : item.extract) : `${catBadge.label}`);
-
-            return {
-                ...item,
-                dims,
-                pct,
-                catBadge,
-                keyPointText: cleanKeyPoint,
-                whyText: whyParts.length ? `推薦原因：${whyParts.join(' · ')}` : ''
-            };
+            return { ...item, score, badgeReason };
         });
 
-        // MMR 多樣性重排，確保前 4 名涵蓋不同類型
-        scored.sort((a, b) => b.pct - a.pct);
-        const selected = [];
-        const usedCats = new Set();
-        for (const cand of scored) {
-            if (selected.length >= 4) break;
-            const cLabel = cand.catBadge.label;
-            if (selected.length >= 2 && usedCats.has(cLabel) && scored.length > 4) continue;
-            selected.push(cand);
-            usedCats.add(cLabel);
-        }
-        for (const cand of scored) {
-            if (selected.length >= 4) break;
-            if (!selected.includes(cand)) selected.push(cand);
-        }
-
-        // 記錄本次已曝光項目，供下次「換一批」排除重複
-        selected.forEach(s => shownDiscoveryHistory.add(s.name.toLowerCase().trim()));
-        return selected;
+        scored.sort((a, b) => b.score - a.score);
+        return scored.slice(0, 4);
     }
 
-    function setRecNovelMode(novel) {
-        recNovelOnly = novel;
+    function setSheetExploreTab(tab) {
+        hapticTick(6);
+        sheetExploreTab = tab;
         refreshSheetRecSection();
     }
 
-    function setRecIntent(intent) {
-        recIntentFilter = intent;
-        refreshSheetRecSection();
+    function manualTriggerGeminiCollab() {
+        const gCfg = getGeminiConfig();
+        if (!gCfg.apiKey) {
+            openGeminiSettingsSheet();
+            return;
+        }
+        if (geminiRuntimeStatus.state === 'loading') return;
+        hapticTick(10);
+        sheetExploreTab = 'radar';
+        triggerGeminiCollaborativePipeline(sheetRenderNonce, true);
     }
 
     async function triggerGeminiCollaborativePipeline(nonce, forceBypassCache = false) {
         const gCfg = getGeminiConfig();
         if (!gCfg.apiKey || !currentSheetPayload) return;
-        const coordsInfo = resolveContextCoords(currentSheetPayload);
+        const coordsInfo = await resolveCoordsAsync(currentSheetPayload);
         geminiRuntimeStatus = { state: 'loading', modelUsed: gCfg.selectedModel || 'auto', latencySec: '', errorMsg: '', grounded: false };
         refreshSheetRecSection();
 
         try {
-            const aiRecs = await runGeminiCollaborativeRecs(currentSheetPayload, coordsInfo, lastLiveWeather, lastOpenDiscoveries, forceBypassCache);
+            const aiRecs = await runGeminiCollaborativeRecs(currentSheetPayload, coordsInfo, lastLiveWeather, [], forceBypassCache);
             if (nonce !== sheetRenderNonce) return;
-            lastGeminiRecs = aiRecs || [];
+            const pinnedRecs = await Promise.all((aiRecs || []).map(async (item) => {
+                const geo = await geocodePlaceAsync(item.name + ' ' + (coordsInfo.city || ''), coordsInfo).catch(() => null);
+                if (geo && typeof geo.lat === 'number' && typeof geo.lon === 'number') {
+                    const d = calcHaversineMeters(coordsInfo.lat, coordsInfo.lon, geo.lat, geo.lon);
+                    if (d !== null && d <= 5000) {
+                        return {
+                            ...item,
+                            lat: geo.lat,
+                            lon: geo.lon,
+                            distMeters: d,
+                            mapUrl: `https://www.google.com/maps/search/?api=1&query=${geo.lat.toFixed(6)},${geo.lon.toFixed(6)}`
+                        };
+                    }
+                }
+                return item;
+            }));
+            if (nonce !== sheetRenderNonce) return;
+            lastGeminiRecs = pinnedRecs;
         } catch (err) {
             if (nonce !== sheetRenderNonce) return;
             geminiRuntimeStatus = {
                 state: 'error',
                 modelUsed: gCfg.selectedModel || '',
                 latencySec: '',
-                errorMsg: err.message || '協作請求失敗',
+                errorMsg: err.message || 'AI 請求失敗',
                 grounded: false
             };
         }
         if (nonce === sheetRenderNonce) refreshSheetRecSection();
     }
 
-    async function shuffleSheetRecs() {
-        if (!currentSheetPayload || recIsFetching) return;
-        hapticTick(10);
-        recIsFetching = true;
-        recBatchIndex += 1;
-        lastGeminiRecs = [];
-        const nonce = sheetRenderNonce;
+    function renderGoogleRadarPaneHtml(coordsInfo) {
+        const lat = coordsInfo.lat.toFixed(5);
+        const lon = coordsInfo.lon.toFixed(5);
+        const zoom = coordsInfo.mode === 'bike' ? 14 : 16;
+        const radarCats = [
+            { icon: '☕', title: '周邊精品咖啡', sub: '手沖・自家烘焙・喫茶', q: 'specialty coffee' },
+            { icon: '🍽️', title: '周邊在地美食', sub: '在地餐館・高評價料理', q: 'restaurant' },
+            { icon: '🍺', title: '周邊精釀／酒吧', sub: '小酒館・精釀啤酒吧', q: 'craft beer bar' },
+            { icon: '🥐', title: '周邊甜點烘焙', sub: '麵包坊・甜點・伴手禮', q: 'bakery dessert' }
+        ];
 
-        const coordsInfo = resolveContextCoords(currentSheetPayload);
-        const sectorCfg = getBatchSearchCenterAndRadius(coordsInfo, recBatchIndex);
-        const hasGemini = Boolean(getGeminiConfig().apiKey);
-
-        const ctrlBox = document.getElementById('sheet-rec-controls');
-        const listBox = document.getElementById('sheet-rec-list');
-        const badgeBox = document.getElementById('sheet-rec-badge');
-        if (ctrlBox) ctrlBox.innerHTML = renderRecControlsHtml();
-        if (badgeBox) badgeBox.innerText = `第 ${recBatchIndex + 1} 批查詢中...`;
-        if (listBox) {
-            listBox.innerHTML = `<div style="font-size:0.78rem; color:var(--sky); padding:10px 4px; font-weight:700;">🔄 正在向圖資${hasGemini ? '與 Gemini 適中模型' : ''}重新檢索「${sectorCfg.sectorLabel}（半徑 ${sectorCfg.osmRadius}m）」新地點...</div>`;
+        const gCfg = getGeminiConfig();
+        let aiStatusHtml = '';
+        if (gCfg.apiKey && geminiRuntimeStatus.state === 'loading') {
+            aiStatusHtml = `<div style="font-size:0.76rem; color:var(--sky); padding:8px 2px; font-weight:700;">⏳ Gemini AI 正在嚴選「${coordsInfo.label}」周邊獨立店家並鎖定座標...</div>`;
+        } else if (gCfg.apiKey && geminiRuntimeStatus.state === 'error' && geminiRuntimeStatus.errorMsg) {
+            aiStatusHtml = `<div style="font-size:0.72rem; color:var(--danger); background:var(--danger-soft); padding:7px 10px; border-radius:9px; margin-bottom:8px;">⚠️ AI 暫時無法回應（${geminiRuntimeStatus.errorMsg.slice(0, 80)}），可直接使用上方 Google Maps 現地雷達。</div>`;
+        } else if (lastGeminiRecs.length) {
+            aiStatusHtml = `<div class="rec-list" style="margin-top:8px;">${renderRecCardsHtml(lastGeminiRecs)}</div>`;
         }
 
-        try {
-            const freshItems = await fetchOpenWorldNearby(coordsInfo, recBatchIndex, true);
-            if (nonce !== sheetRenderNonce) return;
-            const existingNames = new Set(lastOpenDiscoveries.map(i => i.name.toLowerCase().trim()));
-            const newlyAdded = (freshItems || []).filter(i => !existingNames.has(i.name.toLowerCase().trim()));
-            lastOpenDiscoveries = [...newlyAdded, ...lastOpenDiscoveries];
-
-            if (hasGemini) {
-                await triggerGeminiCollaborativePipeline(nonce, true);
-                if (nonce === sheetRenderNonce && geminiRuntimeStatus.state === 'ready') {
-                    showNativeToast(`✨ Gemini (${shortModelDisplayName(geminiRuntimeStatus.modelUsed)}) 已協作生成第 ${recBatchIndex + 1} 批推薦`);
-                }
-            } else {
-                showNativeToast(`✓ 已重新查詢「${sectorCfg.sectorLabel}」，新增 ${newlyAdded.length} 個周邊選項`);
-            }
-        } catch (e) {
-            if (nonce !== sheetRenderNonce) return;
-            showNativeToast('⚠️ 網路查詢逾時，已切換排序組合');
-        } finally {
-            recIsFetching = false;
-            if (nonce === sheetRenderNonce) refreshSheetRecSection();
-        }
+        return `
+            <div class="radar-note">
+                📍 直接鎖定 <strong>${coordsInfo.label}</strong> 座標視角開啟 Google Maps，看真實評分、照片與營業狀態，絕不飄移到其他城市。
+            </div>
+            <div class="radar-grid">
+                ${radarCats.map(c => `
+                    <a href="https://www.google.com/maps/search/${encodeURIComponent(c.q)}/@${lat},${lon},${zoom}z" target="_blank" rel="noopener" class="radar-card">
+                        <span class="radar-card-title">${c.icon} ${c.title} ↗</span>
+                        <span class="radar-card-sub">${c.sub}</span>
+                    </a>
+                `).join('')}
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:4px; border-top:1px dashed var(--border-subtle);">
+                <span style="font-size:0.72rem; font-weight:800; color:var(--text-muted);">✨ AI 嚴選周邊（選配）</span>
+                <button type="button" class="gemini-pill-btn ${gCfg.apiKey ? 'active' : ''}" onclick="manualTriggerGeminiCollab()">
+                    ${!gCfg.apiKey ? '🔑 綁定 Gemini Key' : (geminiRuntimeStatus.state === 'loading' ? '⏳ 搜尋中...' : (lastGeminiRecs.length ? '↻ 重新 AI 嚴選' : '✨ 呼叫 AI 嚴選'))}
+                </button>
+            </div>
+            ${aiStatusHtml}
+        `;
     }
 
     function refreshSheetRecSection() {
         if (!currentSheetPayload) return;
         const coordsInfo = resolveContextCoords(currentSheetPayload);
-        const localRecs = computeHybridRecommendations(currentSheetPayload, coordsInfo, lastLiveWeather, lastOpenDiscoveries);
-        const gCfg = getGeminiConfig();
-
-        let mergedRecs = localRecs;
-        if (gCfg.apiKey && lastGeminiRecs.length) {
-            const filteredAi = lastGeminiRecs.filter(item => {
-                const dims = inferFeatureDimensions(item.rawText);
-                return matchIntentFilter(dims, recIntentFilter);
-            });
-            if (filteredAi.length) {
-                const aiNames = new Set(filteredAi.map(a => a.name.toLowerCase().trim()));
-                const extraLocal = localRecs.filter(l => !aiNames.has(l.name.toLowerCase().trim()));
-                mergedRecs = [...filteredAi, ...extraLocal].slice(0, 4);
-            }
-        }
-
-        const ctrlBox = document.getElementById('sheet-rec-controls');
+        const segBox = document.getElementById('sheet-explore-seg');
         const listBox = document.getElementById('sheet-rec-list');
         const badgeBox = document.getElementById('sheet-rec-badge');
-        const geminiBtn = document.getElementById('sheet-gemini-btn');
 
-        if (geminiBtn) {
-            if (!gCfg.apiKey) {
-                geminiBtn.className = 'gemini-pill-btn';
-                geminiBtn.innerText = '🔑 啟用 Gemini 協作';
-            } else if (geminiRuntimeStatus.state === 'loading') {
-                geminiBtn.className = 'gemini-pill-btn';
-                geminiBtn.innerText = `⏳ ${shortModelDisplayName(gCfg.selectedModel || 'Gemini')} 思考中...`;
-            } else if (geminiRuntimeStatus.state === 'ready') {
-                geminiBtn.className = 'gemini-pill-btn active';
-                geminiBtn.innerText = `✨ ${shortModelDisplayName(geminiRuntimeStatus.modelUsed)} · ${geminiRuntimeStatus.latencySec}s`;
-            } else if (geminiRuntimeStatus.state === 'error') {
-                geminiBtn.className = 'gemini-pill-btn';
-                geminiBtn.innerText = '⚠️ Gemini 協作設定';
-            } else {
-                geminiBtn.className = 'gemini-pill-btn active';
-                geminiBtn.innerText = `✨ ${shortModelDisplayName(gCfg.selectedModel || 'Gemini')}`;
-            }
+        const pocketRecs = computeCuratedNearbyRecs(currentSheetPayload, coordsInfo, lastLiveWeather);
+
+        if (segBox) {
+            segBox.innerHTML = `
+                <button type="button" class="sheet-seg-btn ${sheetExploreTab === 'pocket' ? 'active' : ''}" onclick="setSheetExploreTab('pocket')">🧭 本趟順路口袋 (${pocketRecs.length})</button>
+                <button type="button" class="sheet-seg-btn ${sheetExploreTab === 'radar' ? 'active' : ''}" onclick="setSheetExploreTab('radar')">🔎 找周邊新店</button>
+            `;
         }
-
-        if (ctrlBox) ctrlBox.innerHTML = renderRecControlsHtml();
-        if (listBox) listBox.innerHTML = renderRecCardsHtml(mergedRecs);
         if (badgeBox) {
-            badgeBox.innerText = (gCfg.apiKey && lastGeminiRecs.length)
-                ? `AI 協作 ${mergedRecs.length} 處`
-                : (recNovelOnly ? `新發現 ${mergedRecs.length} 處` : `精選 ${mergedRecs.length} 處`);
+            badgeBox.innerText = sheetExploreTab === 'pocket' ? `同區精選` : coordsInfo.label;
         }
-    }
+        if (!listBox) return;
 
-    function renderRecControlsHtml() {
-        const intents = ['全部', '☕ 咖啡休憩', '🏛️ 建築古蹟', '🍽️ 餐飲小酌', '📸 風景視野'];
-        return `
-            <button type="button" class="rec-pill ${recNovelOnly ? 'active' : ''}" onclick="setRecNovelMode(true)">✨ 只看新發現</button>
-            <button type="button" class="rec-pill ${!recNovelOnly ? 'active' : ''}" onclick="setRecNovelMode(false)">🧭 含行程口袋</button>
-            <button type="button" class="rec-pill shuffle" ${recIsFetching ? 'disabled' : ''} onclick="shuffleSheetRecs()">${recIsFetching ? '⏳ 查詢中...' : '↻ 重新查詢換一批'}</button>
-            ${intents.map(it => `<button type="button" class="rec-pill ${recIntentFilter === it ? 'active' : ''}" onclick="setRecIntent('${it}')">${it}</button>`).join('')}
-        `;
+        if (sheetExploreTab === 'radar') {
+            listBox.innerHTML = renderGoogleRadarPaneHtml(coordsInfo);
+            return;
+        }
+
+        if (!pocketRecs.length) {
+            listBox.innerHTML = `
+                <div style="font-size:0.78rem; color:var(--text-secondary); background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:12px; line-height:1.55;">
+                    行程口袋名單中此區暫無其他相鄰地點。<br>
+                    <button type="button" class="sheet-tool-btn" style="margin-top:8px;" onclick="setSheetExploreTab('radar')">🔎 用 Google Maps 座標雷達找周邊新店 ➔</button>
+                </div>`;
+            return;
+        }
+
+        listBox.innerHTML = `<div class="rec-list">${renderRecCardsHtml(pocketRecs)}</div>`;
     }
 
     function openRecommendedItem(encodedJson) {
@@ -6089,18 +6310,18 @@
                 openThemeCardSheet(item.themeIdx, null);
                 return;
             }
-            if (item.kind === 'poi' && !item.isOpenWorld) {
+            if (item.kind === 'poi') {
                 openPoiCardSheet(item.name, null);
                 return;
             }
             openItemActionSheet({
                 kind: 'discovered',
-                area: item.tag || '周邊新發現',
+                area: item.tag || 'AI 嚴選推薦',
                 lat: item.lat,
                 lon: item.lon,
                 hours: item.hours || '',
                 closed: item.closed || '',
-                kicker: `✨ ${item.source} · ${item.tag || '新探索點'}`,
+                kicker: `✨ AI 嚴選 · ${item.tag || '周邊推薦'}`,
                 title: item.name,
                 mapUrl: item.mapUrl || '',
                 favKey: `poi::${item.name}`,
@@ -6127,18 +6348,19 @@
         }
     }
 
-    const ITIN_NOISE_PREFIX = /^(返抵|抵達|前往|搭乘?|領取|異地還車|退房|寄放行李|寄行李|取行李|逆向先攻|南下段|北上中段|北上終段|晨間第一咖|晨間第二咖|晨湯醒神|國寶)[：:\s]*/;
-    const ITIN_NOISE_SUFFIX = /(高蛋白晚餐|高蛋白補給|豪華海鮮丼早餐|輕量早餐|溫泉放鬆|雙層溫泉舒緩|坐式早餐|手沖醒腦|早春賞梅|快拍|散策|單車精華線|異地還車|二選一|地景建築|池畔倒影|晨光木構|建築美學|寄行李|退房寄放行李|領取運動型越野車|取單車|入境)$/;
-    const GENERIC_TRANSIT_WORDS = new Set(['返抵京都', '京都站', '關西機場', '京都市區', '抵達', '出發', '午餐', '晚餐', '早餐']);
+    const ITIN_NOISE_PREFIX = /^(【已約】|【已安排】|返抵|抵達|前往|搭乘?|領取|異地還車|退房寄箱|退房寄放行李|退房|寄放行李|寄行李|寄箱|取行李|榮取行李|名站取行李|逆向先攻|南下段|北上中段|北上終段|晨間第一咖|晨間第二咖|晨湯醒神|週日晨間第一咖|市區收尾第二咖|步行\s*\d+\s*分返|名鐵赴|搭|返)[：:\s]*/;
+    const ITIN_NOISE_SUFFIX = /(第一咖|第二咖|收尾第二咖|高蛋白晚餐|高蛋白補給|豪華海鮮丼早餐|輕量早餐|免費早餐|免費海景早餐|溫泉放鬆|雙層溫泉舒緩|坐式早餐|手沖醒腦|早春賞梅|快拍|散策|單車精華線|異地還車|二選一|地景建築|池畔倒影|晨光木構|建築美學|寄行李|寄箱|退房寄放行李|領取運動型越野車|取單車|入境|報到|入住卸行李|入住|梳洗換裝|吃滿\s*\d+\s*分|延退專享|延退|斜陽登城|冬夜攝影|機棚見學|機場展望泡湯|展望泡湯|配生啤|平安夜晚餐|聖誕晚餐|小酌|泡湯)$/;
+    const GENERIC_TRANSIT_WORDS = new Set(['返抵京都', '京都站', '關西機場', '京都市區', '抵達', '出發', '午餐', '晚餐', '早餐', '退房', '寄箱', '寄行李', '取行李', '退房寄箱', '入住', '返台', '名站寄箱']);
 
     function stripItineraryFluff(raw) {
         let s = String(raw || '').trim();
         s = s.replace(/約\s*[\d.–-]+\s*km/gi, '').replace(/[\d.]+\s*km/gi, '');
         s = s.replace(/^[（(]|[）)]$/g, '').trim();
         s = s.replace(/^[：:・\-—]+|[：:・\-—]+$/g, '').trim();
-        s = s.replace(ITIN_NOISE_PREFIX, '').trim();
-        s = s.replace(ITIN_NOISE_SUFFIX, '').trim();
-        s = s.replace(ITIN_NOISE_PREFIX, '').trim();
+        for (let i = 0; i < 3; i++) {
+            s = s.replace(ITIN_NOISE_PREFIX, '').trim();
+            s = s.replace(ITIN_NOISE_SUFFIX, '').trim();
+        }
         s = s.replace(/(晚餐|午餐|早餐|咖啡廳|單車補給站)$/, '').trim();
         return s;
     }
@@ -6148,7 +6370,7 @@
         if (!raw) return '';
         if (/^[A-Za-z0-9\s.'&\-éÉ]+$/.test(raw)) {
             const stripped = raw
-                .replace(/\b(Kyoto|Tokyo|Osaka|Takashima|Omi-?Hachiman|Omihachiman|Hikone|Makino|Ishiyama|Otsu|Bangkok|Prague|Budapest|Lisbon|Porto|Barcelona|Madrid|London|Seoul|Taipei|Station|Shichijo|Kawaramachi|Stand|Branch|Main Store|International Airport|Airport|Garden|Temple|Shrine)\b/gi, '')
+                .replace(/\b(Kyoto|Tokyo|Osaka|Yokohama|Nagoya|Inuyama|Gifu|Centrair|Haneda|Takashima|Omi-?Hachiman|Omihachiman|Hikone|Makino|Ishiyama|Otsu|Bangkok|Prague|Budapest|Lisbon|Porto|Barcelona|Madrid|London|Seoul|Taipei|Station|Shichijo|Kawaramachi|Stand|Branch|Main Store|International Airport|Airport|Garden|Temple|Shrine)\b/gi, '')
                 .replace(/\s{2,}/g, ' ')
                 .trim();
             if (stripped.length >= 4) return stripped;
@@ -6159,7 +6381,7 @@
             return withCity || raw;
         }
         const cjkBrand = raw
-            .replace(/(京都駅前店|八條口店|京都七條店|京都七條|近江八幡本店|八幡堀店|本店|分店|站前店)$/, '')
+            .replace(/(京都駅前店|八條口店|京都七條店|京都七條|近江八幡本店|八幡堀店|高岳本店|燈籠橫丁店|名古屋榮店|本店|分店|站前店)$/, '')
             .trim();
         return cjkBrand.length >= 2 ? cjkBrand : raw;
     }
@@ -6182,7 +6404,7 @@
             });
         }
 
-        const mapQ = extractMapUrlQuery(ctx.mapUrl);
+        const mapQ = extractMapUrlQuery(ctx.mapUrl || ctx.map_url || '');
         if (mapQ) {
             const isEn = /^[A-Za-z0-9\s.'&\-éÉ]+$/.test(mapQ);
             pushEntity(mapQ, mapQ, deriveCoreBrand(mapQ), isEn ? 'en' : 'local');
@@ -6196,8 +6418,7 @@
             const itemNameClean = String(item.name || '').replace(/[（(][^）)]*[）)]/g, '').trim();
             const sameMap = mapQ && itemMapQ && mapQ.toLowerCase() === itemMapQ.toLowerCase();
             const sharedToken = itemNameClean.length >= 3 && (titleRaw.includes(itemNameClean) || itemNameClean.includes(titleRaw));
-            const hiroMatch = /弘/.test(titleRaw) && /焼肉処\s*弘/.test(itemNameClean);
-            if (sameMap || sharedToken || hiroMatch) {
+            if (sameMap || sharedToken) {
                 pushEntity(itemNameClean, itemNameClean, deriveCoreBrand(itemNameClean), 'native');
             }
         });
@@ -6246,22 +6467,13 @@
             gbp: 'UK', isk: 'IS', eur: 'EU', czk: 'EU', huf: 'EU'
         };
         if (curMap[cur]) return curMap[cur];
-
-        const tripText = `${(globalData && globalData.trip_meta && globalData.trip_meta.title) || ''} ${ctx.title || ''} ${ctx.area || ''}`.toUpperCase();
-        if (/\b(KIX|NRT|HND|CTS|FUK|OKA|NGO|TAK|MYJ)\b|日本|京都|東京|大阪|北海道|四國/.test(tripText)) return 'JP';
-        if (/\b(BKK|DMK|HKT)\b|泰國|曼谷|普吉/.test(tripText)) return 'TH';
-        if (/\b(LHR|LGW)\b|英國|倫敦/.test(tripText)) return 'UK';
-        if (/\b(KEF)\b|冰島/.test(tripText)) return 'IS';
-        if (/\b(HEL|PRG|BUD|LIS|OPO|BCN|MAD)\b|歐洲|布拉格|布達佩斯|里斯本|巴塞隆納/.test(tripText)) return 'EU';
-        if (/\b(ICN|GMP|CJU)\b|韓國|首爾|濟州/.test(tripText)) return 'KR';
-        if (/\b(HKG)\b|香港/.test(tripText)) return 'HK';
-        if (/\b(TPE|TSA|RMQ|KHH)\b|台灣|台北|台中/.test(tripText)) return 'TW';
         return 'GLOBAL';
     }
 
     function detectJapanTransitUrl(hayText) {
         const s = String(hayText || '').toLowerCase();
-        if (/東京|新宿|澀谷|銀座|橫濱|成田|羽田|新幹線|jr東|山手/.test(s)) return 'https://traininfo.jreast.co.jp/train_info/e/';
+        if (/東京|新宿|澀谷|銀座|橫濱|成田|羽田|jr東|山手/.test(s)) return 'https://traininfo.jreast.co.jp/train_info/e/';
+        if (/名古屋|新幹線|希望號|n700s|東海道|岐阜|犬山|名鐵/.test(s)) return 'https://traininfo.jr-central.co.jp/shinkansen/pc/en/index.html';
         if (/札幌|函館|新千歲|釧路|北海道/.test(s)) return 'https://www3.jrhokkaido.co.jp/webunkou/index_e.html';
         if (/高松|松山|四國|今治|琴平/.test(s)) return 'https://www.jr-shikoku.co.jp/info/';
         return 'https://trafficinfo.westjr.co.jp/kinki.html';
@@ -6300,35 +6512,42 @@
         const cityHint = (coordsInfo && coordsInfo.city) || '';
         const primaryTerm = activeEnt ? activeEnt.local : '';
         const fullHay = `${ctx.kicker || ''} ${ctx.title || ''} ${ctx.area || ''}`;
-        const isFoodOrCafe = ctx.kind === 'poi' || /咖啡|喫茶|牛|鰻|燒肉|焼肉|拉麵|蕎麥|そば|酒|bar|cafe|coffee|tea|茶|年輪|料理|餐廳|美食|早餐|午餐|晚餐/i.test(fullHay);
-        const isTransit = /jr|haruka|新快速|湖西線|琵琶湖線|地鐵|metro|train|station|站|機場/i.test(fullHay);
+        const isFoodOrCafe = ctx.kind === 'poi' || /咖啡|喫茶|牛|鰻|燒肉|焼肉|拉麵|蕎麥|そば|酒|bar|cafe|coffee|tea|茶|年輪|料理|餐廳|美食|早餐|午餐|晚餐|精釀|咖/i.test(fullHay);
+        const isTransit = /jr|haruka|新幹線|名鐵|μ-sky|新快速|地鐵|metro|train|station|站|機場/i.test(fullHay);
 
-        // 1. Google Maps 現地地標卡：開啟官方 Google Maps Place 頁面，直接查看「目前人潮 / 熱門時段 (Popular Times)」與即時營業狀態
         const isDefaultSelection = !customOverrideKeyword && safeIdx === 0;
         const gmapsLiveCrowdUrl = (isDefaultSelection && ctx.mapUrl)
             ? ctx.mapUrl
             : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${primaryTerm} ${cityHint}`.trim())}`;
 
+        const xLiveQuery = region === 'JP'
+            ? `"${primaryTerm}" (混雑 OR 待ち時間 OR 臨時休業)`
+            : (region === 'TW' ? `"${primaryTerm}" (排隊 OR 公休)` : `"${primaryTerm}" ${cityHint}`.trim());
         const chips = [
             {
-                label: '📊 Google Maps 即時人流／熱門時段',
+                label: '📊 即時人流／熱門時段',
                 url: gmapsLiveCrowdUrl,
                 isCrowd: true
+            },
+            {
+                label: region === 'JP' ? '𝕏 排隊／臨時公休' : '𝕏 最新現場回報',
+                url: `https://x.com/search?q=${encodeURIComponent(xLiveQuery)}&f=live`,
+                isXLive: true
             }
         ];
 
         if (region === 'JP') {
             if (isTransit) {
-                chips.push({ label: '🚆 JR 鐵道即時運行情報', url: detectJapanTransitUrl(fullHay) });
+                chips.push({ label: '🚆 鐵道即時運行情報', url: detectJapanTransitUrl(fullHay) });
             }
             if (isFoodOrCafe) {
                 chips.push({
-                    label: '🍽️ Tabelog 評分與菜單',
+                    label: '🍽️ Tabelog 評分',
                     url: `https://www.google.com/search?q=${encodeURIComponent(`site:tabelog.com ${multiLangOr} ${cityHint}`.trim())}`
                 });
             }
             chips.push({
-                label: '📸 IG 官方／最新公休',
+                label: '📸 IG 動態',
                 url: `https://www.google.com/search?q=${encodeURIComponent(`site:instagram.com ${igOrQuery}`.trim())}`
             });
             chips.push({
@@ -6358,7 +6577,7 @@
                 });
             }
             chips.push({
-                label: '📸 IG 官方／最新公休',
+                label: '📸 IG 動態',
                 url: `https://www.google.com/search?q=${encodeURIComponent(`site:instagram.com ${igOrQuery}`.trim())}`
             });
             chips.push({
@@ -6412,40 +6631,14 @@
             });
         }
 
-        return {
-            entities,
-            region,
-            activeEnt,
-            igOrQuery,
-            multiLangOr,
-            chips
-        };
-    }
-
-    function renderWikiKeyPointCardHtml(wiki) {
-        const d = distillWikiKeyPoints(wiki.title, wiki.extract);
-        const bulletsHtml = d.highlights.length
-            ? `<ul class="wiki-bullets">${d.highlights.map(h => `<li>${h}</li>`).join('')}</ul>`
-            : '';
-        return `
-            <div class="wiki-brief-head">
-                <span class="wiki-type-pill">${d.badge.icon} ${d.badge.label}</span>
-                <a href="${wiki.url}" target="_blank" rel="noopener" class="wiki-link">繁中全文 ↗</a>
-            </div>
-            <div class="wiki-tldr">⚡ ${d.tldr}</div>
-            ${bulletsHtml}
-            <details class="wiki-details">
-                <summary>展開完整百科說明 ▾</summary>
-                <p>${d.fullText}</p>
-            </details>
-        `;
+        return { entities, region, activeEnt, igOrQuery, multiLangOr, chips };
     }
 
     function selectSearchKeyword(idx) {
         hapticTick(6);
         activeSearchEntityIdx = idx;
         customOverrideKeyword = '';
-        refreshLookupChipsAndWiki();
+        refreshLookupChips();
     }
 
     function promptCustomSearchKeyword() {
@@ -6455,10 +6648,10 @@
         const trimmed = val.trim();
         if (!trimmed) return;
         customOverrideKeyword = trimmed;
-        refreshLookupChipsAndWiki();
+        refreshLookupChips();
     }
 
-    function refreshLookupChipsAndWiki() {
+    function refreshLookupChips() {
         if (!currentSheetPayload) return;
         const coordsInfo = resolveContextCoords(currentSheetPayload);
         const res = buildSmartLookupResult(currentSheetPayload, coordsInfo);
@@ -6466,33 +6659,11 @@
         const chipsBox = document.getElementById('sheet-query-chips');
         const noteBox = document.getElementById('sheet-query-note');
 
-        if (kwBox) {
-            kwBox.innerHTML = renderKeywordStripHtml(res.entities);
-        }
+        if (kwBox) kwBox.innerHTML = renderKeywordStripHtml(res.entities);
         if (chipsBox) {
-            chipsBox.innerHTML = res.chips.map(ch => `<a href="${ch.url}" target="_blank" rel="noopener" class="live-query-chip ${ch.isCrowd ? 'crowd' : ''}">${ch.label} ↗</a>`).join('');
-        }
-        if (noteBox) {
-            noteBox.innerText = `關鍵字：${res.multiLangOr}（點「Google Maps 即時人流」可直接看熱門時段圖表）`;
+            chipsBox.innerHTML = res.chips.map(ch => `<a href="${ch.url}" target="_blank" rel="noopener" class="live-query-chip ${ch.isCrowd ? 'crowd' : (ch.isXLive ? 'x-live' : '')}">${ch.label} ↗</a>`).join('');
         }
 
-        const targetTerm = res.activeEnt ? res.activeEnt.local : currentSheetPayload.title;
-        const sec = document.getElementById('sheet-wiki-sec');
-        const badge = document.getElementById('sheet-wiki-badge');
-        const box = document.getElementById('sheet-wiki-box');
-        if (sec && box) {
-            sec.style.display = 'block';
-            if (badge) badge.innerText = '維基繁中檢索中';
-            box.innerText = `正在檢索「${targetTerm}」繁中重點...`;
-            fetchZhtwWikipediaBrief(targetTerm).then(wiki => {
-                if (!wiki) {
-                    sec.style.display = 'none';
-                    return;
-                }
-                if (badge) badge.innerText = '● 類型與重點已標記';
-                box.innerHTML = renderWikiKeyPointCardHtml(wiki);
-            }).catch(() => { sec.style.display = 'none'; });
-        }
     }
 
     function renderKeywordStripHtml(entities) {
@@ -6503,19 +6674,18 @@
         const customChip = customOverrideKeyword
             ? `<button type="button" class="kw-chip active" onclick="promptCustomSearchKeyword()">✎ ${customOverrideKeyword}</button>`
             : `<button type="button" class="kw-chip custom" onclick="promptCustomSearchKeyword()">+ 自訂詞</button>`;
-        return `<span class="kw-label">🔍 拆解關鍵字</span>${chips}${customChip}`;
+        return `<span class="kw-label">切換查詢</span>${chips}${customChip}`;
     }
 
     function openItemActionSheet(payload) {
         currentSheetPayload = payload;
         const nonce = ++sheetRenderNonce;
+        sheetExploreTab = 'pocket';
         recBatchIndex = 0;
-        recIsFetching = false;
         shownDiscoveryHistory = new Set();
         activeSearchEntityIdx = 0;
         customOverrideKeyword = '';
         lastLiveWeather = null;
-        lastOpenDiscoveries = [];
         lastGeminiRecs = [];
         geminiRuntimeStatus = { state: 'idle', modelUsed: '', latencySec: '', errorMsg: '', grounded: false };
 
@@ -6528,8 +6698,14 @@
         if (!body || !sheet || !backdrop) return;
 
         const cleanTitle = String(payload.title || '').trim();
-        const gmapsUrl = payload.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanTitle)}`;
-        const appleMapsUrl = `https://maps.apple.com/?q=${encodeURIComponent(cleanTitle)}`;
+        const initialCoords = resolveContextCoords(payload);
+        const gmapsUrl = payload.mapUrl
+            || (initialCoords.precision === 'exact'
+                ? `https://www.google.com/maps/search/?api=1&query=${initialCoords.lat.toFixed(6)},${initialCoords.lon.toFixed(6)}`
+                : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanTitle)}`);
+        const appleMapsUrl = initialCoords.precision === 'exact'
+            ? `https://maps.apple.com/?ll=${initialCoords.lat.toFixed(6)},${initialCoords.lon.toFixed(6)}&q=${encodeURIComponent(cleanTitle)}`
+            : `https://maps.apple.com/?q=${encodeURIComponent(cleanTitle)}`;
         const favBtnHtml = payload.favKey ? `
             <button type="button" class="sheet-tool-btn" id="sheet-fav-btn" onclick="toggleSheetFavorite()">
                 ${isFavItem(payload.favKey) ? '★ 已收藏' : '☆ 收藏'}
@@ -6540,10 +6716,10 @@
             ? `<div class="live-status-strip ${opStatus.level === 'closed' ? 'closed' : (opStatus.level === 'warn' ? 'warn' : '')}">${opStatus.text}</div>`
             : '';
 
-        const coordsInfo = resolveContextCoords(payload);
-        const lookupRes = buildSmartLookupResult(payload, coordsInfo);
-        const chipsHtml = lookupRes.chips.map(ch => `<a href="${ch.url}" target="_blank" rel="noopener" class="live-query-chip ${ch.isCrowd ? 'crowd' : ''}">${ch.label} ↗</a>`).join('');
-        const primaryWikiKeyword = lookupRes.activeEnt ? lookupRes.activeEnt.local : cleanTitle;
+        const lookupRes = buildSmartLookupResult(payload, initialCoords);
+        const chipsHtml = lookupRes.chips.map(ch => `<a href="${ch.url}" target="_blank" rel="noopener" class="live-query-chip ${ch.isCrowd ? 'crowd' : (ch.isXLive ? 'x-live' : '')}">${ch.label} ↗</a>`).join('');
+        const primaryTerm = lookupRes.activeEnt ? lookupRes.activeEnt.local : cleanTitle;
+        const showKwStrip = lookupRes.entities.length > 1;
 
         body.innerHTML = `
             ${payload.kicker ? `<div class="sheet-kicker tabular-nums">${payload.kicker}</div>` : ''}
@@ -6552,134 +6728,122 @@
             <div class="sheet-toolbar">
                 <a href="${gmapsUrl}" target="_blank" rel="noopener" class="sheet-tool-btn primary" onclick="recordMicroMomentSignal('${escapeJsQuote(cleanTitle)}', 0.25); closeNativeSheet();">🗺️ Google Maps 導航</a>
                 <a href="${appleMapsUrl}" target="_blank" rel="noopener" class="sheet-tool-btn" onclick="closeNativeSheet()">🧭 Apple 地圖</a>
-                <button type="button" class="sheet-tool-btn" onclick="copyTextNative('${escapeJsQuote(lookupRes.activeEnt ? lookupRes.activeEnt.local : cleanTitle)}', '地點名稱')">📋 複製名稱</button>
+                <button type="button" class="sheet-tool-btn" onclick="copyTextNative('${escapeJsQuote(primaryTerm)}', '地點名稱')">📋 複製名稱</button>
                 ${favBtnHtml}
             </div>
 
             <div class="sheet-sec">
                 <div class="sheet-sec-head">
-                    <span>📡 即時人流查詢與現地氣象（${coordsInfo.label}）</span>
-                    <span class="sheet-live-badge" id="sheet-weather-badge">LIVE 查詢中</span>
+                    <span id="sheet-loc-heading">📡 現地氣象與查詢（${initialCoords.precision === 'exact' ? initialCoords.label : '定位中...'}）</span>
+                    <span class="sheet-live-badge" id="sheet-weather-badge">讀取中</span>
                 </div>
                 ${opStatusHtml}
                 <div class="live-metrics-grid tabular-nums" id="sheet-weather-grid">
-                    <div class="live-metric"><div class="live-metric-k">🌡️ 現地氣溫／體感</div><div class="live-metric-v">連線讀取中...</div></div>
-                    <div class="live-metric"><div class="live-metric-k">🌅 日出／日落黃金光</div><div class="live-metric-v">連線讀取中...</div></div>
+                    <div class="live-metric"><div class="live-metric-k">🌡️ 現地氣溫／體感</div><div class="live-metric-v">讀取中...</div></div>
+                    <div class="live-metric"><div class="live-metric-k">🌅 日出／日落光線</div><div class="live-metric-v">讀取中...</div></div>
                 </div>
-                <div class="kw-strip" id="sheet-kw-strip">${renderKeywordStripHtml(lookupRes.entities)}</div>
+                ${showKwStrip ? `<div class="kw-strip" id="sheet-kw-strip">${renderKeywordStripHtml(lookupRes.entities)}</div>` : `<div class="kw-strip" id="sheet-kw-strip" style="display:none;"></div>`}
                 <div class="live-query-row" id="sheet-query-chips">${chipsHtml}</div>
-                <div class="query-preview-note" id="sheet-query-note">關鍵字：${lookupRes.multiLangOr}（點「Google Maps 即時人流」可直接看熱門時段圖表）</div>
             </div>
 
-            <div class="sheet-sec" id="sheet-wiki-sec">
+            <div class="sheet-sec" id="sheet-fact-sec" style="display:none;">
                 <div class="sheet-sec-head">
-                    <span>🏛️ 地標定位與重點摘要</span>
-                    <span class="sheet-live-badge" id="sheet-wiki-badge">維基繁中萃取中</span>
+                    <span>📷 地標實景與資訊</span>
                 </div>
-                <div class="wiki-brief" id="sheet-wiki-box">正在萃取台灣繁體中文百科重點...</div>
+                <div class="fact-card" id="sheet-fact-box"></div>
             </div>
 
             <div class="sheet-sec">
                 <div class="sheet-sec-head">
-                    <span>🧠 周邊開放探索與即時協作</span>
-                    <div style="display:inline-flex; align-items:center; gap:5px;">
-                        <button type="button" class="gemini-pill-btn" id="sheet-gemini-btn" onclick="openGeminiSettingsSheet()">🔑 啟用 Gemini 協作</button>
-                        <span class="sheet-live-badge" id="sheet-rec-badge">正在掃描周邊...</span>
-                    </div>
+                    <span>🧭 順路口袋與周邊</span>
+                    <span class="sheet-live-badge" id="sheet-rec-badge">同區精選</span>
                 </div>
-                <div class="rec-controls" id="sheet-rec-controls">
-                    ${renderRecControlsHtml()}
-                </div>
-                <div class="rec-list" id="sheet-rec-list">
-                    <div style="font-size:0.78rem; color:var(--text-muted); padding:6px 2px;">正在透過繁中維基地理百科與 OpenStreetMap 圖資搜尋周邊新選項...</div>
-                </div>
+                <div class="sheet-seg-bar" id="sheet-explore-seg"></div>
+                <div id="sheet-rec-list"></div>
             </div>
         `;
 
         backdrop.classList.add('open');
         sheet.classList.add('open');
+        refreshSheetRecSection();
 
-        // 1. Open-Meteo 現地即時氣象
-        fetchLiveSpotWeather(coordsInfo).then(w => {
-            if (nonce !== sheetRenderNonce) return;
-            lastLiveWeather = w;
-            const badge = document.getElementById('sheet-weather-badge');
-            const grid = document.getElementById('sheet-weather-grid');
-            if (badge) badge.innerText = '● Open-Meteo LIVE';
-            if (grid && w) {
-                const windWarn = w.windKmh !== null && w.windKmh >= 18 ? '（風勢偏強）' : '';
-                grid.innerHTML = `
-                    <div class="live-metric">
-                        <div class="live-metric-k">🌡️ 現地氣溫 ／ 體感</div>
-                        <div class="live-metric-v">${w.temp !== null ? `${w.temp}°C` : '—'}（體感 ${w.feelsLike !== null ? `${w.feelsLike}°C` : '—'}）</div>
-                    </div>
-                    <div class="live-metric">
-                        <div class="live-metric-k">💨 風速 ／ 降雨率</div>
-                        <div class="live-metric-v">${w.windKmh !== null ? `${w.windKmh} km/h${windWarn}` : '—'} · ${w.rainProb !== null ? `${w.rainProb}%` : '—'}</div>
-                    </div>
-                    <div class="live-metric" style="grid-column: 1 / -1;">
-                        <div class="live-metric-k">📸 當地日出 ／ 日落時間（前後 1h 為最佳斜光窗口）</div>
-                        <div class="live-metric-v">🌅 日出 ${w.sunrise} 　｜　🌇 日落 ${w.sunset}</div>
-                    </div>
-                `;
-            }
-            refreshSheetRecSection();
-        }).catch(() => {
-            if (nonce !== sheetRenderNonce) return;
-            const badge = document.getElementById('sheet-weather-badge');
-            if (badge) badge.innerText = '離線模式';
-        });
-
-        // 2. 100% 繁體中文（zh-tw）維基百科重點萃取
         (async () => {
-            let wiki = await fetchZhtwWikipediaBrief(primaryWikiKeyword);
-            if (!wiki && lookupRes.entities.length > 1) {
-                for (const ent of lookupRes.entities.slice(1, 3)) {
-                    wiki = await fetchZhtwWikipediaBrief(ent.local);
-                    if (wiki) break;
-                }
-            }
+            const coordsInfo = await resolveCoordsAsync(payload);
             if (nonce !== sheetRenderNonce) return;
-            const sec = document.getElementById('sheet-wiki-sec');
-            const badge = document.getElementById('sheet-wiki-badge');
-            const box = document.getElementById('sheet-wiki-box');
-            if (!wiki) {
-                if (sec) sec.style.display = 'none';
-                return;
-            }
-            if (badge) badge.innerText = '● 類型與重點已標記';
-            if (box) box.innerHTML = renderWikiKeyPointCardHtml(wiki);
-        })();
 
-        // 3. Stage 1 開放世界圖資探索 ＋ Stage 2 Gemini 即時協作重排生成
-        fetchOpenWorldNearby(coordsInfo, 0, false).then(items => {
-            if (nonce !== sheetRenderNonce) return;
-            lastOpenDiscoveries = items || [];
-            refreshSheetRecSection();
-            if (getGeminiConfig().apiKey) {
-                triggerGeminiCollaborativePipeline(nonce, false);
+            const locHeading = document.getElementById('sheet-loc-heading');
+            if (locHeading) {
+                locHeading.innerText = `📡 現地氣象與查詢（${coordsInfo.label}）`;
             }
-        }).catch(() => {
-            if (nonce !== sheetRenderNonce) return;
-            lastOpenDiscoveries = [];
-            refreshSheetRecSection();
-            if (getGeminiConfig().apiKey) {
-                triggerGeminiCollaborativePipeline(nonce, false);
+
+            const updatedLookup = buildSmartLookupResult(payload, coordsInfo);
+            const chipsBox = document.getElementById('sheet-query-chips');
+            if (chipsBox) {
+                chipsBox.innerHTML = updatedLookup.chips.map(ch => `<a href="${ch.url}" target="_blank" rel="noopener" class="live-query-chip ${ch.isCrowd ? 'crowd' : (ch.isXLive ? 'x-live' : '')}">${ch.label} ↗</a>`).join('');
             }
-        });
+            refreshSheetRecSection();
+
+            // 1. 現地即時氣象
+            fetchLiveSpotWeather(coordsInfo).then(w => {
+                if (nonce !== sheetRenderNonce) return;
+                lastLiveWeather = w;
+                const badge = document.getElementById('sheet-weather-badge');
+                const grid = document.getElementById('sheet-weather-grid');
+                if (badge) badge.innerText = '● 即時氣象';
+                if (grid && w) {
+                    const windWarn = w.windKmh !== null && w.windKmh >= 18 ? '（風偏強）' : '';
+                    grid.innerHTML = `
+                        <div class="live-metric">
+                            <div class="live-metric-k">🌡️ 現地氣溫 ／ 體感</div>
+                            <div class="live-metric-v">${w.temp !== null ? `${w.temp}°C` : '—'}（體感 ${w.feelsLike !== null ? `${w.feelsLike}°C` : '—'}）</div>
+                        </div>
+                        <div class="live-metric">
+                            <div class="live-metric-k">💨 風速 ／ 降雨率</div>
+                            <div class="live-metric-v">${w.windKmh !== null ? `${w.windKmh} km/h${windWarn}` : '—'} · ${w.rainProb !== null ? `${w.rainProb}%` : '—'}</div>
+                        </div>
+                        <div class="live-metric" style="grid-column: 1 / -1;">
+                            <div class="live-metric-k">📸 日出 ／ 日落時間（前後 1h 為最佳斜光窗口）</div>
+                            <div class="live-metric-v">🌅 日出 ${w.sunrise} 　｜　🌇 日落 ${w.sunset}</div>
+                        </div>
+                    `;
+                }
+                refreshSheetRecSection();
+            }).catch(() => {
+                if (nonce !== sheetRenderNonce) return;
+                const badge = document.getElementById('sheet-weather-badge');
+                if (badge) badge.innerText = '離線模式';
+            });
+
+            // 2. 地標實景與實用基本資訊（無有效資料則自動隱藏）
+            fetchStructuredPlaceFact(payload, coordsInfo, primaryTerm).then(fact => {
+                if (nonce !== sheetRenderNonce) return;
+                const sec = document.getElementById('sheet-fact-sec');
+                const box = document.getElementById('sheet-fact-box');
+                if (!fact) {
+                    if (sec) sec.style.display = 'none';
+                    return;
+                }
+                if (sec) sec.style.display = 'block';
+                if (box) box.innerHTML = renderStructuredFactCardHtml(fact);
+            }).catch(() => {
+                if (nonce !== sheetRenderNonce) return;
+                const sec = document.getElementById('sheet-fact-sec');
+                if (sec) sec.style.display = 'none';
+            });
+        })();
     }
 
     function renderRecCardsHtml(recs) {
-        if (!recs || !recs.length) {
-            return `<div style="font-size:0.78rem; color:var(--text-muted); padding:6px 2px;">此篩選條件下暫無其他選項，可點上方「↻ 重新查詢換一批」擴大搜尋半徑或切換「全部」類型。</div>`;
-        }
+        if (!recs || !recs.length) return '';
         return recs.map(r => {
-            const navUrl = r.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name)}`;
+            const navUrl = r.mapUrl
+                || (typeof r.lat === 'number' && typeof r.lon === 'number'
+                    ? `https://www.google.com/maps/search/?api=1&query=${r.lat.toFixed(6)},${r.lon.toFixed(6)}`
+                    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name)}`);
             const distText = r.customEtaLabel || formatDistanceAndEta(r.distMeters, r.mode);
-            const cat = r.catBadge || { icon: '📍', label: r.tag || '探索點', cls: 'rec-cat-other' };
+            const cat = r.catBadge || { icon: '📍', label: r.tag || '精選地點', cls: 'rec-cat-other' };
             const encoded = encodeURIComponent(JSON.stringify({
                 kind: r.kind || 'discovered',
-                isOpenWorld: Boolean(r.isOpenWorld),
                 themeIdx: typeof r.themeIdx === 'number' ? r.themeIdx : -1,
                 name: r.name,
                 tag: cat.label,
@@ -6688,30 +6852,27 @@
                 hours: r.hours,
                 closed: r.closed,
                 source: r.source,
-                mapUrl: r.mapUrl
+                mapUrl: navUrl
             }));
-            const siteBtn = r.externalSite && /^https?:\/\//i.test(r.externalSite)
-                ? `<a href="${r.externalSite}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="map-chip" style="padding:2px 8px;">🌐 官網</a>`
-                : '';
+
+            const metaRight = r.hours ? `🕒 ${r.hours}` : (r.area || r.source || '');
 
             return `
-                <div class="rec-card ${r.isAiCurated ? 'is-ai' : (r.isOpenWorld ? 'is-novel' : '')}" onclick="openRecommendedItem('${encoded}')">
+                <div class="rec-card ${r.isAiCurated ? 'is-ai' : ''}" onclick="openRecommendedItem('${encoded}')">
                     <div class="rec-top">
                         <div class="rec-badges-left">
-                            <span class="rec-cat-badge ${cat.cls}">${cat.icon} ${cat.label}</span>
-                            ${r.isAiCurated ? `<span class="rec-ai-tag">✨ AI 協作</span>` : ''}
+                            <span class="rec-cat-badge ${cat.cls}">${cat.icon} ${r.tag || cat.label}</span>
                             ${distText ? `<span class="rec-dist-pill">📍 ${distText}</span>` : ''}
                         </div>
-                        <span class="rec-score tabular-nums">${r.pct}% 契合</span>
+                        ${r.badgeReason ? `<span class="rec-reason-pill">${r.badgeReason}</span>` : ''}
                     </div>
                     <div class="rec-name">${r.name}</div>
                     <div class="rec-keypoint">⚡ ${r.keyPointText}</div>
                     ${r.whyText ? `<div class="rec-why">${r.whyText}</div>` : ''}
                     <div class="rec-foot tabular-nums">
-                        <span>來源：${r.source}</span>
+                        <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${metaRight}</span>
                         <div class="rec-foot-actions">
-                            ${siteBtn}
-                            <a href="${navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="map-chip" style="padding:2px 8px;">📊 人流／導航</a>
+                            <a href="${navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="map-chip" style="padding:2px 8px;">📍 導航</a>
                         </div>
                     </div>
                 </div>
@@ -6727,7 +6888,6 @@
         const active = isFavItem(currentSheetPayload.favKey);
         if (!wasFav && active) {
             recordMicroMomentSignal(currentSheetPayload.title || '', 0.35);
-            // 若是開放探索新發現的地點，同步存進本地自訂收藏庫，方便在「探索 → 美食與咖啡」直接看到
             if (currentSheetPayload.discoveredObj && globalData && Array.isArray(globalData.poi_database)) {
                 const d = currentSheetPayload.discoveredObj;
                 if (!globalData.poi_database.some(p => p.name === d.name)) {
@@ -6735,6 +6895,8 @@
                         area: '✨ 新發現收藏',
                         tag: d.tag || '周邊新發現',
                         name: d.name,
+                        lat: d.lat,
+                        lon: d.lon,
                         map_url: d.mapUrl || '',
                         hours: d.hours || '',
                         signature: d.source || '開放探索發現',
@@ -6769,18 +6931,30 @@
         const s = dayObj && dayObj.schedule && dayObj.schedule[slotIdx];
         if (!s) return;
         const parsed = parseActivityTitle(s.activity);
-        const matchedPoi = ((globalData && globalData.poi_database) || []).find(p => parsed.title.includes(p.name) || p.name.includes(parsed.title));
+        const sMapQ = extractMapUrlQuery(s.map_url || '').toLowerCase();
+        const matchedPoi = ((globalData && globalData.poi_database) || []).find(p => {
+            const pMapQ = extractMapUrlQuery(p.map_url || '').toLowerCase();
+            return (sMapQ && pMapQ && sMapQ === pMapQ) || parsed.title.includes(p.name) || p.name.includes(parsed.title);
+        });
+        const matchedTheme = ((globalData && globalData.theme_guide) || []).find(g => {
+            const gMapQ = extractMapUrlQuery(g.map_url || '').toLowerCase();
+            return (sMapQ && gMapQ && sMapQ === gMapQ) || parsed.title.includes(g.name) || g.name.includes(parsed.title);
+        });
 
         openItemActionSheet({
             kind: 'schedule',
             dayNum,
             timeStr: s.time || '',
-            area: matchedPoi ? matchedPoi.area : '',
-            hours: matchedPoi ? matchedPoi.hours : '',
+            lat: typeof s.lat === 'number' ? s.lat : (typeof matchedPoi?.lat === 'number' ? matchedPoi.lat : matchedTheme?.lat),
+            lon: typeof s.lon === 'number' ? s.lon : (typeof matchedPoi?.lon === 'number' ? matchedPoi.lon : matchedTheme?.lon),
+            coords: s.coords || matchedPoi?.coords || matchedTheme?.coords || '',
+            wikidataId: s.wikidata_id || matchedTheme?.wikidata_id || matchedPoi?.wikidata_id || '',
+            area: s.area || (matchedPoi ? matchedPoi.area : (matchedTheme ? matchedTheme.area : '')),
+            hours: matchedPoi ? matchedPoi.hours : (matchedTheme ? (matchedTheme.hours || matchedTheme.time || '') : ''),
             closed: matchedPoi ? matchedPoi.closed : '',
             kicker: `DAY ${dayNum} · ${s.time || '--:--'}${parsed.kicker ? ` · ${parsed.kicker}` : ''}`,
             title: parsed.title,
-            mapUrl: s.map_url || (matchedPoi ? matchedPoi.map_url : '')
+            mapUrl: s.map_url || (matchedPoi ? matchedPoi.map_url : (matchedTheme ? matchedTheme.map_url : ''))
         });
     }
 
@@ -6791,6 +6965,10 @@
         openItemActionSheet({
             kind: 'theme',
             timeStr: g.time || '',
+            lat: g.lat,
+            lon: g.lon,
+            coords: g.coords || '',
+            wikidataId: g.wikidata_id || '',
             area: g.area || '',
             hours: g.hours || g.time || '',
             closed: '',
@@ -6810,6 +6988,10 @@
         openItemActionSheet({
             kind: 'poi',
             timeStr: f.hours || '',
+            lat: f.lat,
+            lon: f.lon,
+            coords: f.coords || '',
+            wikidataId: f.wikidata_id || '',
             area: f.area || '',
             hours: f.hours || '',
             closed: f.closed || '',
@@ -6879,7 +7061,7 @@
 
     /* ================= 7. 目的地國家自學習畫像引擎 ＋ Gemini API 本機協作引擎 ================= */
     const GEMINI_CFG_STORAGE_KEY = 'trip_gemini_collab_cfg_v1';
-    const GEMINI_RESP_CACHE_KEY = 'trip_gemini_resp_cache_v2';
+    const GEMINI_RESP_CACHE_KEY = 'trip_gemini_resp_cache_v3';
     const COUNTRY_TRAITS_STORAGE_KEY = 'trip_dest_country_traits_v1';
     const GEMINI_MODEL_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -7493,6 +7675,7 @@
                 keyPointText: String(obj.key_point || '').trim() || catBadge.label,
                 whyText: obj.why ? `✨ AI 協作洞察：${String(obj.why).trim()}` : '',
                 pct: scoreNum,
+                badgeReason: 'AI 嚴選推薦',
                 mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}`,
                 rawText: `${name} ${obj.category || ''} ${obj.key_point || ''} ${obj.why || ''}`
             };
