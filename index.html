@@ -32,7 +32,10 @@
 <div class="lock-guest-zone">
 <button type="button" class="lock-guest-btn" onclick="triggerGuestJsonUpload()">📂 匯入我的行程 (.json)</button>
 <div id="lock-saved-guest-list" class="lock-saved-list"></div>
-<button type="button" class="lock-template-link" onclick="downloadTripTemplateJson()">沒有檔案？下載標準 JSON 行程範本</button>
+<div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
+<a href="guide.html" target="_blank" rel="noopener" class="lock-template-link" style="text-decoration:none; color:var(--accent); font-weight:800;">📖 新手教學（Excel 轉 JSON）↗</a>
+<button type="button" class="lock-template-link" onclick="downloadTripTemplateJson()">📄 下載 JSON 範本</button>
+</div>
 </div>
 </div>
 <div class="app-shell">
