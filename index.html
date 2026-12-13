@@ -65,9 +65,9 @@ onkeydown="handleExploreQueryKeydown(event)">
 <button type="button" id="explore-ai-btn" class="explore-ai-trigger" onclick="triggerExploreAiSearch(false)">✨ 問 AI</button>
 </div>
 <div class="segmented-bar">
-<button class="seg-btn active" id="seg-theme" onclick="switchSubPane('explore', 'theme')">✨ 主題絕景</button>
-<button class="seg-btn" id="seg-poi" onclick="switchSubPane('explore', 'poi')">☕ 美食與咖啡</button>
-<button class="seg-btn" id="seg-explore-ai" onclick="switchSubPane('explore', 'explore-ai')">🤖 AI 推薦</button>
+<button class="seg-btn active" id="seg-theme" onclick="switchSubPane('explore', 'theme')">絕景</button>
+<button class="seg-btn" id="seg-poi" onclick="switchSubPane('explore', 'poi')">美食</button>
+<button class="seg-btn" id="seg-explore-ai" onclick="switchSubPane('explore', 'explore-ai')">隨行 AI</button>
 </div>
 </div>
 <div id="theme" class="sub-pane active">
@@ -369,9 +369,7 @@ const st = window.getCoreState ? window.getCoreState() : {};
 const heading = document.getElementById('topbar-title');
 const actionBtn = document.getElementById('topbar-action-btn');
 if (heading) {
-heading.innerText = tabId === 'dashboard'
-? ((st.globalData && st.globalData.trip_meta && st.globalData.trip_meta.title) || '旅程看板')
-: ((window.TAB_TITLES && window.TAB_TITLES[tabId]) || '隨身旅圖');
+heading.innerText = (window.TAB_TITLES && window.TAB_TITLES[tabId]) || '隨身旅圖';
 }
 if (!actionBtn) return;
 const isGuest = st.currentTripSourceMeta && st.currentTripSourceMeta.mode === 'guest';
