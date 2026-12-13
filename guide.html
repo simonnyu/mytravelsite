@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#090b0e" id="meta-theme-color">
-    <title>隨身旅圖 Travel Compass — 特色功能與手機零門檻上手教學</title>
+    <title>隨身旅圖 Travel Compass — 新手上手與 Excel 轉 JSON 教學</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
             --bg-app: #090b0e;
             --bg-card: #12151b;
             --bg-card-alt: #181c24;
-            --bg-glass: rgba(15, 18, 24, 0.88);
+            --bg-glass: rgba(15, 18, 24, 0.86);
             --text-primary: #f4f6f9;
             --text-secondary: #a1aab8;
             --text-muted: #6c7686;
@@ -30,7 +30,7 @@
             --danger-soft: rgba(248, 113, 113, 0.14);
             --border-subtle: rgba(255, 255, 255, 0.08);
             --border-strong: rgba(255, 255, 255, 0.16);
-            --hero-grad: linear-gradient(155deg, rgba(245, 158, 11, 0.16) 0%, rgba(18, 21, 27, 0.97) 55%, rgba(56, 189, 248, 0.10) 100%);
+            --hero-grad: linear-gradient(155deg, rgba(245, 158, 11, 0.14) 0%, rgba(18, 21, 27, 0.96) 55%, rgba(56, 189, 248, 0.09) 100%);
             --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
         }
 
@@ -38,7 +38,7 @@
             --bg-app: #f7f3ec;
             --bg-card: #fffdf9;
             --bg-card-alt: #f2ebe0;
-            --bg-glass: rgba(247, 243, 236, 0.92);
+            --bg-glass: rgba(247, 243, 236, 0.9);
             --text-primary: #2d241c;
             --text-secondary: #685848;
             --text-muted: #8c7b6a;
@@ -55,7 +55,7 @@
             --danger-soft: rgba(192, 57, 43, 0.11);
             --border-subtle: rgba(92, 77, 60, 0.14);
             --border-strong: rgba(92, 77, 60, 0.25);
-            --hero-grad: linear-gradient(155deg, rgba(177, 91, 44, 0.13) 0%, #fffdf9 58%, rgba(30, 111, 163, 0.08) 100%);
+            --hero-grad: linear-gradient(155deg, rgba(177, 91, 44, 0.12) 0%, #fffdf9 58%, rgba(30, 111, 163, 0.08) 100%);
             --shadow-card: 0 8px 22px rgba(72, 56, 38, 0.08);
         }
 
@@ -78,10 +78,10 @@
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 11px 16px;
+            padding: 12px 16px;
         }
         .topbar-inner {
-            max-width: 860px;
+            max-width: 820px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -94,7 +94,7 @@
             min-width: 0;
         }
         .brand-kicker {
-            font-size: 0.62rem;
+            font-size: 0.64rem;
             font-weight: 800;
             letter-spacing: 1.1px;
             color: var(--accent);
@@ -102,7 +102,7 @@
         }
         .brand-title {
             font-family: 'Noto Serif TC', serif;
-            font-size: 1rem;
+            font-size: 1.02rem;
             font-weight: 900;
         }
         .topbar-actions {
@@ -115,7 +115,7 @@
             border: 1px solid var(--border-strong);
             background: var(--bg-card);
             color: var(--text-primary);
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             font-weight: 700;
             padding: 7px 11px;
             border-radius: 999px;
@@ -124,7 +124,6 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            white-space: nowrap;
             transition: transform 0.12s ease, border-color 0.15s ease;
         }
         .pill-btn:active { transform: scale(0.96); }
@@ -136,19 +135,19 @@
         }
 
         .page {
-            max-width: 860px;
+            max-width: 820px;
             margin: 0 auto;
-            padding: 16px 14px 72px;
+            padding: 18px 16px 64px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 18px;
         }
 
         .hero {
             background: var(--hero-grad);
             border: 1px solid var(--border-strong);
             border-radius: 22px;
-            padding: 20px 18px;
+            padding: 22px 20px;
             box-shadow: var(--shadow-card);
         }
         .hero-badge {
@@ -166,34 +165,25 @@
         .hero h1 {
             margin: 0 0 8px;
             font-family: 'Noto Serif TC', serif;
-            font-size: clamp(1.28rem, 4.2vw, 1.72rem);
-            line-height: 1.32;
+            font-size: clamp(1.32rem, 3.6vw, 1.75rem);
+            line-height: 1.3;
         }
         .hero p {
-            margin: 0 0 14px;
+            margin: 0 0 16px;
             color: var(--text-secondary);
-            font-size: 0.86rem;
-        }
-        .hero-cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 16px;
+            font-size: 0.88rem;
         }
 
         .flow-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-        }
-        @media (min-width: 640px) {
-            .flow-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
         }
         .flow-step {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
-            padding: 11px 12px;
+            padding: 12px 13px;
             text-decoration: none;
             color: inherit;
             transition: border-color 0.15s ease, transform 0.15s ease;
@@ -201,44 +191,40 @@
         .flow-step:hover { border-color: var(--accent); transform: translateY(-1px); }
         .flow-num {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.66rem;
+            font-size: 0.68rem;
             font-weight: 800;
             color: var(--accent);
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
         .flow-name {
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             font-weight: 800;
             margin-bottom: 3px;
         }
         .flow-desc {
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             color: var(--text-secondary);
-            line-height: 1.42;
+            line-height: 1.45;
         }
 
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 20px;
-            padding: 18px 16px;
+            padding: 18px;
             box-shadow: var(--shadow-card);
-            scroll-margin-top: 68px;
-        }
-        @media (min-width: 640px) {
-            .card { padding: 20px; }
         }
         .step-head {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
         }
         .step-tag {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.67rem;
+            font-size: 0.68rem;
             font-weight: 800;
             color: var(--accent);
             background: var(--accent-soft);
@@ -259,170 +245,6 @@
             margin: 6px 0 12px;
         }
 
-        /* 特色亮點 Bento 網格 */
-        .feature-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        @media (min-width: 640px) {
-            .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        .feat-card {
-            background: var(--bg-card-alt);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .feat-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .feat-title-wrap {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .feat-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.05rem;
-            background: var(--accent-soft);
-            flex-shrink: 0;
-        }
-        .feat-icon.sky { background: var(--sky-soft); }
-        .feat-icon.emerald { background: var(--emerald-soft); }
-        .feat-icon.violet { background: var(--violet-soft); }
-        .feat-title {
-            font-size: 0.9rem;
-            font-weight: 800;
-            line-height: 1.3;
-        }
-        .feat-pill {
-            font-size: 0.66rem;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            white-space: nowrap;
-        }
-        .feat-pill.hot { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-        .feat-pill.live { color: var(--emerald); border-color: var(--emerald); background: var(--emerald-soft); }
-        .feat-desc {
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            line-height: 1.52;
-            margin: 0;
-        }
-        .feat-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-top: 2px;
-        }
-        .feat-mini-tag {
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            padding: 2px 7px;
-            border-radius: 6px;
-        }
-
-        /* 方式切換 Segmented Tabs */
-        .method-tabs {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 6px;
-            background: var(--bg-card-alt);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 5px;
-            margin: 12px 0 14px;
-        }
-        .method-tab {
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--text-secondary);
-            font-size: 0.76rem;
-            font-weight: 800;
-            padding: 9px 6px;
-            border-radius: 10px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            line-height: 1.25;
-            transition: all 0.15s ease;
-        }
-        .method-tab small {
-            font-size: 0.64rem;
-            font-weight: 600;
-            opacity: 0.8;
-        }
-        .method-tab.active {
-            background: var(--bg-card);
-            color: var(--text-primary);
-            border-color: var(--accent);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-        }
-        .method-tab.active small { color: var(--accent); opacity: 1; }
-        .method-pane { display: none; }
-        .method-pane.active { display: block; }
-
-        /* 步驟清單（手機友善視覺引導） */
-        .mini-steps {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin: 10px 0 12px;
-        }
-        .mini-step-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            background: var(--bg-card-alt);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 0.8rem;
-        }
-        .mini-step-num {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: var(--accent);
-            color: var(--accent-text);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 900;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 1px;
-        }
-        .mini-step-body {
-            flex: 1;
-            min-width: 0;
-            color: var(--text-secondary);
-        }
-        .mini-step-body strong { color: var(--text-primary); }
-
         .table-wrap {
             overflow-x: auto;
             border: 1px solid var(--border-subtle);
@@ -433,16 +255,16 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.75rem;
-            min-width: 520px;
+            font-size: 0.76rem;
+            min-width: 540px;
         }
         th, td {
             text-align: left;
-            padding: 8px 10px;
+            padding: 9px 11px;
             border-bottom: 1px solid var(--border-subtle);
         }
         th {
-            font-size: 0.7rem;
+            font-size: 0.71rem;
             font-weight: 800;
             color: var(--accent);
             background: rgba(245, 158, 11, 0.06);
@@ -462,7 +284,7 @@
             color: var(--text-primary);
             font-size: 0.8rem;
             font-weight: 700;
-            padding: 10px 14px;
+            padding: 9px 14px;
             border-radius: 12px;
             cursor: pointer;
             text-decoration: none;
@@ -484,19 +306,16 @@
             background: var(--emerald-soft);
             border-color: var(--emerald);
             color: var(--emerald);
-            font-weight: 800;
         }
         .btn.sky {
             background: var(--sky-soft);
             border-color: var(--sky);
             color: var(--sky);
-            font-weight: 800;
         }
-        .btn.full-mobile { flex: 1 1 200px; }
 
         .opt-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
             gap: 10px;
             margin: 10px 0 12px;
         }
@@ -506,7 +325,7 @@
             gap: 4px;
         }
         .field-box label {
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             font-weight: 800;
             color: var(--text-secondary);
         }
@@ -515,71 +334,42 @@
             color: var(--text-primary);
             border: 1px solid var(--border-strong);
             border-radius: 10px;
-            padding: 9px 11px;
-            font-size: 0.84rem;
+            padding: 8px 10px;
+            font-size: 0.82rem;
             font-family: inherit;
         }
-        .field-box select:focus, .field-box input:focus {
-            outline: none;
-            border-color: var(--accent);
+
+        .code-box {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-strong);
+            border-radius: 13px;
+            padding: 12px 13px;
+            font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+            font-size: 0.74rem;
+            line-height: 1.58;
+            color: var(--text-primary);
+            max-height: 280px;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
         }
 
-        textarea.draft-input, textarea.json-input {
+        textarea.json-input {
             width: 100%;
-            min-height: 150px;
+            min-height: 185px;
             background: var(--bg-card-alt);
             color: var(--text-primary);
             border: 1px solid var(--border-strong);
             border-radius: 13px;
             padding: 12px;
-            font-size: 0.82rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
             line-height: 1.55;
             resize: vertical;
-            font-family: inherit;
         }
-        textarea.json-input {
-            min-height: 170px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-        }
-        textarea.draft-input:focus, textarea.json-input:focus {
+        textarea.json-input:focus {
             outline: none;
             border-color: var(--accent);
-        }
-
-        details.prompt-acc {
-            margin-top: 10px;
-            background: var(--bg-card-alt);
-            border: 1px solid var(--border-subtle);
-            border-radius: 13px;
-            overflow: hidden;
-        }
-        details.prompt-acc summary {
-            padding: 10px 13px;
-            font-size: 0.77rem;
-            font-weight: 800;
-            color: var(--text-secondary);
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        details.prompt-acc summary::-webkit-details-marker { display: none; }
-        details.prompt-acc[open] summary {
-            border-bottom: 1px solid var(--border-subtle);
-            color: var(--accent);
-        }
-        .code-box {
-            padding: 12px 13px;
-            font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
-            font-size: 0.72rem;
-            line-height: 1.56;
-            color: var(--text-primary);
-            max-height: 260px;
-            overflow: auto;
-            white-space: pre-wrap;
-            word-break: break-word;
         }
 
         .status-box {
@@ -623,40 +413,35 @@
             color: var(--text-secondary);
         }
 
-        .two-col {
+        .ai-compare {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 11px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
             margin-top: 10px;
         }
-        @media (min-width: 620px) {
-            .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        .info-tile {
+        .ai-card {
             background: var(--bg-card-alt);
             border: 1px solid var(--border-subtle);
             border-radius: 15px;
             padding: 14px;
         }
-        .info-tile.gemini { border-top: 3px solid var(--violet); }
-        .info-tile.openai { border-top: 3px solid var(--emerald); }
-        .info-tile.ios { border-top: 3px solid var(--sky); }
-        .info-tile.android { border-top: 3px solid var(--accent); }
-        .info-tile h3 {
+        .ai-card.gemini { border-top: 3px solid var(--violet); }
+        .ai-card.openai { border-top: 3px solid var(--emerald); }
+        .ai-card h3 {
             margin: 0 0 6px;
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 6px;
         }
-        .info-tile ul, .info-tile ol {
+        .ai-card ul {
             margin: 8px 0 10px;
             padding-left: 18px;
-            font-size: 0.78rem;
+            font-size: 0.79rem;
             color: var(--text-secondary);
         }
-        .info-tile li { margin-bottom: 4px; }
+        .ai-card li { margin-bottom: 4px; }
 
         .callout {
             background: var(--bg-card-alt);
@@ -666,10 +451,7 @@
             font-size: 0.78rem;
             color: var(--text-secondary);
             margin-top: 10px;
-            line-height: 1.55;
         }
-        .callout.warn { border-left-color: var(--accent); }
-        .callout.safe { border-left-color: var(--emerald); }
 
         .toast {
             position: fixed;
@@ -680,21 +462,19 @@
             color: var(--bg-app);
             font-size: 0.8rem;
             font-weight: 800;
-            padding: 10px 16px;
+            padding: 9px 16px;
             border-radius: 999px;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s ease, transform 0.2s ease;
             z-index: 99;
-            max-width: 90vw;
-            text-align: center;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
         .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
         code {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85em;
+            font-size: 0.86em;
             background: rgba(128, 128, 128, 0.16);
             padding: 1px 5px;
             border-radius: 5px;
@@ -706,173 +486,125 @@
 <header class="topbar">
     <div class="topbar-inner">
         <div class="brand">
-            <span class="brand-kicker">TRAVEL COMPASS · 旅伴上手指南</span>
-            <span class="brand-title">隨身旅圖使用教學</span>
+            <span class="brand-kicker">TRAVEL COMPASS · GUIDE</span>
+            <span class="brand-title">隨身旅圖新手教學</span>
         </div>
         <div class="topbar-actions">
             <button type="button" id="theme-btn" class="pill-btn" onclick="toggleGuideTheme()">☀️ 米色</button>
-            <a href="index.html" class="pill-btn primary">🧭 開啟 App</a>
+            <a href="index.html" class="pill-btn primary">🧭 回到旅程 App</a>
         </div>
     </div>
 </header>
 
 <main class="page">
-    <!-- HERO -->
     <section class="hero">
-        <div class="hero-badge">✦ 專為手機自由行打造・免安裝・可離線</div>
-        <h1>不只是行程表，是把天氣、司機字卡、帳本與隨行 AI 裝進口袋的旅遊 App</h1>
-        <p>就算你平常只用 <strong>LINE 記事本、手機備忘錄、截圖或 Excel</strong> 排行程，也不懂什麼是 JSON——只要用手機把草稿貼進下方轉換器，交給 ChatGPT 或 Gemini 轉一下，就能<strong>免下載檔案、一鍵直接存進你的手機</strong>使用！</p>
-        <div class="hero-cta-row">
-            <button type="button" class="btn primary full-mobile" onclick="launchDemoTripNow()">✨ 免準備！先載入示範行程試玩</button>
-            <a href="#make-json" class="btn sky full-mobile">📱 開始把我的行程轉進手機 ↓</a>
-        </div>
+        <div class="hero-badge">✦ 不會寫程式也能 3 分鐘上手</div>
+        <h1>把你的 Excel、Google 試算表或記事本，一鍵變成專屬旅遊 App</h1>
+        <p>不需要懂 JSON 語法！只要照著下面三個步驟，把你平常排好的旅遊草稿交給 <strong>ChatGPT</strong> 或 <strong>Gemini</strong> 轉換，再貼到本頁的防呆檢查器驗證下載，就能在手機離線使用、並啟用「微時刻 AI 推薦系統」。</p>
         <div class="flow-grid">
-            <a href="#features" class="flow-step">
-                <div class="flow-num">01 · 亮點</div>
-                <div class="flow-name">6 大實戰功能</div>
-                <div class="flow-desc">先看這個 App 在旅途中能幫你省下多少麻煩</div>
+            <a href="#step-1" class="flow-step">
+                <div class="flow-num">STEP 01</div>
+                <div class="flow-name">準備原始行程</div>
+                <div class="flow-desc">用習慣的 Excel、Google Sheets、Notion 或 LINE 記事本整理草稿</div>
             </a>
-            <a href="#make-json" class="flow-step">
-                <div class="flow-num">02 · 製作</div>
-                <div class="flow-name">手機 3 招轉行程</div>
-                <div class="flow-desc">貼文字、丟截圖、或傳 Excel 都行，免手寫 JSON</div>
+            <a href="#step-2" class="flow-step">
+                <div class="flow-num">STEP 02</div>
+                <div class="flow-name">AI 一鍵轉 JSON</div>
+                <div class="flow-desc">複製本頁專用轉換指令，貼給 ChatGPT／Gemini 自動補座標與格式</div>
             </a>
-            <a href="#import-step" class="flow-step">
-                <div class="flow-num">03 · 匯入</div>
-                <div class="flow-name">免檔案一鍵開啟</div>
-                <div class="flow-desc">貼回本頁自動除錯，直接存入手機立即開逛</div>
+            <a href="#step-3" class="flow-step">
+                <div class="flow-num">STEP 03</div>
+                <div class="flow-name">驗證下載並匯入</div>
+                <div class="flow-desc">貼回本頁防呆驗證器秒檢錯，一鍵下載 .json 或直接匯入手機開啟</div>
             </a>
-            <a href="#setup-ai" class="flow-step">
-                <div class="flow-num">04 · 升級</div>
-                <div class="flow-name">加主畫面 &amp; AI</div>
-                <div class="flow-desc">3 秒變全螢幕離線 App、選配免費 AI 顧問</div>
+            <a href="#step-4" class="flow-step">
+                <div class="flow-num">STEP 04</div>
+                <div class="flow-name">開啟微時刻 AI</div>
+                <div class="flow-desc">自由選用 Gemini 或 ChatGPT API Key，解鎖現地周邊嚴選與問答</div>
             </a>
         </div>
     </section>
 
-    <!-- SECTION 1: APP FEATURES -->
-    <section class="card" id="features">
+    <!-- STEP 1 -->
+    <section class="card" id="step-1">
         <div class="step-head">
             <div>
-                <span class="step-tag">SECTION 01 · 為什麼大家出國會愛上它</span>
-                <h2>隨身旅圖 6 大核心特色與實戰功能</h2>
+                <span class="step-tag">STEP 01 · 準備原始行程</span>
+                <h2>從你最習慣的 Excel 或文字筆記開始</h2>
             </div>
         </div>
-        <p class="muted">把出國最常切換的 6、7 個 App（行程表、地圖、天氣、翻譯字卡、匯率、記帳清單）整合成單手好滑的直覺介面，並同時提供<strong>暗黑護眼</strong>與<strong>米色紙感</strong>雙主題：</p>
-
-        <div class="feature-grid">
-            <article class="feat-card">
-                <div class="feat-top">
-                    <div class="feat-title-wrap">
-                        <span class="feat-icon">🗓️</span>
-                        <div class="feat-title">互動時間軸 × 每日即時天氣</div>
-                    </div>
-                    <span class="feat-pill">核心看板</span>
-                </div>
-                <p class="feat-desc">支援「時間軸／精簡列表／全天總覽」三種視角，手機左右滑動直接換天。自動串接 Open-Meteo 顯示每日天氣與出發倒數，並把交通動線、停留時間、雨天備案與攝影筆記收得乾乾淨淨。</p>
-                <div class="feat-tags">
-                    <span class="feat-mini-tag">左右滑換天</span>
-                    <span class="feat-mini-tag">16天預報</span>
-                    <span class="feat-mini-tag">關鍵防雷提醒</span>
-                </div>
-            </article>
-
-            <article class="feat-card">
-                <div class="feat-top">
-                    <div class="feat-title-wrap">
-                        <span class="feat-icon sky">📍</span>
-                        <div class="feat-title">單站詳情 × 公休撞期自動警報</div>
-                    </div>
-                    <span class="feat-pill live">超防呆</span>
-                </div>
-                <p class="feat-desc">點開任何一站就能一鍵叫出 Google Maps / Apple Maps 導航、即時體感氣溫、風速與日落時間。系統還會依<strong>目的地當地時區</strong>自動判斷此刻是否營業中、以及是否跟行程日公休撞期！</p>
-                <div class="feat-tags">
-                    <span class="feat-mini-tag">公休撞期警告</span>
-                    <span class="feat-mini-tag">日落／體感</span>
-                    <span class="feat-mini-tag">IG・Tabelog 直達</span>
-                </div>
-            </article>
-
-            <article class="feat-card">
-                <div class="feat-top">
-                    <div class="feat-title-wrap">
-                        <span class="feat-icon emerald">🚕</span>
-                        <div class="feat-title">登機證 × 司機大字出示卡</div>
-                    </div>
-                    <span class="feat-pill hot">出國必備</span>
-                </div>
-                <p class="feat-desc">「票宿」頁把所有班機變成登機證卡片（自動識別航空公司、航距與 FR24 即時動態）。飯店卡片內建<strong>「司機大字出示卡」</strong>，自動查出當地語言飯店名、郵遞區號地址與電話，搭計程車直接亮手機！</p>
-                <div class="feat-tags">
-                    <span class="feat-mini-tag">日/韓/泰/歐語系</span>
-                    <span class="feat-mini-tag">飯店電話導航</span>
-                    <span class="feat-mini-tag">FR24 航班動態</span>
-                </div>
-            </article>
-
-            <article class="feat-card">
-                <div class="feat-top">
-                    <div class="feat-title-wrap">
-                        <span class="feat-icon violet">⚡</span>
-                        <div class="feat-title">站內 3 秒情境快篩（6 大場景）</div>
-                    </div>
-                    <span class="feat-pill">可選配 AI</span>
-                </div>
-                <p class="feat-desc">點開景點卡片可啟動 AI 極速快篩，自動辨識「餐飲／咖啡小酌／活動／景點／交通／旅宿」6 大情境，1～2 秒整理最後點餐、人均預算、候位規則與避雷重點；還能一鍵跳 Google 核實最新公告。</p>
-                <div class="feat-tags">
-                    <span class="feat-mini-tag">1–2秒秒回</span>
-                    <span class="feat-mini-tag">複合行程自動拆詞</span>
-                    <span class="feat-mini-tag">不複述已有備註</span>
-                </div>
-            </article>
-
-            <article class="feat-card">
-                <div class="feat-top">
-                    <div class="feat-title-wrap">
-                        <span class="feat-icon">✨</span>
-                        <div class="feat-title">微時刻隨行推薦（Live Now）</div>
-                    </div>
-                    <span class="feat-pill hot">臨時救場</span>
-                </div>
-                <p class="feat-desc">突然下雨、提早逛完或半夜嘴饞？首頁一鍵點「☕ 找咖啡／🌧️ 避雨處／🍽️ 吃什麼／🌙 宵夜小酌」，結合此刻 GPS、時間與天氣嚴選 3 間步行圈質感去處，附價位、訂位攻略與一鍵收藏進口袋。</p>
-                <div class="feat-tags">
-                    <span class="feat-mini-tag">GPS 現地雷達</span>
-                    <span class="feat-mini-tag">滑動口袋卡</span>
-                    <span class="feat-mini-tag">Gemini / ChatGPT 雙引擎</span>
-                </div>
-            </article>
-
-            <article class="feat-card">
-                <div class="feat-top">
-                    <div class="feat-title-wrap">
-                        <span class="feat-icon emerald">🧰</span>
-                        <div class="feat-title">匯率・預算帳本・行李・急救直撥</div>
-                    </div>
-                    <span class="feat-pill">全離線保底</span>
-                </div>
-                <p class="feat-desc">工具箱內建即時匯率計算機（含離線備援匯率與 +100/+1K 快按）、自動換算台幣的分區預算帳本、每趟行程獨立記住進度的行李打包清單、結構化行前筆記，以及當地緊急電話點擊直接撥號。</p>
-                <div class="feat-tags">
-                    <span class="feat-mini-tag">多趟行程各自記憶</span>
-                    <span class="feat-mini-tag">比例預算條</span>
-                    <span class="feat-mini-tag">100% 本機隱私</span>
-                </div>
-            </article>
+        <p class="muted">無論你的行程目前在 <strong>Excel、Google 試算表、Notion、Word 或手機備忘錄</strong>，都不必手動改格式。建議至少準備以下欄位，直接全選複製貼給 AI 即可：</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>天數</th>
+                        <th>日期</th>
+                        <th>時間</th>
+                        <th>地點／活動名稱</th>
+                        <th>交通／備註</th>
+                        <th>當晚住宿</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Day 1</td>
+                        <td>2026-10-10</td>
+                        <td>08:30-12:15</td>
+                        <td>JX820 桃園飛關西機場</td>
+                        <td>轉 HARUKA 直達京都</td>
+                        <td>京都站前飯店</td>
+                    </tr>
+                    <tr>
+                        <td>Day 1</td>
+                        <td>2026-10-10</td>
+                        <td>14:30-15:30</td>
+                        <td>Kurasu Kyoto Stand</td>
+                        <td>手沖淺焙咖啡、京都站走5分</td>
+                        <td>京都站前飯店</td>
+                    </tr>
+                    <tr>
+                        <td>Day 1</td>
+                        <td>2026-10-10</td>
+                        <td>18:30-20:00</td>
+                        <td>鴨川周邊晚餐</td>
+                        <td>先斗町散步、可刷卡</td>
+                        <td>京都站前飯店</td>
+                    </tr>
+                    <tr>
+                        <td>Day 2</td>
+                        <td>2026-10-11</td>
+                        <td>09:00-11:30</td>
+                        <td>清水寺與二三年坂</td>
+                        <td>早點出門避人潮、穿好走的鞋</td>
+                        <td>京都站前飯店</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="btn-row">
+            <button type="button" class="btn primary" onclick="downloadExcelCsvTemplate()">📊 下載 Excel 空白範本 (.csv)</button>
+            <button type="button" class="btn" onclick="downloadSampleJson()">📄 下載完成品 JSON 範例</button>
+        </div>
+        <div class="callout">
+            💡 <strong>小秘訣</strong>：CSV 範本已內建 UTF-8 BOM 編碼，Windows / Mac 的 Excel 與 Google 試算表打開都不會亂碼。如果你已經有自己的表格，甚至可以直接上傳 Excel 檔給 ChatGPT 或 Gemini，完全不用重填！
         </div>
     </section>
 
-    <!-- SECTION 2: MOBILE-FIRST TRIP BUILDER -->
-    <section class="card" id="make-json">
+    <!-- STEP 2 -->
+    <section class="card" id="step-2">
         <div class="step-head">
             <div>
-                <span class="step-tag">SECTION 02 · 手機也能 3 分鐘搞定</span>
-                <h2>把你的行程交給 AI 轉換（不用會寫 JSON，也不用電腦！）</h2>
+                <span class="step-tag">STEP 02 · AI 自動轉換</span>
+                <h2>一鍵複製「萬用轉換指令」貼給 ChatGPT 或 Gemini</h2>
             </div>
         </div>
-        <p class="muted">選一個你最順手的方式——如果人就在手機上，<strong>直接選「📱 手機貼草稿」或「📸 丟截圖」最快</strong>，全程只要「複製 ➔ 貼上」，完全不必下載或管理檔案！</p>
+        <p class="muted">先選擇這趟旅程的主要幣別與風格，系統會幫你組裝好嚴格對齊「隨身旅圖」欄位的轉換指令（會要求 AI 自動補齊經緯度 <code>coords</code>、Google Maps 導航連結與公休日檢核）：</p>
 
         <div class="opt-row">
             <div class="field-box">
                 <label for="opt-currency">目的地主要幣別</label>
-                <select id="opt-currency" onchange="refreshAllPrompts()">
+                <select id="opt-currency" onchange="refreshPromptPreview()">
                     <option value="jpy">🇯🇵 日圓 (jpy)</option>
                     <option value="krw">🇰🇷 韓元 (krw)</option>
                     <option value="thb">🇹🇭 泰銖 (thb)</option>
@@ -880,254 +612,155 @@
                     <option value="usd">🇺🇸 美元 (usd)</option>
                     <option value="gbp">🇬🇧 英鎊 (gbp)</option>
                     <option value="sgd">🇸🇬 新加坡幣 (sgd)</option>
-                    <option value="hkd">🇭🇰 港幣 (hkd)</option>
                     <option value="twd">🇹🇼 台幣 (twd)</option>
                 </select>
             </div>
             <div class="field-box">
-                <label for="opt-style">旅遊風格／飲食偏好（選填）</label>
-                <input type="text" id="opt-style" placeholder="例：不吃牛、親子慢遊、愛手沖咖啡" oninput="refreshAllPrompts()">
+                <label for="opt-style">旅程重點補充（選填）</label>
+                <input type="text" id="opt-style" placeholder="例：不吃牛、親子慢遊、喜歡手沖咖啡與建築" oninput="refreshPromptPreview()">
             </div>
         </div>
 
-        <div class="method-tabs" role="tablist">
-            <button type="button" class="method-tab active" data-pane="pane-mobile" onclick="switchMethodTab('pane-mobile')">
-                <span>📱 手機貼草稿</span>
-                <small>最推・免碰檔案</small>
-            </button>
-            <button type="button" class="method-tab" data-pane="pane-photo" onclick="switchMethodTab('pane-photo')">
-                <span>📸 丟截圖／PDF</span>
-                <small>最懶・免打字</small>
-            </button>
-            <button type="button" class="method-tab" data-pane="pane-excel" onclick="switchMethodTab('pane-excel')">
-                <span>💻 電腦 Excel</span>
-                <small>試算表轉檔</small>
-            </button>
+        <div id="prompt-preview" class="code-box"></div>
+
+        <div class="btn-row">
+            <button type="button" class="btn primary" onclick="copyConversionPrompt()">📋 一鍵複製完整轉換 Prompt</button>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn emerald">🤖 前往 ChatGPT 貼上 ↗</a>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="btn sky">✨ 前往 Gemini 貼上 ↗</a>
         </div>
-
-        <!-- PANE 1: MOBILE TEXT DRAFT (ZERO FILE HASSLE) -->
-        <div id="pane-mobile" class="method-pane active">
-            <div class="mini-steps">
-                <div class="mini-step-row">
-                    <span class="mini-step-num">1</span>
-                    <div class="mini-step-body">把你原本寫在 <strong>LINE 記事本、手機備忘錄或聊天室</strong> 的亂亂草稿，直接貼到下面框框（不用排版，打成流水帳 AI 也看得懂）。</div>
-                </div>
-                <div class="mini-step-row">
-                    <span class="mini-step-num">2</span>
-                    <div class="mini-step-body">點 <strong>「📋 一鍵複製（指令 ＋ 你的行程）」</strong> ➔ 系統會自動幫你把專業轉換指令跟你的草稿合體！</div>
-                </div>
-                <div class="mini-step-row">
-                    <span class="mini-step-num">3</span>
-                    <div class="mini-step-body">點開手機裡的 <strong>ChatGPT</strong> 或 <strong>Gemini</strong> ➔ 對話框直接長按<strong>「貼上」送出</strong> ➔ 把 AI 回覆整段複製，貼到下方「第 3 步」就完成了！</div>
-                </div>
-            </div>
-
-            <div class="field-box" style="margin-bottom:8px;">
-                <label for="mobile-draft-input" style="display:flex; justify-content:space-between; align-items:center;">
-                    <span>📝 把你的行程草稿貼在這裡（只留在這支手機，不會上傳）</span>
-                    <button type="button" style="border:none; background:none; color:var(--accent); font-size:0.73rem; font-weight:800; cursor:pointer; padding:2px 4px;" onclick="fillMobileDraftExample()">帶入示範草稿</button>
-                </label>
-                <textarea id="mobile-draft-input" class="draft-input" oninput="refreshAllPrompts()" placeholder="直接貼上你的筆記就行！例如：
-10/10(六) 搭星宇 JX820 08:30 桃園飛關西，住京都站前飯店
-下午去 Kurasu 喝咖啡，晚上逛鴨川先斗町吃燒肉
-10/11(日) 早上 9 點清水寺、二三年坂，中午吃拉麵，下午去藍瓶咖啡..."></textarea>
-            </div>
-
-            <div class="btn-row">
-                <button type="button" class="btn primary full-mobile" onclick="copyMergedMobilePrompt()">📋 一鍵複製（轉換指令 ＋ 你的行程）</button>
-                <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn emerald">🤖 開 ChatGPT ↗</a>
-                <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="btn sky">✨ 開 Gemini ↗</a>
-            </div>
-
-            <details class="prompt-acc">
-                <summary><span>👀 查看自動組合好的完整 Prompt 內容（點此展開）</span><span>▾</span></summary>
-                <div id="prompt-preview-mobile" class="code-box"></div>
-            </details>
-        </div>
-
-        <!-- PANE 2: SCREENSHOT / PDF -->
-        <div id="pane-photo" class="method-pane">
-            <div class="mini-steps">
-                <div class="mini-step-row">
-                    <span class="mini-step-num">1</span>
-                    <div class="mini-step-body">先截圖你的行程表（例如旅伴傳的 LINE 圖片、旅行社 PDF、IG 攻略或電腦畫面照片）。</div>
-                </div>
-                <div class="mini-step-row">
-                    <span class="mini-step-num">2</span>
-                    <div class="mini-step-body">點下方 <strong>「📋 複製截圖專用轉換指令」</strong>。</div>
-                </div>
-                <div class="mini-step-row">
-                    <span class="mini-step-num">3</span>
-                    <div class="mini-step-body">打開 <strong>ChatGPT</strong> 或 <strong>Gemini App</strong> ➔ 點對話框旁的 <strong>「＋ / 圖片」</strong> 選取行程截圖（可一次選多張）➔ 貼上指令送出 ➔ 複製 AI 回傳的 JSON 到下方「第 3 步」！</div>
-                </div>
-            </div>
-
-            <div class="btn-row">
-                <button type="button" class="btn primary full-mobile" onclick="copyPhotoPrompt()">📋 複製截圖／PDF 專用轉換指令</button>
-                <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn emerald">🤖 開 ChatGPT ↗</a>
-                <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="btn sky">✨ 開 Gemini ↗</a>
-            </div>
-
-            <details class="prompt-acc">
-                <summary><span>👀 查看截圖專用轉換指令內容（點此展開）</span><span>▾</span></summary>
-                <div id="prompt-preview-photo" class="code-box"></div>
-            </details>
-        </div>
-
-        <!-- PANE 3: DESKTOP EXCEL / SHEETS -->
-        <div id="pane-excel" class="method-pane">
-            <p class="muted" style="margin-top:0;">如果你習慣用電腦的 <strong>Excel、Google 試算表或 Notion</strong> 排細節，可以直接上傳表格檔案給 ChatGPT / Gemini，或全選表格貼在轉換指令下方：</p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>天數</th>
-                            <th>日期</th>
-                            <th>時間</th>
-                            <th>地點／活動名稱</th>
-                            <th>交通／備註</th>
-                            <th>當晚住宿</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Day 1</td>
-                            <td>2026-10-10</td>
-                            <td>08:30-12:15</td>
-                            <td>JX820 桃園飛關西機場</td>
-                            <td>轉 HARUKA 直達京都</td>
-                            <td>京都站前設計旅店</td>
-                        </tr>
-                        <tr>
-                            <td>Day 1</td>
-                            <td>2026-10-10</td>
-                            <td>14:30-15:30</td>
-                            <td>Kurasu Kyoto Stand</td>
-                            <td>手沖淺焙咖啡、京都站走5分</td>
-                            <td>京都站前設計旅店</td>
-                        </tr>
-                        <tr>
-                            <td>Day 2</td>
-                            <td>2026-10-11</td>
-                            <td>09:00-11:30</td>
-                            <td>清水寺與二三年坂</td>
-                            <td>早點出門避人潮、穿好走的鞋</td>
-                            <td>京都站前設計旅店</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="btn-row">
-                <button type="button" class="btn primary" onclick="copyExcelPrompt()">📋 複製 Excel 轉換指令</button>
-                <button type="button" class="btn" onclick="downloadExcelCsvTemplate()">📊 下載 Excel 空白範本 (.csv)</button>
-                <button type="button" class="btn" onclick="downloadSampleJson()">📄 下載標準 JSON 範例</button>
-            </div>
-            <div class="callout">
-                💡 <strong>電腦操作最快路線</strong>：把你的 Excel 檔案直接拖進 ChatGPT 或 Gemini 對話框，貼上「Excel 轉換指令」送出，複製回覆貼到下方驗證器下載 <code>.json</code> 或用 AirDrop / LINE 傳到手機即可！
-            </div>
-            <details class="prompt-acc">
-                <summary><span>👀 查看 Excel 轉換指令內容（點此展開）</span><span>▾</span></summary>
-                <div id="prompt-preview-excel" class="code-box"></div>
-            </details>
-        </div>
-
-        <div class="callout warn">
-            💬 <strong>超過 6～7 天的長旅程小技巧</strong>：如果 AI 輸出到一半突然斷掉（結尾沒有 <code>}</code>），別擔心，直接在對話框回覆「<strong>請從斷掉的地方繼續輸出，或把每天的備註精簡到 15 字內重新完整輸出一段合法 JSON</strong>」即可！
+        <div class="callout">
+            📌 <strong>操作方式</strong>：點「複製完整轉換 Prompt」➔ 貼到 ChatGPT 或 Gemini 對話框 ➔ 在最下方貼上你的 Excel 內容（或直接把 Excel 檔案拖進對話框）➔ 送出後複製 AI 回傳的整段 JSON！
         </div>
     </section>
 
-    <!-- SECTION 3: ZERO-FILE VALIDATOR & DIRECT MOBILE IMPORT -->
-    <section class="card" id="import-step">
+    <!-- STEP 3 -->
+    <section class="card" id="step-3">
         <div class="step-head">
             <div>
-                <span class="step-tag">SECTION 03 · 免下載檔案・直接寫入手機</span>
-                <h2>把 AI 回傳的結果貼在這裡，檢查通過立刻開啟！</h2>
+                <span class="step-tag">STEP 03 · 驗證與一鍵匯入</span>
+                <h2>把 AI 產出的 JSON 貼在這裡檢查並下載</h2>
             </div>
         </div>
-        <p class="muted">在 ChatGPT 或 Gemini 點「複製」後，回到這裡貼上即可——<strong>就算不小心複製到多餘的說明文字或 <code>```json</code> 符號，系統也會自動幫你清乾淨！</strong></p>
+        <p class="muted">不確定 AI 轉出來的格式有沒有多打逗號或漏掉欄位？貼在下方框框裡，工具會自動去掉多餘的 Markdown 符號、驗證結構，並直接產出可匯入的 <code>.json</code> 檔案。</p>
 
-        <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
-            <button type="button" class="btn sky full-mobile" onclick="pasteFromClipboardAndValidate()">📋 一鍵從剪貼簿貼上並檢查</button>
-            <button type="button" class="btn" onclick="loadSampleIntoBox()">🧪 帶入範例試跑</button>
+        <textarea id="json-paste-area" class="json-input" placeholder='把 ChatGPT 或 Gemini 產出的整段內容直接貼在這裡（就算不小心複製到 ```json 或前後說明文字也沒關係，系統會自動清理）...'></textarea>
+
+        <div class="btn-row">
+            <button type="button" class="btn primary" onclick="validatePastedJson()">🔍 驗證並檢查行程</button>
+            <button type="button" class="btn" onclick="loadSampleIntoBox()">🧪 帶入範例測試看看</button>
             <button type="button" class="btn" onclick="clearPasteArea()">清除</button>
         </div>
 
-        <textarea id="json-paste-area" class="json-input" placeholder='也可以直接點這裡長按「貼上」AI 回傳的整段文字...'></textarea>
-
-        <div class="btn-row">
-            <button type="button" class="btn primary full-mobile" onclick="validatePastedJson()">🔍 驗證行程並準備匯入</button>
-        </div>
-
         <div id="validate-result" class="status-box"></div>
-
-        <div class="callout safe">
-            📱 <strong>為什麼手機不用下載 .json 檔？</strong><br>
-            驗證通過後，直接點綠色的 <strong>「🚀 直接存入這支手機並立即開啟」</strong>，行程就會直接寫進你手機的隨身旅圖 App，省去在 iPhone「檔案 App」翻找上傳的麻煩！如果要把行程分享給同行旅伴，再點「💾 下載 .json 備份檔」傳到 LINE 群組即可。
-        </div>
     </section>
 
-    <!-- SECTION 4: PWA + AI KEY SETUP -->
-    <section class="card" id="setup-ai">
+    <!-- STEP 4 -->
+    <section class="card" id="step-4">
         <div class="step-head">
             <div>
-                <span class="step-tag">SECTION 04 · 讓出國體驗再升一級</span>
-                <h2>加到手機主畫面（全螢幕離線用）＆ 選配隨行 AI</h2>
+                <span class="step-tag">STEP 04 · 主打特色解鎖</span>
+                <h2>微時刻 AI 推薦系統：Gemini 與 ChatGPT 自由切換</h2>
             </div>
         </div>
+        <p class="muted">匯入行程後，點擊行程裡任何一張景點卡片的 <strong>「✨ AI 嚴選」</strong>，或是在 <strong>「探索 ➔ 🤖 AI 推薦」</strong> 直接提問（例如「下雨天待一下午的手沖咖啡」「這幾天該穿什麼」），系統會結合你的當日位置、現地天氣與口袋清單即時回答。</p>
 
-        <div class="two-col">
-            <div class="info-tile ios">
-                <h3><span>🍎 iPhone（Safari）</span><span class="stat-chip">3 秒完成</span></h3>
-                <ol>
-                    <li>用 Safari 開啟 <strong>隨身旅圖 App</strong> 主頁。</li>
-                    <li>點畫面最下方正中央的 <strong>「分享 ↑」</strong> 圖示。</li>
-                    <li>往下滑點 <strong>「加入主畫面」</strong> ➔ 右上角點「新增」。</li>
-                    <li>以後從桌面圖示打開就是全螢幕原生 App，搭飛機離線照常看！</li>
-                </ol>
-            </div>
-
-            <div class="info-tile android">
-                <h3><span>🤖 Android（Chrome）</span><span class="stat-chip">3 秒完成</span></h3>
-                <ol>
-                    <li>用 Chrome 開啟 <strong>隨身旅圖 App</strong> 主頁。</li>
-                    <li>點右上角 <strong>「⋮」</strong> 選單按鈕。</li>
-                    <li>點 <strong>「新增至主畫面」</strong> 或 <strong>「安裝應用程式」</strong>。</li>
-                    <li>桌面上就會出現專屬羅盤圖示，單手秒開你的行程與司機字卡！</li>
-                </ol>
-            </div>
-        </div>
-
-        <hr style="border:none; border-top:1px solid var(--border-subtle); margin:16px 0;">
-
-        <h3 style="margin:0 0 6px; font-family:'Noto Serif TC', serif; font-size:1.02rem;">✨ 選配：綁定你自己的 AI Key，解鎖「3 秒快篩」與「此刻去哪」</h3>
-        <p class="muted" style="margin-top:0;"><strong>不綁定 Key 也能正常使用 90% 功能</strong>（每日行程、天氣、導航、司機大字卡、匯率、預算、行李清單與 Google/IG 外部查詢）。想解鎖站內 AI 情境快篩與周邊嚴選，可在 App 內點 <strong>「工具箱 ➔ 筆記 ➔ AI 隨行顧問設定」</strong> 貼上自己的 Key：</p>
-
-        <div class="two-col">
-            <div class="info-tile gemini">
-                <h3><span>✨ Google Gemini</span><span class="stat-chip" style="color:var(--violet);">免費新手首推</span></h3>
+        <div class="ai-compare">
+            <div class="ai-card gemini">
+                <h3><span>✨ Google Gemini</span><span class="stat-chip" style="color:var(--violet);">新手首推</span></h3>
                 <ul>
-                    <li><strong>免費領取免綁卡</strong>：用 Google 帳號到 AI Studio 就能一鍵建 Key。</li>
-                    <li><strong>極速快篩 1～2 秒秒回</strong>：系統自動走最穩定的高速輕量模型，免漫長等待。</li>
-                    <li><strong>零碰壁保護</strong>：免費 Key 若無 Google 聯網配額，系統會自動切換成「Google 核實 ↗」一鍵直查最新公告，絕不卡死。</li>
+                    <li><strong>完全免費免綁卡</strong>：申請 Google AI Studio API Key 即可啟用景點快篩、行程穿搭與交通問答。</li>
+                    <li><strong>極速 1–2 秒回應</strong>：自動選用高配額 Flash-Lite 模型，搭配下方 <strong>STEP 05 Google Places Key</strong> 即可化身 100% 實店顧問。</li>
+                    <li><strong>零盲猜防呆</strong>：免費層不開放 Google 搜尋聯網時，系統會自動禁止 AI 離線捏造不存在的假店。</li>
                 </ul>
-                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="btn sky" style="width:100%;">🔑 前往 Google AI Studio 領免費 Key ↗</a>
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="btn sky" style="width:100%;">🔑 前往 Google AI Studio 領 Key ↗</a>
             </div>
 
-            <div class="info-tile openai">
-                <h3><span>🤖 ChatGPT (OpenAI)</span><span class="stat-chip" style="color:var(--emerald);">雙引擎備援</span></h3>
+            <div class="ai-card openai">
+                <h3><span>🤖 ChatGPT (OpenAI)</span><span class="stat-chip" style="color:var(--emerald);">OpenAI 用戶</span></h3>
                 <ul>
-                    <li><strong>習慣 GPT 語感的好選擇</strong>：自動選用高速省費用的 <code>gpt-4.1-mini</code> / <code>gpt-4o-mini</code>。</li>
-                    <li><strong>雙引擎隨時切換</strong>：可與 Gemini 同時綁定，出國不怕單一服務尖峰塞車。</li>
-                    <li><strong>計費小提醒</strong>：ChatGPT Plus 月費與 API 額度分開計費，需在 OpenAI Platform 儲值少許額度（整趟旅行通常不到 NT$5）。</li>
+                    <li><strong>習慣 GPT 語感的好選擇</strong>：自動選用高速又省費用的 <code>gpt-4.1-mini</code> / <code>gpt-4o-mini</code>。</li>
+                    <li><strong>雙引擎無縫切換</strong>：可在 App 內同時綁定 Gemini 與 ChatGPT，遇到限流一鍵切換。</li>
+                    <li><strong>計費小提醒</strong>：ChatGPT Plus 月費與 OpenAI API 額度分開計費，需在 OpenAI Platform 儲值些許 API 額度（單趟旅行約 NT$1~5）。</li>
                 </ul>
                 <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener" class="btn emerald" style="width:100%;">🔑 前往 OpenAI Platform 建 Key ↗</a>
             </div>
         </div>
 
-        <div class="callout safe">
-            🔒 <strong>100% 本機隱私保證</strong>：你匯入的行程、行李打勾進度、收藏口袋以及綁定的 Gemini / ChatGPT API Key，<strong>全部只儲存在你自己的手機瀏覽器裡（localStorage）</strong>，沒有任何後端伺服器會收集或看到你的資料。
+        <div class="callout" style="border-left-color: var(--emerald);">
+            🔒 <strong>隱私與安全說明</strong>：你匯入的行程 JSON 以及綁定的 Gemini / ChatGPT / Google Places API Key，<strong>100% 只保存在你自己的手機瀏覽器（localStorage）中</strong>，不會經過任何中繼伺服器，也沒有人看得到你的行程與金鑰。換手機時只要重新匯入 <code>.json</code> 即可！
         </div>
     </section>
+
+    <!-- STEP 5: Google Places API (New) BYOK 教學 ＋ 費用告警 ＋ Free Tier $0 生存攻略 -->
+    <section class="card" id="step-5">
+        <div class="step-head">
+            <div>
+                <span class="step-tag">STEP 05 · 零假店實店引擎（選配・BYOK）</span>
+                <h2>綁定自己的 Google Places API (New)：徹底杜絕 AI 瞎編幽靈店家</h2>
+            </div>
+        </div>
+        <p class="muted">純靠離線 AI 找周邊新店極易出現「店名聽起來很像真的，但在 Google Maps 上完全不存在」的幻覺。啟用 <strong>架構 A（Google Places 實店檢索 ＋ 免費 Gemini 策展）</strong> 後，App 會先向 Google Maps 抓出半徑內<strong>100% 營業中</strong>的真實店家（含星等、評論數、價位與專屬地圖連結），再交由 AI 依你當下情境嚴選 3 間寫攻略。</p>
+
+        <div class="callout" style="border-left-color: #f43f5e; background: rgba(244, 63, 94, 0.08); border-color: rgba(244, 63, 94, 0.28);">
+            🚨 <strong>重要收費與綁卡告警（開始前務必閱讀）</strong><br>
+            1. <strong>各自使用個人額度（BYOK）</strong>：本工具不提供站長共用金鑰，你的 Places Key 僅存於你自己的手機瀏覽器 <code>localStorage</code>。<br>
+            2. <strong>免費額度需先綁卡</strong>：Google Cloud 要求專案連結信用卡帳單（Billing）才會發放每月免費額度。<br>
+            3. <strong>⚠️ 超過免費額度「不會自動停機」</strong>：一旦超額會直接按量扣款（Enterprise 約 $35／千次，Pro 約 $32／千次）。<strong>請務必完成下方「步驟 3：設定每日配額上限」</strong>，才能在數學上把帳單永遠鎖死在 $0！
+        </div>
+
+        <h3 style="margin: 14px 0 8px; font-size: 0.94rem;">📊 免費額度（Free Tier）到底有多少？（2025/03 新制，獨立計算）</h3>
+        <div class="ai-compare">
+            <div class="ai-card" style="border-top: 3px solid var(--emerald);">
+                <h3><span>Enterprise 標準模式（預設）</span><span class="stat-chip" style="color:var(--emerald);">各 1,000 次／月免費</span></h3>
+                <ul>
+                    <li><strong>Nearby Search（卡片 AI 嚴選）</strong>：每月 <strong>1,000 次</strong>免費。</li>
+                    <li><strong>Text Search（探索 AI 搜尋）</strong>：每月 <strong>1,000 次</strong>免費。</li>
+                    <li><strong>卡片內容最豐富</strong>：顯示 Google 真實星等、評論數、即時「營業中／休息中」、價位與官方地圖連結。</li>
+                    <li><strong>省量保證</strong>：程式碼已嚴格鎖定 <code>FieldMask</code>，絕不跨抓高價的 <em>Atmosphere / Reviews</em> 欄位，且內建 <strong>12 小時手機快取</strong>（一趟 5 天個人旅遊約只用 30–60 次，不到 5%）。</li>
+                </ul>
+            </div>
+            <div class="ai-card" style="border-top: 3px solid var(--sky);">
+                <h3><span>Pro 省量模式（5 倍額度）</span><span class="stat-chip" style="color:var(--sky);">各 5,000 次／月免費</span></h3>
+                <ul>
+                    <li><strong>Nearby / Text Search</strong>：每月各 <strong>5,000 次</strong>免費（額度直接放大 5 倍）。</li>
+                    <li><strong>適用對象</strong>：超長途多國旅行、每天會頻繁點擊數十次以上的重度探索者。</li>
+                    <li><strong>取捨</strong>：不抓星等與即時開關門狀態，只抓 100% 真實存在店名、地址、座標與 Google Maps 連結，再由 AI 篩選。可在 App 設定內一鍵切換。</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 style="margin: 16px 0 8px; font-size: 0.94rem;">🛡️ 5 分鐘申請 ＋ 把帳單數學鎖死在 $0 的 4 個步驟</h3>
+        <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 0.86rem; line-height: 1.65; color: var(--text-secondary);">
+            <li>
+                <strong style="color: var(--text-primary);">建立 Google Cloud 專案並啟用「Places API (New)」</strong><br>
+                前往 <a href="https://console.cloud.google.com/apis/library/places.googleapis.com" target="_blank" rel="noopener" style="color: var(--sky); font-weight: 700;">Google Cloud Places API (New) 頁面 ↗</a>，新建一個專案、連結帳單帳戶後按下 <strong>啟用（Enable）</strong>。<br>
+                <span style="color: var(--accent);">※ 注意：一定要選名稱含 <strong>(New)</strong> 的「Places API (New)」，選錯舊版 Places API 會報 403 錯誤。</span>
+            </li>
+            <li>
+                <strong style="color: var(--text-primary);">建立 API Key 並加上「雙重防盜鎖」</strong><br>
+                前往 <strong>APIs &amp; Services ➔ Credentials ➔ Create Credentials ➔ API key</strong>，點進剛建好的 Key 編輯限制：<br>
+                • <strong>Application restrictions（網站白名單）</strong>：選 <code>Websites (HTTP referrers)</code>，加入你使用此網頁的網址（例如 <code>https://simonnyu.github.io/mytravelsite/*</code>；若本機測試再加 <code>http://127.0.0.1:5500/*</code>）。<br>
+                • <strong>API restrictions（API 權限鎖）</strong>：選 <code>Restrict key</code>，<strong>只勾選 <code>Places API (New)</code></strong>，按 Save。
+            </li>
+            <li>
+                <strong style="color: var(--text-primary);">🔥 最關鍵一步：鎖死每日上限 = 30 次／天（數學保證 $0 帳單）</strong><br>
+                前往 <a href="https://console.cloud.google.com/google/maps-apis/quotas" target="_blank" rel="noopener" style="color: var(--emerald); font-weight: 700;">Google Maps Platform ➔ Quotas 配額頁 ↗</a>，左上角 API 選擇 <strong>Places API (New)</strong>：<br>
+                • 找到 <strong>Nearby Search requests per day</strong> 與 <strong>Text Search requests per day</strong>，各自點右側編輯，將每日上限設為 <strong><code>30</code></strong>（若切 Pro 省量模式可設 <code>150</code>）。<br>
+                • <strong>算數驗證</strong>：<code>30 次 × 31 天 = 930 次 &lt; 1,000 次免費額度</code>。即使哪天不小心狂按或手機異常重試，Google 伺服器會直接回 429 擋下，<strong>絕不可能產生任何費用</strong>！<br>
+                • <em>加碼第二道保險</em>：再到 <strong>Billing ➔ Budgets &amp; alerts</strong> 設一筆 <code>NT$ 30</code>（或 $1 USD）預算通知，有任何意外風吹草動立刻寄信告警。
+            </li>
+            <li>
+                <strong style="color: var(--text-primary);">貼回 App 實測連線</strong><br>
+                回到隨身旅圖 ➔ <strong>工具 ➔ 筆記 ➔ AI 隨行顧問設定 ➔ 切換到「📍 Places」分頁</strong>，貼上剛建立的 <code>AIza...</code> 金鑰，點擊 <strong>「🧪 儲存並實測 Places Key」</strong>，看到實店回覆即完成解鎖！
+            </li>
+        </ol>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+            <a href="https://console.cloud.google.com/apis/library/places.googleapis.com" target="_blank" rel="noopener" class="btn sky">1. 啟用 Places API (New) ↗</a>
+            <a href="https://console.cloud.google.com/google/maps-apis/quotas" target="_blank" rel="noopener" class="btn emerald">2. 前往 Quotas 設每日上限 ↗</a>
+        </div>
+    </section>
+
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1143,7 +776,7 @@
         el.innerText = msg;
         el.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     function applyGuideTheme() {
@@ -1162,16 +795,6 @@
         applyGuideTheme();
     }
 
-    function switchMethodTab(paneId) {
-        document.querySelectorAll('.method-tab').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.pane === paneId);
-        });
-        document.querySelectorAll('.method-pane').forEach(p => {
-            p.classList.toggle('active', p.id === paneId);
-        });
-        refreshAllPrompts();
-    }
-
     function buildSampleObject() {
         if (typeof TripVault !== 'undefined' && TripVault.getSampleTemplate) {
             return TripVault.getSampleTemplate();
@@ -1180,31 +803,16 @@
             trip_meta: { trip_id: 'kyoto_sample_2026', title: '京都三日慢旅範本', subtitle: 'KYOTO COFFEE & ARCHITECTURE', currency: 'jpy' },
             flights_and_hotels: {
                 flights: [{ date: '10.10 (六)', flight_no: 'JX820', route: '台北桃園 (TPE) ➔ 大阪關西 (KIX)', time: '08:30 - 12:15', note: '抵達後轉 HARUKA 特急直達京都站' }],
-                hotels: [{ date_str: '10.10 - 10.13 (3晚)', name: '京都格蘭比亞大酒店 (Hotel Granvia Kyoto)', lat: 34.9858, lon: 135.7588, map_url: 'https://www.google.com/maps/search/?api=1&query=Hotel+Granvia+Kyoto', note: '京都車站直結；退房可免費寄放行李' }],
+                hotels: [{ date_str: '10.10 - 10.13 (3晚)', name: '京都站前設計旅店', lat: 34.9858, lon: 135.7588, map_url: 'https://www.google.com/maps/search/?api=1&query=Kyoto+Station', note: '步行 5 分鐘至地鐵站，可寄放行李' }],
                 flight_note: '💡 建議提前線上報到並截圖 QR Code。'
             },
-            itinerary: [
-                {
-                    day: 1, date: '10.10', date_full: '2026-10-10', coords: '34.9858,135.7588', weather: '🌤️ 14°C - 22°C',
-                    title: '抵達京都 × 鴨川散步與精品手沖', subtitle: '關西機場 ➔ 京都站寄行李 ➔ 獨立咖啡 ➔ 鴨川夕陽',
-                    critical_alert: '入境尖峰建議預留 60 分鐘緩衝。', plan_b: '雨天改逛京都車站大樓與美術館。',
-                    schedule: [
-                        { time: '14:30 - 15:30', activity: '午後手沖：Kurasu Kyoto Stand', desc: '京都站步行 5 分鐘的人氣自家烘焙咖啡吧，主打淺焙手沖與焙茶拿鐵。', stay: 45, move: 15, lat: 34.9875, lon: 135.7565, area: '京都站', map_url: 'https://www.google.com/maps/search/?api=1&query=Kurasu+Kyoto+Stand' },
-                        { time: '18:00 - 20:00', activity: '先斗町散策 × 鴨川晚餐', desc: '沿鴨川散步至先斗町石板小巷用餐，建議 18:00 前入店避開尖峰。', stay: 90, move: 20, lat: 35.0061, lon: 135.7710, area: '河原町', map_url: 'https://www.google.com/maps/search/?api=1&query=Pontocho+Kyoto' }
-                    ],
-                    hotel: { name: '京都格蘭比亞大酒店', map_url: 'https://www.google.com/maps/search/?api=1&query=Hotel+Granvia+Kyoto' }
-                },
-                {
-                    day: 2, date: '10.11', date_full: '2026-10-11', coords: '34.9949,135.7850', weather: '☀️ 13°C - 23°C',
-                    title: '東山晨光清水寺 × 建築與手沖', subtitle: '清水寺 ➔ 二三年坂 ➔ 南禪寺水路閣',
-                    critical_alert: '清水寺 08:30 後團客漸多，建議早起先攻。', plan_b: '午後腳痠可直接在南禪寺藍瓶咖啡休息。',
-                    schedule: [
-                        { time: '08:00 - 10:30', activity: '清水寺與二三年坂晨間散策', desc: '趁人潮前拍舞台晨光與石板坂道。', stay: 120, move: 25, lat: 34.9949, lon: 135.7850, area: '東山', map_url: 'https://www.google.com/maps/search/?api=1&query=Kiyomizu-dera+Kyoto' },
-                        { time: '14:00 - 15:30', activity: '南禪寺町家咖啡：Blue Bottle Kyoto', desc: '百年京町家改建，天井採光極佳。', stay: 60, move: 20, lat: 35.0117, lon: 135.7897, area: '岡崎・南禪寺', map_url: 'https://www.google.com/maps/search/?api=1&query=Blue+Bottle+Coffee+Kyoto' }
-                    ],
-                    hotel: { name: '京都格蘭比亞大酒店', map_url: 'https://www.google.com/maps/search/?api=1&query=Hotel+Granvia+Kyoto' }
-                }
-            ],
+            itinerary: [{
+                day: 1, date: '10.10', date_full: '2026-10-10', coords: '34.9858,135.7588', weather: '🌤️ 14°C - 22°C',
+                title: '抵達京都 × 鴨川散步與精品手沖', subtitle: '關西機場 ➔ 京都站寄行李 ➔ 獨立咖啡 ➔ 鴨川夕陽',
+                critical_alert: '入境尖峰建議預留 60 分鐘緩衝。', plan_b: '雨天改逛京都車站大樓與美術館。',
+                schedule: [{ time: '14:30 - 15:30', activity: '午後手沖：Kurasu Kyoto Stand', desc: '京都站步行 5 分鐘的人氣自家烘焙咖啡吧。', stay: 45, move: 15, lat: 34.9875, lon: 135.7565, area: '京都站', map_url: 'https://www.google.com/maps/search/?api=1&query=Kurasu+Kyoto+Stand' }],
+                hotel: { name: '京都站前設計旅店', map_url: 'https://www.google.com/maps/search/?api=1&query=Kyoto+Station' }
+            }],
             theme_guide: [{ area: '京都站', tag: '建築美學', name: '京都車站空中徑路', hours: '10:00 - 22:00', fee: '免費參觀', best: '原廣司設計巨型鋼構光影與市區夜景', desc: '免費俯瞰京都塔的室內空中走廊。', lat: 34.9858, lon: 135.7588, map_url: 'https://www.google.com/maps/search/?api=1&query=Kyoto+Station+Skyway' }],
             poi_database: [{ area: '京都站', tag: '精品咖啡', name: 'Kurasu Kyoto Stand', hours: '08:00 - 18:00', closed: '無休', price: '¥600 - ¥1,000', signature: '手沖單品淺焙＆焙茶拿鐵', desc: '空間俐落，適合剛抵達京都時快速來一杯。', lat: 34.9875, lon: 135.7565, map_url: 'https://www.google.com/maps/search/?api=1&query=Kurasu+Kyoto+Stand' }],
             budget: { regions: [{ name: '交通與餐飲預估', items: [{ label: '🚄 機場特急 HARUKA 來回', value: '¥4,400' }, { label: '☕ 咖啡與在地餐飲', value: '約 ¥12,000 - ¥18,000' }], total: '約 ¥16,400 - ¥22,400' }], note: '💡 可依個人行程自由增減分類。' },
@@ -1212,41 +820,6 @@
             checklist_items: ['護照與電子機票', '行動電源與充電線', '折疊傘與防風外套'],
             emergency: { guides: [{ icon: '🆘', title: '日本緊急聯絡電話', bullets: ['報警：110', '救護車／火警：119'] }] }
         };
-    }
-
-    function launchDemoTripNow() {
-        const sample = buildSampleObject();
-        if (typeof TripVault !== 'undefined' && typeof TripVault.saveLocalTrip === 'function') {
-            try {
-                const saved = TripVault.saveLocalTrip(sample, 'kyoto_demo.json');
-                showToast('✓ 已載入京都示範行程，正在開啟 App...');
-                const idParam = saved && saved.id ? `?guest=${encodeURIComponent(saved.id)}` : '';
-                setTimeout(() => { window.location.href = `index.html${idParam}`; }, 350);
-                return;
-            } catch (e) {}
-        }
-        window.location.href = 'index.html';
-    }
-
-    function copyTextToClipboard(text, successMsg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text)
-                .then(() => showToast(successMsg))
-                .catch(() => fallbackCopy(text, successMsg));
-        } else {
-            fallbackCopy(text, successMsg);
-        }
-    }
-
-    function fallbackCopy(text, successMsg) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('複製失敗，請展開下方文字手動全選複製'); }
-        document.body.removeChild(ta);
     }
 
     function downloadBlob(content, filename, mime) {
@@ -1280,150 +853,128 @@
         showToast('✓ 已下載標準 JSON 範例');
     }
 
-    function buildBaseConversionPrompt(sourceDesc) {
+    function buildConversionPrompt() {
         const cur = (document.getElementById('opt-currency')?.value || 'jpy').toLowerCase();
         const style = (document.getElementById('opt-style')?.value || '').trim();
-        return `請幫我把${sourceDesc}，轉換成「隨身旅圖 Travel Compass」專用的標準合法 JSON 格式。
+        return `請幫我把我提供的旅遊行程草稿（Excel 表格／文字筆記／截圖），轉換成「隨身旅圖 Travel Compass」專用的標準合法 JSON 格式。
 
 【轉換嚴格規則】
 1. 只輸出一段合法的純 JSON（使用台灣繁體中文 zh-TW），不要在 JSON 前後加上多餘聊天文字。
-2. 幫我自動補齊每一天的 \`date_full\`（格式 YYYY-MM-DD）與代表經緯度 \`coords\`（格式 "緯度,經度"，例如 "35.0116,135.7681"），讓 App 能自動抓當地即時天氣。
+2. 幫我自動補齊每一天的 \`date_full\`（格式嚴格為 YYYY-MM-DD）與代表經緯度 \`coords\`（格式 "緯度,經度"，例如 "35.0116,135.7681"），讓 App 能自動抓當地即時天氣。
 3. 幫我為每個行程節點、飯店、景點與餐廳補上精準的 \`map_url\`，格式一律用：
-   \`https://www.google.com/maps/search/?api=1&query=精準店名或地標+城市\`（勿用縮網址），並補上 \`lat\`、\`lon\` 數字座標以啟動周邊推薦。
-4. 飯店請盡量在 \`name\` 同時附中文與英文（或當地原名，例如「京都格蘭比亞大酒店 (Hotel Granvia Kyoto)」），方便 App 啟動「司機大字出示卡」。
-5. 草稿中提到的必吃美食／咖啡廳請整理進 \`poi_database\`（並核對公休日填在 \`closed\`），重要景點整理進 \`theme_guide\`。
-6. 主要幣別請設為 \`"${cur}"\`${style ? `；額外旅遊偏好補充：${style}` : ''}。
-7. 未提到的區塊（如 budget、checklist_items、emergency）請依目的地與天數合理補上精簡實用的預設內容。
+   \`https://www.google.com/maps/search/?api=1&query=精準店名或地標+城市\`（請勿用縮網址），並盡量補上正確的 \`lat\`、\`lon\` 數字座標以啟動微時刻周邊推薦。
+4. 若草稿中有提到必吃美食、咖啡廳或特別想去的景點，請順便整理進 \`poi_database\`（美食咖啡）與 \`theme_guide\`（景點建築），並幫我核對餐廳公休日填在 \`closed\` 欄位。
+5. 主要幣別請設為 \`"${cur}"\`${style ? `；額外旅遊偏好補充：${style}` : ''}。
+6. 若草稿沒提到的區塊（例如 budget、checklist_items、emergency），請依目的地與天數幫我合理補上實用預設內容。
 
 【目標 JSON 結構範本（欄位名稱請完全一致）】
 {
-  "trip_meta": { "trip_id": "english_slug_2026", "title": "旅程中文主標題", "subtitle": "ENGLISH SUBTITLE", "currency": "${cur}" },
+  "trip_meta": {
+    "trip_id": "英文小寫底線短代碼_年份",
+    "title": "旅程中文主標題",
+    "subtitle": "簡短英文副標題",
+    "currency": "${cur}"
+  },
   "flights_and_hotels": {
-    "flights": [{ "date": "10.10 (六)", "flight_no": "JX820", "route": "台北桃園 (TPE) ➔ 大阪關西 (KIX)", "time": "08:30 - 12:15", "note": "航廈或接駁備註" }],
-    "hotels": [{ "date_str": "10.10 - 10.13 (3晚)", "name": "飯店名稱 (English Name)", "lat": 34.9858, "lon": 135.7588, "map_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Name+City", "note": "入住或寄行李提醒" }],
+    "flights": [
+      { "date": "10.10 (六)", "flight_no": "JX820", "route": "台北桃園 (TPE) ➔ 大阪關西 (KIX)", "time": "08:30 - 12:15", "note": "航廈或接駁備註" }
+    ],
+    "hotels": [
+      { "date_str": "10.10 - 10.13 (3晚)", "name": "飯店名稱", "lat": 34.9858, "lon": 135.7588, "map_url": "https://www.google.com/maps/search/?api=1&query=飯店名稱+城市", "note": "入住提醒" }
+    ],
     "flight_note": "機場交通或報到提醒"
   },
   "itinerary": [
     {
-      "day": 1, "date": "10.10", "date_full": "2026-10-10", "coords": "34.9858,135.7588", "weather": "🌤️ 14°C - 22°C",
-      "title": "當日主標題", "subtitle": "當日重點動線一句話", "critical_alert": "重要警告（無則留空）", "plan_b": "雨天備案",
+      "day": 1,
+      "date": "10.10",
+      "date_full": "2026-10-10",
+      "coords": "34.9858,135.7588",
+      "weather": "🌤️ 14°C - 22°C",
+      "title": "當日主標題",
+      "subtitle": "當日重點動線一句話",
+      "critical_alert": "防呆警告（公休／預約截止／末班車，無則留空）",
+      "plan_b": "雨天或體力備案",
       "schedule": [
-        { "time": "14:30 - 15:30", "activity": "分類：地點名稱", "desc": "重點與必點（精簡實用）", "stay": 60, "move": 15, "transport": "", "from": "", "to": "", "lat": 34.9875, "lon": 135.7565, "area": "微區域", "map_url": "https://www.google.com/maps/search/?api=1&query=地點名稱+城市" }
+        {
+          "time": "14:30 - 15:30",
+          "activity": "分類標籤：地點名稱",
+          "desc": "重點說明、必點或動線提示",
+          "stay": 60,
+          "move": 15,
+          "transport": "地鐵／步行（景點可留空）",
+          "from": "",
+          "to": "",
+          "lat": 34.9875,
+          "lon": 135.7565,
+          "area": "微區域名稱",
+          "map_url": "https://www.google.com/maps/search/?api=1&query=地點名稱+城市"
+        }
       ],
-      "hotel": { "name": "當晚住宿名稱", "map_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Name+City" }
+      "hotel": { "name": "當晚住宿名稱", "map_url": "https://www.google.com/maps/search/?api=1&query=飯店名稱+城市" }
     }
   ],
-  "theme_guide": [{ "area": "區域", "tag": "建築美學", "name": "景點名", "hours": "09:00 - 17:00", "fee": "門票", "best": "核心看點", "desc": "簡要說明", "lat": 34.9858, "lon": 135.7588, "map_url": "https://www.google.com/maps/search/?api=1&query=景點名+城市" }],
-  "poi_database": [{ "area": "區域", "tag": "精品咖啡", "name": "店名", "hours": "08:00 - 18:00", "closed": "週三休或無休", "price": "消費區間", "signature": "必點招牌", "desc": "亮點貼士", "lat": 34.9875, "lon": 135.7565, "map_url": "https://www.google.com/maps/search/?api=1&query=店名+城市" }],
-  "budget": { "regions": [{ "name": "交通與餐飲預估", "items": [{ "label": "🚄 交通票券", "value": "約 ¥5,000" }], "total": "約 ¥5,000" }], "note": "預算備註" },
+  "theme_guide": [
+    { "area": "區域", "tag": "建築美學", "name": "景點名", "hours": "09:00 - 17:00", "fee": "免費或門票", "best": "核心看點", "desc": "簡要說明", "lat": 34.9858, "lon": 135.7588, "map_url": "https://www.google.com/maps/search/?api=1&query=景點名+城市" }
+  ],
+  "poi_database": [
+    { "area": "區域", "tag": "精品咖啡", "name": "店名", "hours": "08:00 - 18:00", "closed": "週三公休或無休", "price": "消費區間", "signature": "推薦必點", "desc": "亮點與貼士", "lat": 34.9875, "lon": 135.7565, "map_url": "https://www.google.com/maps/search/?api=1&query=店名+城市" }
+  ],
+  "budget": {
+    "regions": [
+      { "name": "交通與餐飲預估", "items": [{ "label": "🚄 交通票券", "value": "約 ¥5,000" }], "total": "約 ¥5,000" }
+    ],
+    "note": "預算備註"
+  },
   "logistics": { "items": [{ "icon": "📶", "title": "行前重點", "desc": "網路、交通卡或穿搭提醒" }], "alerts": [] },
   "checklist_items": ["護照與電子機票", "行動電源與充電線", "折疊傘"],
-  "emergency": { "guides": [{ "icon": "🆘", "title": "當地緊急電話", "bullets": ["報警：110", "救護車／火警：119"] }] }
-}`;
+  "emergency": { "guides": [{ "icon": "🆘", "title": "當地緊急電話", "bullets": ["報警：110", "救護車：119"] }] }
+}
+
+以下是我的原始行程內容（請直接開始轉換）：
+---
+【把你的 Excel 表格或文字行程貼在這裡】`;
     }
 
-    function buildMobileMergedPrompt() {
-        const draft = (document.getElementById('mobile-draft-input')?.value || '').trim();
-        const base = buildBaseConversionPrompt('我下方貼上的手機文字行程草稿');
-        return `${base}\n\n以下是我的原始行程草稿（請直接轉換並只輸出完整 JSON）：\n---\n${draft || '【把你的 LINE 記事本或手機備忘錄行程貼在這裡】'}`;
+    function refreshPromptPreview() {
+        const el = document.getElementById('prompt-preview');
+        if (el) el.innerText = buildConversionPrompt();
     }
 
-    function buildPhotoOnlyPrompt() {
-        const base = buildBaseConversionPrompt('我剛上傳的行程截圖／照片／PDF 檔案內容');
-        return `${base}\n\n請仔細辨識我隨此訊息附上的圖片或 PDF 行程內容，直接開始轉換並只輸出完整 JSON！`;
-    }
-
-    function buildExcelOnlyPrompt() {
-        const base = buildBaseConversionPrompt('我提供的 Excel / Google 試算表行程內容');
-        return `${base}\n\n以下是我的表格檔案或行程內容（請直接開始轉換）：\n---\n【把 Excel 檔案拖進對話框，或將表格內容貼在這裡】`;
-    }
-
-    function refreshAllPrompts() {
-        const mEl = document.getElementById('prompt-preview-mobile');
-        const pEl = document.getElementById('prompt-preview-photo');
-        const eEl = document.getElementById('prompt-preview-excel');
-        if (mEl) mEl.innerText = buildMobileMergedPrompt();
-        if (pEl) pEl.innerText = buildPhotoOnlyPrompt();
-        if (eEl) eEl.innerText = buildExcelOnlyPrompt();
-    }
-
-    function fillMobileDraftExample() {
-        const ta = document.getElementById('mobile-draft-input');
-        if (!ta) return;
-        ta.value = `10/10(六) 星宇 JX820 08:30 桃園飛關西，搭 HARUKA 去京都，住京都格蘭比亞大酒店
-14:30 去 Kurasu Kyoto Stand 喝手沖咖啡
-18:00 逛鴨川、先斗町吃晚餐
-10/11(日) 08:00 清水寺、二三年坂早起拍照
-14:00 南禪寺藍瓶咖啡休息，順路看水路閣`;
-        refreshAllPrompts();
-        showToast('✓ 已填入示範草稿，現在可點「一鍵複製」試試！');
-    }
-
-    function copyMergedMobilePrompt() {
-        const draft = (document.getElementById('mobile-draft-input')?.value || '').trim();
-        const text = buildMobileMergedPrompt();
-        if (!draft) {
-            copyTextToClipboard(text, '✓ 已複製轉換指令（記得切到 AI 後在最下方貼上你的行程喔）');
+    function copyConversionPrompt() {
+        const text = buildConversionPrompt();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast('✓ 已複製完整轉換 Prompt！快貼給 ChatGPT 或 Gemini')).catch(() => fallbackCopy(text));
         } else {
-            copyTextToClipboard(text, '✓ 已把「指令 ＋ 你的行程」打包複製！快切到 ChatGPT / Gemini 貼上');
+            fallbackCopy(text);
         }
     }
 
-    function copyPhotoPrompt() {
-        copyTextToClipboard(buildPhotoOnlyPrompt(), '✓ 已複製截圖專用指令！到 AI 上傳照片並貼上送出');
-    }
-
-    function copyExcelPrompt() {
-        copyTextToClipboard(buildExcelOnlyPrompt(), '✓ 已複製 Excel 轉換指令！');
-    }
-
-    async function pasteFromClipboardAndValidate() {
-        const ta = document.getElementById('json-paste-area');
-        if (!ta) return;
-        if (!navigator.clipboard || !navigator.clipboard.readText) {
-            ta.focus();
-            showToast('請直接長按下方框框選擇「貼上」，再點驗證按鈕');
-            return;
-        }
-        try {
-            const clipText = await navigator.clipboard.readText();
-            if (!clipText || !clipText.trim()) {
-                showToast('剪貼簿目前是空的，請先到 ChatGPT / Gemini 複製回覆');
-                return;
-            }
-            ta.value = clipText;
-            validatePastedJson();
-        } catch (err) {
-            ta.focus();
-            showToast('手機瀏覽器需要手動貼上：請點下方框框長按「貼上」');
-        }
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('✓ 已複製轉換 Prompt！'); } catch (e) {}
+        document.body.removeChild(ta);
     }
 
     function extractLooseJson(raw) {
         let s = String(raw || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
         const start = s.indexOf('{');
         const end = s.lastIndexOf('}');
-        if (start === -1) {
-            throw new Error('找不到 JSON 開頭符號 {，請確認是否貼錯內容（不是行程 JSON）。');
-        }
-        if (end === -1 || end <= start) {
-            throw new Error('JSON 似乎被 AI 截斷（缺少結尾大括號 }），請回 AI 對話框請它完整輸出一次。');
+        if (start === -1 || end === -1 || end <= start) {
+            throw new Error('找不到完整的 JSON 大括號 { ... }，請確認是否完整複製了 AI 的回覆。');
         }
         s = s.slice(start, end + 1);
         try {
             return JSON.parse(s);
         } catch (firstErr) {
+            // 嘗試容錯移除常見尾隨逗號（trailing commas）
             const cleaned = s.replace(/,\s*([}\]])/g, '$1');
-            try {
-                return JSON.parse(cleaned);
-            } catch (secondErr) {
-                const openBraces = (s.match(/\{/g) || []).length;
-                const closeBraces = (s.match(/\}/g) || []).length;
-                if (openBraces > closeBraces) {
-                    throw new Error('AI 輸出長度超限被截斷（大括號沒有成對閉合），請回 AI 請它精簡備註後重新完整輸出。');
-                }
-                throw secondErr;
-            }
+            return JSON.parse(cleaned);
         }
     }
 
@@ -1487,59 +1038,49 @@
 
             box.className = 'status-box ok';
             box.innerHTML = `
-                <div style="font-weight:900; font-size:0.92rem; margin-bottom:4px;">✅ 驗證通過！《${escapeHtml(title)}》格式正確</div>
+                <div style="font-weight:900; font-size:0.9rem; margin-bottom:4px;">✅ 驗證通過！《${escapeHtml(title)}》格式正確</div>
                 <div class="stat-chips">
                     <span class="stat-chip">🗓️ ${days.length} 天行程</span>
                     <span class="stat-chip">📍 ${totalSlots} 個時間軸節點</span>
                     <span class="stat-chip">✈️ ${flightsCount} 航段 / 🏨 ${hotelsCount} 宿</span>
                     <span class="stat-chip">☕ ${poiCount} 美食 · ✨ ${themeCount} 絕景</span>
                 </div>
-                ${warnings.length ? `<ul class="warn-list">${warnings.map(w => `<li>💡 ${escapeHtml(w)}</li>`).join('')}</ul>` : '<div style="font-size:0.76rem; color:var(--emerald); font-weight:700;">🌟 所有座標與日期欄位都齊全，即時天氣、司機字卡與微時刻推薦將完整運作！</div>'}
+                ${warnings.length ? `<ul class="warn-list">${warnings.map(w => `<li>💡 ${escapeHtml(w)}</li>`).join('')}</ul>` : '<div style="font-size:0.76rem; color:var(--emerald); font-weight:700;">🌟 所有座標與日期欄位都齊全，即時天氣與微時刻推薦將完整運作！</div>'}
                 <div class="btn-row" style="margin-top:12px;">
-                    ${canDirectSave ? '<button type="button" class="btn primary full-mobile" onclick="saveAndLaunchValidatedTrip()">🚀 直接存入這支手機並立即開啟</button>' : ''}
-                    <button type="button" class="btn ${canDirectSave ? '' : 'primary'}" onclick="downloadValidatedJson()">💾 下載 .json 備份檔</button>
+                    <button type="button" class="btn primary" onclick="downloadValidatedJson()">💾 下載標準 .json 檔</button>
+                    ${canDirectSave ? '<button type="button" class="btn emerald" onclick="saveAndLaunchValidatedTrip()">🚀 直接存入手機並開啟旅程</button>' : ''}
                 </div>`;
-            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } catch (err) {
             lastValidatedObj = null;
-            const errMsg = err.message || String(err);
             box.className = 'status-box err';
             box.innerHTML = `
                 <div style="font-weight:900; margin-bottom:4px;">❌ JSON 格式驗證未通過</div>
-                <div style="font-size:0.78rem; margin-bottom:8px;">錯誤原因：<code>${escapeHtml(errMsg)}</code></div>
-                <div style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:8px;">別自己手動找逗號！點下方按鈕複製修復請求，直接貼回原本的 ChatGPT / Gemini 對話框就會自動修好：</div>
-                <button type="button" class="btn" onclick="copyFixPromptForAi('${escapeHtml(errMsg).replace(/'/g, "\\'")}')">🩹 複製「請 AI 自動修好」訊息</button>`;
-            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                <div style="font-size:0.78rem; margin-bottom:6px;">錯誤原因：<code>${escapeHtml(err.message || String(err))}</code></div>
+                <div style="font-size:0.75rem; color:var(--text-secondary);">建議把這句錯誤訊息貼回給 ChatGPT 或 Gemini，請它說「請修正 JSON 語法錯誤並重新完整輸出」即可！</div>`;
         }
-    }
-
-    function copyFixPromptForAi(errMsg) {
-        const msg = `剛才你輸出的 JSON 驗證未通過，錯誤訊息是：「${errMsg}」。請幫我修正語法錯誤（確保雙引號與大括號成對、沒有結尾多餘逗號、不要被截斷），並重新完整輸出一段純合法 JSON。`;
-        copyTextToClipboard(msg, '✓ 已複製修復指令！貼回 ChatGPT / Gemini 送出即可');
     }
 
     function downloadValidatedJson() {
         if (!lastValidatedObj) return;
         const slug = String(lastValidatedObj.trip_meta?.trip_id || 'my_trip').replace(/[^a-zA-Z0-9_-]/g, '') || 'my_trip';
         downloadBlob(JSON.stringify(lastValidatedObj, null, 2), `${slug}.json`, 'application/json;charset=utf-8');
-        showToast(`✓ 已下載 ${slug}.json（可傳給旅伴或備份）`);
+        showToast(`✓ 已下載 ${slug}.json`);
     }
 
     function saveAndLaunchValidatedTrip() {
         if (!lastValidatedObj || typeof TripVault === 'undefined') return;
         try {
             const slug = String(lastValidatedObj.trip_meta?.trip_id || 'my_trip').replace(/[^a-zA-Z0-9_-]/g, '') || 'my_trip';
-            const saved = TripVault.saveLocalTrip(lastValidatedObj, `${slug}.json`);
-            showToast('✓ 已存入手機！正在直接開啟你的旅程...');
-            const idParam = saved && saved.id ? `?guest=${encodeURIComponent(saved.id)}` : '';
-            setTimeout(() => { window.location.href = `index.html${idParam}`; }, 400);
+            TripVault.saveLocalTrip(lastValidatedObj, `${slug}.json`);
+            showToast('✓ 已存入手機本機行程庫，正在前往 App...');
+            setTimeout(() => { window.location.href = 'index.html'; }, 450);
         } catch (err) {
             alert('存入失敗：' + (err.message || err));
         }
     }
 
     applyGuideTheme();
-    refreshAllPrompts();
+    refreshPromptPreview();
 </script>
 </body>
 </html>
