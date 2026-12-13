@@ -399,7 +399,13 @@ window.switchTab('dashboard');
 };
 checkLockStatus();
 loadEncryptedScript();
-renderLockScreenGuestTrips();</script>
+renderLockScreenGuestTrips();
+(function autoOpenGuestFromUrl() {
+const guestId = new URLSearchParams(window.location.search).get('guest');
+if (guestId && typeof TripVault !== 'undefined' && TripVault.getLocalTrip(guestId) && typeof window.switchToGuestTrip === 'function') {
+window.switchToGuestTrip(guestId);
+}
+})();</script>
 <script>if ('WebSocket' in window) {
 (function () {
 function refreshCSS() {
