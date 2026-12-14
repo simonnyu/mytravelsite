@@ -34,7 +34,7 @@
 <button type="button" id="welcome-dna-card" class="welcome-dna-status" onclick="openTasteOnboardingSheet()">
 <div style="min-width:0; flex:1;">
 <div class="welcome-dna-k" data-i18n="welcomeDnaKicker">🧬 STEP 1 · 30 秒認識我</div>
-<div id="welcome-dna-text" class="welcome-dna-v">設定同行身分、J/P 節奏、緊湊度與探店風格</div>
+<div id="welcome-dna-text" class="welcome-dna-v" data-i18n="welcomeDnaEmpty">設定同行身分、J/P 節奏、緊湊度與探店風格</div>
 </div>
 <span id="welcome-dna-badge" class="welcome-dna-cta">開始設定 ›</span>
 </button>
@@ -237,8 +237,8 @@ const recipe = window.derivePlacesSearchRecipe(prof, '全部', { mode: 'walk' })
 if (txtEl) txtEl.innerText = `已建立畫像 · ${recipe.discoveryLabel} · 半徑 ${Math.round(recipe.radius)}m`;
 if (badgeEl) badgeEl.innerText = '調整 ›';
 } else {
-if (txtEl) txtEl.innerText = '設定同行身分、J/P 節奏、緊湊度與探店風格';
-if (badgeEl) badgeEl.innerText = '開始設定 ›';
+if (txtEl) txtEl.innerText = typeof tcT === 'function' ? tcT('welcomeDnaEmpty') : '設定同行身分、J/P 節奏、緊湊度與探店風格';
+if (badgeEl) badgeEl.innerText = typeof tcT === 'function' ? tcT('welcomeDnaStart') : '開始設定 ›';
 }
 }
 const sec = document.getElementById('welcome-saved-section');
@@ -320,7 +320,7 @@ if (trips.length > 0) {
 const activeId = (typeof TripVault.getActiveGuestTripId === 'function' ? TripVault.getActiveGuestTripId() : '') || '';
 const target = trips.find(t => t.id === activeId) || trips[0];
 const fullEntry = TripVault.getLocalTrip(target.id);
-if (fullEntry && fullEntry.data && typeof window.activateGuestTripEntry === 'function') {
+if (fullEntry && fullEntry.data && typeof fullEntry.data === 'object' && !Array.isArray(fullEntry.data) && typeof window.activateGuestTripEntry === 'function') {
 window.activateGuestTripEntry(fullEntry);
 openedExisting = true;
 }
