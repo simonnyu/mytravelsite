@@ -123,6 +123,7 @@ text-decoration: none;
 display: inline-flex;
 align-items: center;
 gap: 4px;
+white-space: nowrap;
 }
 .pill-btn.primary {
 background: var(--cta-bg);
@@ -205,7 +206,6 @@ font-family: 'Noto Serif TC', serif;
 font-size: 1.18rem;
 line-height: 1.35;
 }
-/* Passport & DNA Console */
 .dna-passport {
 background: var(--passport-bg);
 border: 1px solid var(--passport-border);
@@ -275,7 +275,6 @@ color: var(--on-accent);
 font-weight: 900;
 }
 .chip:active { transform: scale(0.96); }
-/* Mode Switcher */
 .mode-tabs {
 display: grid;
 grid-template-columns: 1fr 1fr;
@@ -422,155 +421,285 @@ border-radius: 5px;
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<a href="index.html" class="brand">🧭 隨身旅圖 · 新手與行程產生器</a>
+<a href="index.html" class="brand" id="g-brand">🧭 隨身旅圖 · 新手與行程產生器</a>
 <div style="display:flex; gap:6px; align-items:center;">
+<button type="button" id="g-lang-btn" class="pill-btn" onclick="cycleGuideLang()">🌐 EN</button>
 <button type="button" id="theme-btn" class="pill-btn" onclick="toggleGuideTheme()">☀️ 米色</button>
-<a href="index.html" class="pill-btn primary">開啟主 App ›</a>
+<a href="index.html" id="g-open-app" class="pill-btn primary">開啟主 App ›</a>
 </div>
 </div>
 </header>
 <main class="wrap">
 <section class="hero">
-<span class="hero-kicker">LOCAL-FIRST · ZERO SERVER · FOR J &amp; P TRAVELERS</span>
-<h1>3 分鐘把 AI 變成你的專屬旅遊助理</h1>
-<p class="muted">先花 30 秒設定旅人 DNA（自動與主 App 共享並 LZ 壓縮存於本機），不管你是已經排好 Excel 的 <strong>J 人</strong>，還是只訂了機酒還沒排行程的 <strong>P 人</strong>，都能立刻產出專屬自己的行程 JSON。</p>
+<span class="hero-kicker" id="g-hero-kicker">LOCAL-FIRST · ZERO SERVER · FOR J &amp; P TRAVELERS</span>
+<h1 id="g-hero-title">3 分鐘把 AI 變成你的專屬旅遊助理</h1>
+<p class="muted" id="g-hero-sub">先花 30 秒設定旅人 DNA（自動與主 App 共享並 LZ 壓縮存於本機），不管你是已經排好 Excel 的 <strong>J 人</strong>，還是只訂了機酒還沒排行程的 <strong>P 人</strong>，都能立刻產出專屬自己的行程 JSON。</p>
 <div class="nav-steps">
-<a href="#step-1" class="nav-step"><span>STEP 01</span>🧬 30 秒認識我</a>
-<a href="#step-2" class="nav-step"><span>STEP 02</span>✨ J／P 人生成指令</a>
-<a href="#step-3" class="nav-step"><span>STEP 03</span>🚀 貼上驗收開玩</a>
-<a href="#step-5" class="nav-step"><span>STEP 04</span>🔑 免費 AI 與 Places $0</a>
+<a href="#step-1" class="nav-step" id="g-nav-1"><span>STEP 01</span>🧬 30 秒認識我</a>
+<a href="#step-2" class="nav-step" id="g-nav-2"><span>STEP 02</span>✨ J／P 人生成指令</a>
+<a href="#step-3" class="nav-step" id="g-nav-3"><span>STEP 03</span>🚀 貼上驗收開玩</a>
+<a href="#step-5" class="nav-step" id="g-nav-4"><span>STEP 04</span>🔑 免費 AI 與 Places $0</a>
 </div>
 </section>
 <section class="card" id="step-1">
-<span class="step-tag">STEP 01 · 30 SECOND TRAVELER DNA</span>
-<h2>30 秒認識我（全點擊・跨頁自動同步主 App）</h2>
-<p class="muted">這份設定會直接寫入你手機的本機畫像，同時決定<strong>初版行程生成風格</strong>、<strong>Google Places 發查排序（名店 vs 潛力股）</strong>與<strong>滑卡順路門檻</strong>。</p>
+<span class="step-tag" id="g-s1-tag">STEP 01 · 30 SECOND TRAVELER DNA</span>
+<h2 id="g-s1-title">30 秒認識我（全點擊・跨頁自動同步主 App）</h2>
+<p class="muted" id="g-s1-sub">這份設定會直接寫入你手機的本機畫像，同時決定<strong>初版行程生成風格</strong>、<strong>Google Places 發查排序（名店 vs 潛力股）</strong>與<strong>滑卡順路門檻</strong>。</p>
 <div class="dna-passport">
-<div class="dna-k">LIVE TRAVELER PASSPORT · 即時同步至主 APP</div>
+<div class="dna-k" id="g-dna-k">LIVE TRAVELER PASSPORT · 即時同步至主 APP</div>
 <div id="dna-title" class="dna-title">載入中...</div>
 <div id="dna-recipe" class="dna-recipe"></div>
 </div>
 <div id="dna-form-root"></div>
 <div class="btn-row" style="margin-top:8px;">
-<button type="button" class="btn emerald" onclick="saveProfileManual()">✓ 立即同步並儲存畫像</button>
-<button type="button" class="btn" onclick="resetProfileGuide()">↺ 重置預設</button>
+<button type="button" class="btn emerald" id="g-save-dna-btn" onclick="saveProfileManual()">✓ 立即同步並儲存畫像</button>
+<button type="button" class="btn" id="g-reset-dna-btn" onclick="resetProfileGuide()">↺ 重置預設</button>
 </div>
 </section>
 <section class="card" id="step-2">
-<span class="step-tag">STEP 02 · J / P DUAL MODE PROMPT</span>
-<h2>選擇你的出發狀態，一鍵複製專屬 AI 指令</h2>
+<span class="step-tag" id="g-s2-tag">STEP 02 · J / P DUAL MODE PROMPT</span>
+<h2 id="g-s2-title">選擇你的出發狀態，一鍵複製專屬 AI 指令</h2>
 <div class="mode-tabs">
 <button type="button" id="mode-btn-p" class="mode-tab active" onclick="setGuideMode('p')">🎲 我只有機票與飯店（P 人初版生成）</button>
 <button type="button" id="mode-btn-j" class="mode-tab" onclick="setGuideMode('j')">📋 我有行程草稿（J 人轉 JSON）</button>
 </div>
 <div id="pane-mode-p">
-<p class="muted">不用開 Excel！只要填下面 4 格骨架，AI 就會結合你的 <strong>30 秒旅人 DNA</strong>，以飯店為圓心幫你排出「反公版觀光團、預留現地挖寶空檔」的第一版行程：</p>
+<p class="muted" id="g-p-intro">不用開 Excel！只要填下面 4 格骨架，AI 就會結合你的 <strong>30 秒旅人 DNA</strong>，以飯店為圓心幫你排出「反公版觀光團、預留現地挖寶空檔」的第一版行程：</p>
 <div class="field-grid">
 <div class="field">
-<label for="p-dest">目的地城市／國家</label>
-<input type="text" id="p-dest" value="曼谷（泰國）" placeholder="例：里斯本、曼谷、倫敦、東京" oninput="refreshPromptPreview()">
+<label for="p-dest" id="lbl-p-dest">目的地城市／國家</label>
+<input type="text" id="p-dest" value="Bangkok, Thailand" placeholder="e.g. Lisbon, Bangkok, London, Tokyo" oninput="refreshPromptPreview()">
 </div>
 <div class="field">
-<label for="p-cur">主要幣別</label>
+<label for="p-cur" id="lbl-p-cur">主要幣別</label>
 <select id="p-cur" onchange="refreshPromptPreview()">
-<option value="thb">🇹🇭 泰銖 (thb)</option>
-<option value="jpy">🇯🇵 日圓 (jpy)</option>
-<option value="eur">🇪🇺 歐元 (eur)</option>
-<option value="gbp">🇬🇧 英鎊 (gbp)</option>
-<option value="usd">🇺🇸 美元 (usd)</option>
-<option value="krw">🇰🇷 韓元 (krw)</option>
-<option value="sgd">🇸🇬 新幣 (sgd)</option>
-<option value="twd">🇹🇼 台幣 (twd)</option>
+<option value="thb">🇹🇭 THB (thb)</option>
+<option value="jpy">🇯🇵 JPY (jpy)</option>
+<option value="eur">🇪🇺 EUR (eur)</option>
+<option value="gbp">🇬🇧 GBP (gbp)</option>
+<option value="usd">🇺🇸 USD (usd)</option>
+<option value="krw">🇰🇷 KRW (krw)</option>
+<option value="sgd">🇸🇬 SGD (sgd)</option>
+<option value="twd">🇹🇼 TWD (twd)</option>
 </select>
 </div>
 <div class="field">
-<label for="p-dates">出發 ～ 回程日期</label>
-<input type="text" id="p-dates" value="2026-11-06 ~ 2026-11-10 (5天4夜)" placeholder="例：2026-10-10 ~ 2026-10-14" oninput="refreshPromptPreview()">
+<label for="p-dates" id="lbl-p-dates">出發 ～ 回程日期</label>
+<input type="text" id="p-dates" value="2026-11-06 ~ 2026-11-10 (5 days 4 nights)" placeholder="e.g. 2026-10-10 ~ 2026-10-14" oninput="refreshPromptPreview()">
 </div>
 <div class="field">
-<label for="p-flights">航班去回時間（選填）</label>
-<input type="text" id="p-flights" value="去程 09:00 抵達 BKK；回程 17:30 起飛" placeholder="例：JX820 08:30-12:15" oninput="refreshPromptPreview()">
+<label for="p-flights" id="lbl-p-flights">航班去回時間（選填）</label>
+<input type="text" id="p-flights" value="Arrive BKK 09:00; Depart 17:30" placeholder="e.g. JX820 08:30-12:15" oninput="refreshPromptPreview()">
 </div>
 <div class="field full">
-<label for="p-hotels">下榻飯店與住宿晚數（以飯店為圓心排順路動線）</label>
-<input type="text" id="p-hotels" value="Day 1-2 住 Thong Lo 區設計飯店；Day 3-4 住昭披耶河畔飯店" placeholder="例：Day 1-4 住布拉格舊城區飯店" oninput="refreshPromptPreview()">
+<label for="p-hotels" id="lbl-p-hotels">下榻飯店與住宿晚數（以飯店為圓心排順路動線）</label>
+<input type="text" id="p-hotels" value="Day 1-2 Thong Lo design hotel; Day 3-4 Chao Phraya riverside hotel" placeholder="e.g. Day 1-4 Prague Old Town hotel" oninput="refreshPromptPreview()">
 </div>
 <div class="field full">
-<label for="p-must">0–3 個一定要去或想吃的口袋點（選填，可留空）</label>
-<input type="text" id="p-must" value="" placeholder="例：想逛週末市集、某間已預約餐廳（留空全交給 AI 依 DNA 規劃）" oninput="refreshPromptPreview()">
+<label for="p-must" id="lbl-p-must">0–3 個一定要去或想吃的口袋點（選填，可留空）</label>
+<input type="text" id="p-must" value="" placeholder="e.g. Weekend market, booked dinner (leave blank to let AI pick from DNA)" oninput="refreshPromptPreview()">
 </div>
 </div>
 </div>
 <div id="pane-mode-j" style="display:none;">
-<p class="muted">無論你的行程目前在 <strong>Excel、Google 試算表、Notion 或備忘錄</strong>，直接把原稿貼在下方指令最後面送給 ChatGPT／Gemini 即可一鍵轉成標準 JSON：</p>
+<p class="muted" id="g-j-intro">無論你的行程目前在 <strong>Excel、Google 試算表、Notion 或備忘錄</strong>，直接把原稿貼在下方指令最後面送給 ChatGPT／Gemini 即可一鍵轉成標準 JSON：</p>
 <div class="field-grid">
 <div class="field">
-<label for="j-cur">目的地主要幣別</label>
+<label for="j-cur" id="lbl-j-cur">目的地主要幣別</label>
 <select id="j-cur" onchange="refreshPromptPreview()">
-<option value="jpy">🇯🇵 日圓 (jpy)</option>
-<option value="eur">🇪🇺 歐元 (eur)</option>
-<option value="usd">🇺🇸 美元 (usd)</option>
-<option value="gbp">🇬🇧 英鎊 (gbp)</option>
-<option value="thb">🇹🇭 泰銖 (thb)</option>
-<option value="krw">🇰🇷 韓元 (krw)</option>
-<option value="sgd">🇸🇬 新幣 (sgd)</option>
-<option value="twd">🇹🇼 台幣 (twd)</option>
+<option value="jpy">🇯🇵 JPY (jpy)</option>
+<option value="eur">🇪🇺 EUR (eur)</option>
+<option value="usd">🇺🇸 USD (usd)</option>
+<option value="gbp">🇬🇧 GBP (gbp)</option>
+<option value="thb">🇹🇭 THB (thb)</option>
+<option value="krw">🇰🇷 KRW (krw)</option>
+<option value="sgd">🇸🇬 SGD (sgd)</option>
+<option value="twd">🇹🇼 TWD (twd)</option>
 </select>
 </div>
 <div class="field">
-<label for="j-extra">補充要求（選填）</label>
-<input type="text" id="j-extra" placeholder="例：請特別保留各站拍攝建議與公休日" oninput="refreshPromptPreview()">
+<label for="j-extra" id="lbl-j-extra">補充要求（選填）</label>
+<input type="text" id="j-extra" placeholder="e.g. Keep photo tips and closed days" oninput="refreshPromptPreview()">
 </div>
 </div>
 <div class="btn-row" style="margin-bottom:12px;">
-<button type="button" class="btn" onclick="downloadExcelCsvTemplate()">📊 下載 Excel 空白範本 (.csv)</button>
-<button type="button" class="btn" onclick="downloadSampleJson()">📄 下載完成品 JSON 範例</button>
+<button type="button" class="btn" id="g-dl-csv-btn" onclick="downloadExcelCsvTemplate()">📊 下載 Excel 空白範本 (.csv)</button>
+<button type="button" class="btn" id="g-dl-json-btn" onclick="downloadSampleJson()">📄 下載完成品 JSON 範例</button>
 </div>
 </div>
-<div class="q-label">📋 即時組裝好的專屬 Prompt（已嵌入你的 30 秒旅人 DNA）：</div>
+<div class="q-label" id="g-prompt-label">📋 即時組裝好的專屬 Prompt（已嵌入你的 30 秒旅人 DNA）：</div>
 <div id="prompt-preview" class="prompt-box"></div>
 <div class="btn-row">
-<button type="button" class="btn primary" onclick="copyConversionPrompt()">📋 一鍵複製完整指令（貼給 ChatGPT / Gemini）</button>
+<button type="button" class="btn primary" id="g-copy-prompt-btn" onclick="copyConversionPrompt()">📋 一鍵複製完整指令（貼給 ChatGPT / Gemini）</button>
 </div>
 </section>
 <section class="card" id="step-3">
-<span class="step-tag">STEP 03 · VALIDATE &amp; LAUNCH</span>
-<h2>貼上 AI 回傳的 JSON，一鍵存入手機開玩</h2>
-<p class="muted">把 ChatGPT 或 Gemini 產出的整段 JSON 貼進下方，系統會自動檢查格式並直接存入你這支手機的 <code>localStorage</code>（100% 本機不經任何伺服器）：</p>
+<span class="step-tag" id="g-s3-tag">STEP 03 · VALIDATE &amp; LAUNCH</span>
+<h2 id="g-s3-title">貼上 AI 回傳的 JSON，一鍵存入手機開玩</h2>
+<p class="muted" id="g-s3-sub">把 ChatGPT 或 Gemini 產出的整段 JSON 貼進下方，系統會自動檢查格式並直接存入你這支手機的 <code>localStorage</code>（100% 本機不經任何伺服器）：</p>
 <div class="field full" style="margin-bottom:10px;">
-<textarea id="json-paste-area" rows="8" placeholder="把 AI 產出的 { &quot;trip_meta&quot;: ... } 貼在這裡..."></textarea>
+<textarea id="json-paste-area" rows="8" placeholder='Paste AI output { "trip_meta": ... } here...'></textarea>
 </div>
 <div class="btn-row">
-<button type="button" class="btn emerald" onclick="validateAndOpenInApp()">🚀 驗收並直接開啟隨身旅圖</button>
-<button type="button" class="btn" onclick="validateAndDownloadJson()">💾 驗收並下載 .json 備份</button>
+<button type="button" class="btn emerald" id="g-validate-open-btn" onclick="validateAndOpenInApp()">🚀 驗收並直接開啟隨身旅圖</button>
+<button type="button" class="btn" id="g-validate-dl-btn" onclick="validateAndDownloadJson()">💾 驗收並下載 .json 備份</button>
 </div>
 <div id="json-status" class="status-msg"></div>
 </section>
 <section class="card" id="step-5">
-<span class="step-tag">STEP 04 · FREE AI &amp; PLACES $0 SETUP</span>
-<h2>綁定自己的免費 AI 與 Google Places 實店雷達（各用各的免費額度）</h2>
-<p class="muted">打開主 App ➔ <strong>工具 ➔ 筆記設定 ➔ AI 隨行顧問設定</strong>，所有金鑰僅存於你自己的手機瀏覽器：</p>
-<div class="callout emerald">
+<span class="step-tag" id="g-s4-tag">STEP 04 · FREE AI &amp; PLACES $0 SETUP</span>
+<h2 id="g-s4-title">綁定自己的免費 AI 與 Google Places 實店雷達（各用各的免費額度）</h2>
+<p class="muted" id="g-s4-sub">打開主 App ➔ <strong>工具 ➔ 筆記設定 ➔ AI 隨行顧問設定</strong>，所有金鑰僅存於你自己的手機瀏覽器：</p>
+<div class="callout emerald" id="g-callout-1">
 <strong>1. 免費 AI 引擎（Gemini / ChatGPT 二選一）</strong><br>
 前往 Google AI Studio 免費申請一組 Gemini API Key 貼上即可啟用「3 秒快篩、6 大類滑卡 AI 情報補齊、微時刻 Top 3 策展」。即使不綁 AI Key，本工具內建的<strong>純 JS 本機演算法（貝氏評分、潛力股偵測、打烊預警、順路走廊、多樣性重排）</strong>依然可獨立運作！
 </div>
-<div class="callout">
+<div class="callout" id="g-callout-2">
 <strong>2. Google Places API (New) 鎖死 $0 防呆必設 3 件事</strong><br>
 • <strong>啟用正確服務</strong>：在 Google Cloud Library 啟用 <code>Places API (New)</code>（不是舊版 Places API）。<br>
 • <strong>鎖定每日配額防扣款</strong>：在 Quotas 將每日上限設為 <code>30–50 次</code>（遠低於每月免費門檻），搭配主 App 400m 空間快取與 LZ 壓縮，正常旅遊完全 $0。<br>
 • <strong>手機開 GitHub Pages 避免 403</strong>：在 Credentials ➔ Website restrictions 同時填入以下規則（涵蓋 iOS Safari 跨站 Referer 特性）：<br>
-<code>https://你的帳號.github.io/*</code><br>
-<code>https://你的帳號.github.io/專案名/*</code><br>
-<code>https://你的帳號.github.io/專案名</code>
+<code>https://your-username.github.io/*</code><br>
+<code>https://your-username.github.io/repo-name/*</code><br>
+<code>https://your-username.github.io/repo-name</code>
 </div>
-<div class="callout emerald">
+<div class="callout emerald" id="g-callout-3">
 🔒 <strong>隱私與風險透明度</strong>：本站無後端、無資料庫、無廣告追蹤碼，並於 HTML 層級啟用嚴格 <strong>Content Security Policy (CSP)</strong> 連線白名單。請勿在公用電腦綁定個人 API Key；AI 產出之攻略文字僅供決策參考，現場營業與排隊狀況請以 Google Maps 最新公告為準。
 </div>
 </section>
 </main>
 <div id="toast" class="toast"></div>
 <script>const USER_TASTE_PROFILE_KEY = 'trip_user_taste_profile_v1';
-const DNA_OPTS = {
+const GUIDE_COPY = {
+'zh-TW': {
+docTitle: '隨身旅圖 Travel Compass — 30 秒旅人調音與 J／P 人行程產生器',
+brand: '🧭 隨身旅圖 · 新手與行程產生器',
+langBtn: '🌐 EN',
+openApp: '開啟主 App ›',
+themePaper: '☀️ 米色',
+themeDark: '🌙 暗黑',
+heroKicker: 'LOCAL-FIRST · ZERO SERVER · FOR J & P TRAVELERS',
+heroTitle: '3 分鐘把 AI 變成你的專屬旅遊助理',
+heroSub: '先花 30 秒設定旅人 DNA（自動與主 App 共享並 LZ 壓縮存於本機），不管你是已經排好 Excel 的 <strong>J 人</strong>，還是只訂了機酒還沒排行程的 <strong>P 人</strong>，都能立刻產出專屬自己的行程 JSON。',
+nav1: '<span>STEP 01</span>🧬 30 秒認識我',
+nav2: '<span>STEP 02</span>✨ J／P 人生成指令',
+nav3: '<span>STEP 03</span>🚀 貼上驗收開玩',
+nav4: '<span>STEP 04</span>🔑 免費 AI 與 Places $0',
+s1Tag: 'STEP 01 · 30 SECOND TRAVELER DNA',
+s1Title: '30 秒認識我（全點擊・跨頁自動同步主 App）',
+s1Sub: '這份設定會直接寫入你手機的本機畫像，同時決定<strong>初版行程生成風格</strong>、<strong>Google Places 發查排序（名店 vs 潛力股）</strong>與<strong>滑卡順路門檻</strong>。',
+dnaK: 'LIVE TRAVELER PASSPORT · 即時同步至主 APP',
+saveDna: '✓ 立即同步並儲存畫像',
+resetDna: '↺ 重置預設',
+s2Tag: 'STEP 02 · J / P DUAL MODE PROMPT',
+s2Title: '選擇你的出發狀態，一鍵複製專屬 AI 指令',
+modeP: '🎲 我只有機票與飯店（P 人初版生成）',
+modeJ: '📋 我有行程草稿（J 人轉 JSON）',
+pIntro: '不用開 Excel！只要填下面 4 格骨架，AI 就會結合你的 <strong>30 秒旅人 DNA</strong>，以飯店為圓心幫你排出「反公版觀光團、預留現地挖寶空檔」的第一版行程：',
+lblPDest: '目的地城市／國家',
+lblPCur: '主要幣別',
+lblPDates: '出發 ～ 回程日期',
+lblPFlights: '航班去回時間（選填）',
+lblPHotels: '下榻飯店與住宿晚數（以飯店為圓心排順路動線）',
+lblPMust: '0–3 個一定要去或想吃的口袋點（選填，可留空）',
+jIntro: '無論你的行程目前在 <strong>Excel、Google 試算表、Notion 或備忘錄</strong>，直接把原稿貼在下方指令最後面送給 ChatGPT／Gemini 即可一鍵轉成標準 JSON：',
+lblJCur: '目的地主要幣別',
+lblJExtra: '補充要求（選填）',
+dlCsv: '📊 下載 Excel 空白範本 (.csv)',
+dlJson: '📄 下載完成品 JSON 範例',
+promptLabel: '📋 即時組裝好的專屬 Prompt（已嵌入你的 30 秒旅人 DNA）：',
+copyPrompt: '📋 一鍵複製完整指令（貼給 ChatGPT / Gemini）',
+s3Tag: 'STEP 03 · VALIDATE & LAUNCH',
+s3Title: '貼上 AI 回傳的 JSON，一鍵存入手機開玩',
+s3Sub: '把 ChatGPT 或 Gemini 產出的整段 JSON 貼進下方，系統會自動檢查格式並直接存入你這支手機的 <code>localStorage</code>（100% 本機不經任何伺服器）：',
+validateOpen: '🚀 驗收並直接開啟隨身旅圖',
+validateDl: '💾 驗收並下載 .json 備份',
+s4Tag: 'STEP 04 · FREE AI & PLACES $0 SETUP',
+s4Title: '綁定自己的免費 AI 與 Google Places 實店雷達（各用各的免費額度）',
+s4Sub: '打開主 App ➔ <strong>工具 ➔ 筆記設定 ➔ AI 隨行顧問設定</strong>，所有金鑰僅存於你自己的手機瀏覽器：',
+callout1: '<strong>1. 免費 AI 引擎（Gemini / ChatGPT 二選一）</strong><br>前往 Google AI Studio 免費申請一組 Gemini API Key 貼上即可啟用「3 秒快篩、6 大類滑卡 AI 情報補齊、微時刻 Top 3 策展」。即使不綁 AI Key，本工具內建的<strong>純 JS 本機演算法（貝氏評分、潛力股偵測、打烊預警、順路走廊、多樣性重排）</strong>依然可獨立運作！',
+callout2: '<strong>2. Google Places API (New) 鎖死 $0 防呆必設 3 件事</strong><br>• <strong>啟用正確服務</strong>：在 Google Cloud Library 啟用 <code>Places API (New)</code>（不是舊版 Places API）。<br>• <strong>鎖定每日配額防扣款</strong>：在 Quotas 將每日上限設為 <code>30–50 次</code>（遠低於每月免費門檻），搭配主 App 400m 空間快取與 LZ 壓縮，正常旅遊完全 $0。<br>• <strong>手機開 GitHub Pages 避免 403</strong>：在 Credentials ➔ Website restrictions 同時填入以下規則（涵蓋 iOS Safari 跨站 Referer 特性）：<br><code>https://你的帳號.github.io/*</code><br><code>https://你的帳號.github.io/專案名/*</code><br><code>https://your-username.github.io/repo-name</code>',
+callout3: '🔒 <strong>隱私與風險透明度</strong>：本站無後端、無資料庫、無廣告追蹤碼，並於 HTML 層級啟用嚴格 <strong>Content Security Policy (CSP)</strong> 連線白名單。請勿在公用電腦綁定個人 API Key；AI 產出之攻略文字僅供決策參考，現場營業與排隊狀況請以 Google Maps 最新公告為準。',
+q1: '1. 這趟的身分與同行者',
+q2a: '2A. 規劃習慣（J / P 風格）',
+q2b: '2B. 行程緊湊度（獨立維度）',
+q3: '3. 全球通用興趣（可複選 2–4 項，直接收斂發查類別）',
+q4a: '4A. 探店風格（鎖定 Google Places 名店或潛力股排序）',
+q4b: '4B. 三條現場底線（消費 ／ 排隊 ／ 體力）',
+q5: '5. 地雷避開與飲食禁忌（可複選）＋ 一句話補充',
+notePh: '選填：例「不吃香菜、喜歡老建築與獨立書店、晚上想找安靜酒吧」',
+planMap: { j_plan: '精密策劃型', balanced: '骨幹留白型', p_free: '隨興探索型' },
+paceMap: { packed: '高效率行軍', moderate: '順遊平衡', flexible: '彈性機動', slow: '慢活細品' },
+discMap: { popular: '名店派', balanced: '混搭派', gems: '潛力探店派' },
+recipeTpl: (label, radius, count) => `<span>📡 Places 發查配方：<strong>${esc(label)}</strong></span><span>📏 預設半徑：<strong>${radius}m</strong></span><span>🎯 鎖定興趣：<strong>${count} 項</strong></span>`,
+aiLangRule: '全部使用台灣繁體中文（zh-TW）'
+},
+en: {
+docTitle: 'Travel Compass — 30-Sec Traveler DNA & J/P Itinerary Generator',
+brand: '🧭 Travel Compass · Setup & JSON Builder',
+langBtn: '🌐 繁中',
+openApp: 'Open App ›',
+themePaper: '☀️ Paper',
+themeDark: '🌙 Dark',
+heroKicker: 'LOCAL-FIRST · ZERO SERVER · FOR J & P TRAVELERS',
+heroTitle: 'Turn AI into Your Personal Trip Copilot in 3 Minutes',
+heroSub: 'Spend 30 seconds setting your Traveler DNA (synced with the main app and LZ-compressed locally). Whether you are a <strong>J planner</strong> with a spreadsheet or a <strong>P traveler</strong> with only flights and hotels, generate your trip JSON right away.',
+nav1: '<span>STEP 01</span>🧬 30s Traveler DNA',
+nav2: '<span>STEP 02</span>✨ J/P AI Prompt',
+nav3: '<span>STEP 03</span>🚀 Paste & Launch',
+nav4: '<span>STEP 04</span>🔑 Free AI & Places $0',
+s1Tag: 'STEP 01 · 30 SECOND TRAVELER DNA',
+s1Title: '30-Second Traveler DNA (Tap-Only · Auto-Syncs with App)',
+s1Sub: 'Saved locally on your device. Shapes <strong>initial itinerary style</strong>, <strong>Google Places ranking (popular vs. hidden gems)</strong>, and <strong>nearby walk radius</strong>.',
+dnaK: 'LIVE TRAVELER PASSPORT · AUTO-SYNCS WITH MAIN APP',
+saveDna: '✓ Save & Sync DNA Now',
+resetDna: '↺ Reset Defaults',
+s2Tag: 'STEP 02 · J / P DUAL MODE PROMPT',
+s2Title: 'Pick Your Starting Point & Copy Your Custom AI Prompt',
+modeP: '🎲 Flights & Hotel Only (P-Type Starter)',
+modeJ: '📋 Have Draft / Sheet (J-Type to JSON)',
+pIntro: 'No spreadsheet needed. Fill in the 4 core fields below and AI will use your <strong>Traveler DNA</strong> around your hotel to draft a non-touristy itinerary with room for spontaneous discovery:',
+lblPDest: 'Destination City / Country',
+lblPCur: 'Primary Currency',
+lblPDates: 'Trip Dates (Start ~ End)',
+lblPFlights: 'Flight Times (Optional)',
+lblPHotels: 'Hotels & Nights (Anchor Route Around Stay)',
+lblPMust: '0–3 Must-Visit / Must-Eat Spots (Optional)',
+jIntro: 'Whether your draft is in <strong>Excel, Google Sheets, Notion, or notes</strong>, paste it at the bottom of the prompt below and send to ChatGPT or Gemini to convert into valid JSON:',
+lblJCur: 'Destination Primary Currency',
+lblJExtra: 'Extra Instructions (Optional)',
+dlCsv: '📊 Download Blank CSV Template',
+dlJson: '📄 Download Sample Trip JSON',
+promptLabel: '📋 Live Custom Prompt (Includes Your 30s Traveler DNA):',
+copyPrompt: '📋 Copy Full Prompt (For ChatGPT / Gemini)',
+s3Tag: 'STEP 03 · VALIDATE & LAUNCH',
+s3Title: 'Paste AI JSON & Save Directly to Your Device',
+s3Sub: 'Paste the full JSON from ChatGPT or Gemini below. It validates structure and saves straight into your device <code>localStorage</code> (100% client-side, zero backend):',
+validateOpen: '🚀 Validate & Open Travel Compass',
+validateDl: '💾 Validate & Download .json Backup',
+s4Tag: 'STEP 04 · FREE AI & PLACES $0 SETUP',
+s4Title: 'Connect Your Own Free AI & Google Places Radar (Your Own Free Tier)',
+s4Sub: 'Open Main App ➔ <strong>Tools ➔ Notes & Settings ➔ AI Companion Settings</strong>. Keys stay strictly in your own browser:',
+callout1: '<strong>1. Free AI Engine (Gemini or ChatGPT)</strong><br>Get a free Gemini API key from Google AI Studio to enable 3-second spot briefs, 6-category card AI enrichment, and Top 3 moment curation. Even without an AI key, the built-in <strong>local JS engine (Bayesian rating, hidden gem detector, closing alerts, corridor & diversity ranking)</strong> runs offline.',
+callout2: '<strong>2. Google Places API (New) — 3 Must-Do Steps to Stay at $0</strong><br>• <strong>Enable the right API</strong>: Enable <code>Places API (New)</code> in Google Cloud Library (not legacy Places API).<br>• <strong>Cap daily quota</strong>: Set daily limit to <code>30–50 requests</code> in Quotas (well inside free tier), paired with 400m spatial cache and LZ compression.<br>• <strong>GitHub Pages Referrer rule</strong>: In Credentials ➔ Website restrictions, add:<br><code>https://your-username.github.io/*</code><br><code>https://your-username.github.io/repo-name/*</code><br><code>https://your-username.github.io/repo-name</code>',
+callout3: '🔒 <strong>Privacy & Transparency</strong>: Zero backend servers, zero databases, zero ad trackers, and strict HTML <strong>Content Security Policy (CSP)</strong>. Never enter personal API keys on shared computers; AI travel tips are for reference—check Google Maps for live hours and closures.',
+q1: '1. Travel Role & Companions',
+q2a: '2A. Planning Style (J / P)',
+q2b: '2B. Daily Pace',
+q3: '3. Core Interests (Pick 2–4 to focus discovery)',
+q4a: '4A. Discovery Style (Places Popularity vs. Distance)',
+q4b: '4B. Three Field Thresholds (Spend / Queue / Walking)',
+q5: '5. Avoidances & Dietary Notes + Custom Note',
+notePh: 'Optional: e.g. No cilantro, love historic architecture & indie bookstores, quiet evening bars',
+planMap: { j_plan: 'Structured Planner', balanced: 'Anchor + Flex', p_free: 'Spontaneous Explorer' },
+paceMap: { packed: 'High-Pace Packed', moderate: 'Balanced Flow', flexible: 'Flexible Open', slow: 'Slow & Unhurried' },
+discMap: { popular: 'Classic Favorites', balanced: 'Balanced Mix', gems: 'Hidden Gems' },
+recipeTpl: (label, radius, count) => `<span>📡 Places Recipe: <strong>${esc(label)}</strong></span><span>📏 Default Radius: <strong>${radius}m</strong></span><span>🎯 Interests: <strong>${count}</strong></span>`,
+aiLangRule: 'Write all JSON titles, descriptions, and tips in clear, natural English'
+}
+};
+const DNA_OPTS_BY_LANG = {
+'zh-TW': {
 companions: [
 { id: 'solo', label: '🧍 獨旅自由行', prompt: '獨旅（偏好吧台／一人友善）' },
 { id: 'couple', label: '💑 情侶／伴侶', prompt: '情侶／伴侶同行（重視氣氛與質感）' },
@@ -627,10 +756,78 @@ avoids: [
 '避開觀光團打卡店', '避開連鎖速食', '不排 10:00 前早鳥', '下雨室內優先', '不愛預約綁死',
 '不吃牛', '不吃豬', '不吃海鮮／生食', '蔬食／素食', '不吃辣', '推車／無障礙優先'
 ]
+},
+en: {
+companions: [
+{ id: 'solo', label: '🧍 Solo Traveler', prompt: 'Solo traveler (counter seats / solo-friendly spots)' },
+{ id: 'couple', label: '💑 Couple', prompt: 'Couple (atmosphere, design & intimate spots)' },
+{ id: 'friends', label: '👯 Friends Food & Fun', prompt: 'Friends group (shareable plates, lively spots)' },
+{ id: 'family', label: '👨‍👩‍👧 Family w/ Kids', prompt: 'Family with kids (kid-friendly, easy routes)' },
+{ id: 'elders', label: '🧓 Senior-Friendly', prompt: 'With older adults (minimal stairs/hills, comfortable seating)' },
+{ id: 'workation', label: '💻 Workation', prompt: 'Remote work + travel (quiet spots, Wi-Fi/outlets, mid-day breaks)' }
+],
+planningStyles: [
+{ id: 'j_plan', label: '📋 Structured (J)', prompt: 'J-style: logical route clustering, reservations & clear backups' },
+{ id: 'balanced', label: '⚖️ Anchors + Flex', prompt: 'Balanced: 1–2 daily anchors with flexible time blocks' },
+{ id: 'p_free', label: '🎲 Spontaneous (P)', prompt: 'P-style: walk-in friendly, minimal rigid bookings, open slots' }
+],
+tripPaces: [
+{ id: 'packed', label: '🏃 Packed Pace', sub: '5+ stops/day · Efficient', prompt: 'Packed pace (5+ stops/day, efficient transit loop)' },
+{ id: 'moderate', label: '🚶 Balanced Pace', sub: '3–4 stops/day · Breathing room', prompt: 'Balanced pace (3–4 stops/day with coffee/rest breaks)' },
+{ id: 'flexible', label: '🌊 Flexible Open', sub: '1–2 anchors · On-the-fly', prompt: 'Flexible pace (1–2 anchors/day, open windows for live radar)' },
+{ id: 'slow', label: '🛋️ Slow & Unhurried', sub: 'Late start · Deep immersion', prompt: 'Slow pace (unhurried mornings, 1–2 deep-dive spots/day)' }
+],
+interests: [
+{ id: '街頭小吃／市集美食', label: '🍽️ Street Food & Markets', cat: 'dining' },
+{ id: '職人料理／口碑名店', label: '⭐ Craft & Acclaimed Dining', cat: 'dining' },
+{ id: '精品咖啡／茶館', label: '☕ Specialty Coffee & Tea', cat: 'cafe' },
+{ id: '甜點／烘焙／伴手', label: '🥐 Bakery, Pastry & Gifts', cat: 'sweet' },
+{ id: '酒吧／餐酒館／微醺', label: '🍷 Wine, Cocktail & Craft Bars', cat: 'bar' },
+{ id: '逛街購物／市集／古著', label: '🛍️ Shopping, Markets & Vintage', cat: 'dining' },
+{ id: '建築／美術館／古蹟', label: '🏛️ Architecture, Museums & Heritage', cat: 'culture' },
+{ id: '自然風景／海景／步道', label: '🌿 Scenery, Coast & Trails', cat: 'view' },
+{ id: '樂園／體驗活動', label: '🎢 Theme Parks & Activities', cat: 'view' },
+{ id: '療癒放鬆／SPA／海灘', label: '🧘 Wellness, Spa & Beaches', cat: 'view' },
+{ id: '獨立書店／唱片／潮流次文化', label: '🎵 Bookstores, Records & Subculture', cat: 'culture' }
+],
+discoveryStyles: [
+{ id: 'popular', label: '🔥 Classic Favorites', sub: 'Places POPULARITY', prompt: 'Classic well-known spots (Places POPULARITY)' },
+{ id: 'balanced', label: '⚖️ Balanced Mix', sub: 'Classics + Local Spots', prompt: 'Balanced mix of classics and local spots' },
+{ id: 'gems', label: '🌱 Hidden Gems', sub: 'Places DISTANCE', prompt: 'Anti-touristy, independent neighborhood gems (Places DISTANCE)' }
+],
+budgets: [
+{ id: 'budget', label: '🪙 Value Focus', prompt: 'Budget-conscious & high value' },
+{ id: 'mid', label: '💳 Mid-Range Quality', prompt: 'Mid-range quality & craft' },
+{ id: 'splurge', label: '🥂 Occasional Splurge', prompt: 'Willing to splurge on standout meals/experiences' }
+],
+queues: [
+{ id: 'no_queue', label: '🚫 No Long Lines', prompt: 'Avoid long queues' },
+{ id: 'short_queue', label: '⏳ Up to 20–30m Wait', prompt: 'Okay with up to 20–30 min wait' },
+{ id: 'any_queue', label: '🔥 Worth the Wait', prompt: 'Willing to queue for iconic spots' }
+],
+walks: [
+{ id: 'love_walk', label: '👟 Love Walking', prompt: 'Happy walking 10–15 min between stops' },
+{ id: 'transit_mix', label: '🚇 Transit + Short Walk', prompt: 'Public transit + short walks (under 10 min)' },
+{ id: 'save_energy', label: '🚕 Low-Walk / Easy', prompt: 'Minimal walking/hills (near stations or taxi)' }
+],
+avoids: [
+'Skip tourist traps', 'No fast-food chains', 'No early <10:00 rush', 'Indoor rain backup', 'Avoid rigid bookings',
+'No beef', 'No pork', 'No raw seafood', 'Vegetarian', 'No spicy food', 'Stroller / step-free priority'
+]
+}
 };
 let guideMode = 'p';
 let profileState = null;
 let toastTimer = null;
+function getGuideLang() {
+if (window.TCI18n && typeof window.TCI18n.getAppLang === 'function') {
+return window.TCI18n.getAppLang();
+}
+return localStorage.getItem('trip_ui_lang_v1') === 'en' ? 'en' : 'zh-TW';
+}
+function getActiveDnaOpts() {
+return DNA_OPTS_BY_LANG[getGuideLang()] || DNA_OPTS_BY_LANG['zh-TW'];
+}
 function esc(s) {
 return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
@@ -643,12 +840,80 @@ if (toastTimer) clearTimeout(toastTimer);
 toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 function applyGuideTheme() {
+const lang = getGuideLang();
+const cp = GUIDE_COPY[lang] || GUIDE_COPY['zh-TW'];
 const saved = localStorage.getItem('trip_ui_theme') || 'dark';
 document.documentElement.setAttribute('data-theme', saved);
+document.documentElement.setAttribute('lang', lang);
 const meta = document.getElementById('meta-theme-color');
 if (meta) meta.setAttribute('content', saved === 'dark' ? '#0c0d10' : '#f4f3ef');
 const btn = document.getElementById('theme-btn');
-if (btn) btn.innerText = saved === 'dark' ? '☀️ 米色' : '🌙 暗黑';
+if (btn) btn.innerText = saved === 'dark' ? cp.themePaper : cp.themeDark;
+}
+function applyGuideLocaleUI() {
+const lang = getGuideLang();
+const cp = GUIDE_COPY[lang] || GUIDE_COPY['zh-TW'];
+document.title = cp.docTitle;
+document.documentElement.setAttribute('lang', lang);
+const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+const setHtml = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h; };
+setText('g-brand', cp.brand);
+setText('g-lang-btn', cp.langBtn);
+setText('g-open-app', cp.openApp);
+setText('g-hero-kicker', cp.heroKicker);
+setText('g-hero-title', cp.heroTitle);
+setHtml('g-hero-sub', cp.heroSub);
+setHtml('g-nav-1', cp.nav1);
+setHtml('g-nav-2', cp.nav2);
+setHtml('g-nav-3', cp.nav3);
+setHtml('g-nav-4', cp.nav4);
+setText('g-s1-tag', cp.s1Tag);
+setText('g-s1-title', cp.s1Title);
+setHtml('g-s1-sub', cp.s1Sub);
+setText('g-dna-k', cp.dnaK);
+setText('g-save-dna-btn', cp.saveDna);
+setText('g-reset-dna-btn', cp.resetDna);
+setText('g-s2-tag', cp.s2Tag);
+setText('g-s2-title', cp.s2Title);
+setText('mode-btn-p', cp.modeP);
+setText('mode-btn-j', cp.modeJ);
+setHtml('g-p-intro', cp.pIntro);
+setText('lbl-p-dest', cp.lblPDest);
+setText('lbl-p-cur', cp.lblPCur);
+setText('lbl-p-dates', cp.lblPDates);
+setText('lbl-p-flights', cp.lblPFlights);
+setText('lbl-p-hotels', cp.lblPHotels);
+setText('lbl-p-must', cp.lblPMust);
+setHtml('g-j-intro', cp.jIntro);
+setText('lbl-j-cur', cp.lblJCur);
+setText('lbl-j-extra', cp.lblJExtra);
+setText('g-dl-csv-btn', cp.dlCsv);
+setText('g-dl-json-btn', cp.dlJson);
+setText('g-prompt-label', cp.promptLabel);
+setText('g-copy-prompt-btn', cp.copyPrompt);
+setText('g-s3-tag', cp.s3Tag);
+setText('g-s3-title', cp.s3Title);
+setHtml('g-s3-sub', cp.s3Sub);
+setText('g-validate-open-btn', cp.validateOpen);
+setText('g-validate-dl-btn', cp.validateDl);
+setText('g-s4-tag', cp.s4Tag);
+setText('g-s4-title', cp.s4Title);
+setHtml('g-s4-sub', cp.s4Sub);
+setHtml('g-callout-1', cp.callout1);
+setHtml('g-callout-2', cp.callout2);
+setHtml('g-callout-3', cp.callout3);
+applyGuideTheme();
+}
+function cycleGuideLang() {
+const next = getGuideLang() === 'zh-TW' ? 'en' : 'zh-TW';
+if (window.TCI18n && typeof window.TCI18n.setAppLang === 'function') {
+window.TCI18n.setAppLang(next);
+} else {
+localStorage.setItem('trip_ui_lang_v1', next);
+}
+applyGuideLocaleUI();
+renderDnaConsole();
+showToast(next === 'en' ? '✓ Switched to English' : '✓ 已切換為繁體中文');
 }
 function toggleGuideTheme() {
 const cur = document.documentElement.getAttribute('data-theme') || 'dark';
@@ -683,9 +948,10 @@ updatedAt: Date.now()
 function persistProfile(markOnboarded = true) {
 if (!profileState) return;
 if (markOnboarded) profileState.onboarded = true;
+const opts = getActiveDnaOpts();
 const catInit = {};
 profileState.interests.forEach(intId => {
-const opt = DNA_OPTS.interests.find(o => o.id === intId);
+const opt = opts.interests.find(o => o.id === intId);
 if (opt && opt.cat) catInit[opt.cat] = Math.max(Number(profileState.catScores[opt.cat]) || 0, 2);
 });
 profileState.catScores = { ...profileState.catScores, ...catInit };
@@ -693,11 +959,16 @@ profileState.updatedAt = Date.now();
 TCStorage.setJson(USER_TASTE_PROFILE_KEY, profileState);
 }
 function getRecipePreview(p) {
-let rank = 'POPULARITY', label = '經典名店派（POPULARITY）';
-if (p.discoveryStyle === 'gems') { rank = 'DISTANCE'; label = '探店挖潛力股（DISTANCE）'; }
-else if (p.discoveryStyle === 'balanced') {
+const isEn = getGuideLang() === 'en';
+let rank = 'POPULARITY', label = isEn ? 'Classic Favorites (POPULARITY)' : '經典名店派（POPULARITY）';
+if (p.discoveryStyle === 'gems') {
+rank = 'DISTANCE';
+label = isEn ? 'Hidden Gems (DISTANCE)' : '探店挖潛力股（DISTANCE）';
+} else if (p.discoveryStyle === 'balanced') {
 rank = (p.walkStyle === 'save_energy' || p.tripPace === 'packed') ? 'DISTANCE' : 'POPULARITY';
-label = rank === 'DISTANCE' ? '均衡順路（DISTANCE）' : '均衡混搭（POPULARITY）';
+label = isEn
+? (rank === 'DISTANCE' ? 'Balanced Route (DISTANCE)' : 'Balanced Mix (POPULARITY)')
+: (rank === 'DISTANCE' ? '均衡順路（DISTANCE）' : '均衡混搭（POPULARITY）');
 }
 let radius = 900;
 if (p.walkStyle === 'save_energy' || p.tripPace === 'packed') radius = 550;
@@ -707,48 +978,45 @@ return { rank, label, radius };
 }
 function renderDnaConsole() {
 const d = profileState;
-const planMap = { j_plan: '精密策劃型', balanced: '骨幹留白型', p_free: '隨興探索型' };
-const paceMap = { packed: '高效率行軍', moderate: '順遊平衡', flexible: '彈性機動', slow: '慢活細品' };
-const discMap = { popular: '名店派', balanced: '混搭派', gems: '潛力探店派' };
+const lang = getGuideLang();
+const cp = GUIDE_COPY[lang] || GUIDE_COPY['zh-TW'];
+const opts = getActiveDnaOpts();
 const rec = getRecipePreview(d);
-document.getElementById('dna-title').innerText = `${planMap[d.planningStyle] || '平衡型'}・${paceMap[d.tripPace] || '順遊'}・${discMap[d.discoveryStyle] || '探索旅人'}`;
-document.getElementById('dna-recipe').innerHTML = `
-<span>📡 Places 發查配方：<strong>${esc(rec.label)}</strong></span>
-<span>📏 預設半徑：<strong>${rec.radius}m</strong></span>
-<span>🎯 鎖定興趣：<strong>${d.interests.length} 項</strong></span>`;
+document.getElementById('dna-title').innerText = `${cp.planMap[d.planningStyle] || ''} · ${cp.paceMap[d.tripPace] || ''} · ${cp.discMap[d.discoveryStyle] || ''}`;
+document.getElementById('dna-recipe').innerHTML = cp.recipeTpl(rec.label, rec.radius, d.interests.length);
 const mkChip = (active, fn, label, sub = '') =>
 `<button type="button" class="chip ${active ? 'active' : ''}" onclick="${fn}"><span>${esc(label)}</span>${sub ? `<span class="chip-sub">${esc(sub)}</span>` : ''}</button>`;
 document.getElementById('dna-form-root').innerHTML = `
 <div class="q-block">
-<div class="q-label">1. 這趟的身分與同行者</div>
-<div class="chip-wrap">${DNA_OPTS.companions.map(o => mkChip(d.companion === o.id, `pickDna('companion','${o.id}')`, o.label)).join('')}</div>
+<div class="q-label">${esc(cp.q1)}</div>
+<div class="chip-wrap">${opts.companions.map(o => mkChip(d.companion === o.id, `pickDna('companion','${o.id}')`, o.label)).join('')}</div>
 </div>
 <div class="q-block">
-<div class="q-label">2A. 規劃習慣（J / P 風格）</div>
-<div class="grid-3">${DNA_OPTS.planningStyles.map(o => mkChip(d.planningStyle === o.id, `pickDna('planningStyle','${o.id}')`, o.label)).join('')}</div>
+<div class="q-label">${esc(cp.q2a)}</div>
+<div class="grid-3">${opts.planningStyles.map(o => mkChip(d.planningStyle === o.id, `pickDna('planningStyle','${o.id}')`, o.label)).join('')}</div>
 </div>
 <div class="q-block">
-<div class="q-label">2B. 行程緊湊度（獨立維度）</div>
-<div class="grid-2">${DNA_OPTS.tripPaces.map(o => mkChip(d.tripPace === o.id, `pickDna('tripPace','${o.id}')`, o.label, o.sub)).join('')}</div>
+<div class="q-label">${esc(cp.q2b)}</div>
+<div class="grid-2">${opts.tripPaces.map(o => mkChip(d.tripPace === o.id, `pickDna('tripPace','${o.id}')`, o.label, o.sub)).join('')}</div>
 </div>
 <div class="q-block">
-<div class="q-label">3. 全球通用興趣（可複選 2–4 項，直接收斂發查類別）</div>
-<div class="chip-wrap">${DNA_OPTS.interests.map(o => mkChip(d.interests.includes(o.id), `toggleDna('interests','${o.id}')`, o.label)).join('')}</div>
+<div class="q-label">${esc(cp.q3)}</div>
+<div class="chip-wrap">${opts.interests.map(o => mkChip(d.interests.includes(o.id), `toggleDna('interests','${esc(o.id)}')`, o.label)).join('')}</div>
 </div>
 <div class="q-block">
-<div class="q-label">4A. 探店風格（鎖定 Google Places 名店或潛力股排序）</div>
-<div class="grid-3">${DNA_OPTS.discoveryStyles.map(o => mkChip(d.discoveryStyle === o.id, `pickDna('discoveryStyle','${o.id}')`, o.label, o.sub)).join('')}</div>
+<div class="q-label">${esc(cp.q4a)}</div>
+<div class="grid-3">${opts.discoveryStyles.map(o => mkChip(d.discoveryStyle === o.id, `pickDna('discoveryStyle','${o.id}')`, o.label, o.sub)).join('')}</div>
 </div>
 <div class="q-block">
-<div class="q-label">4B. 三條現場底線（消費 ／ 排隊 ／ 體力）</div>
-<div class="grid-3" style="margin-bottom:6px;">${DNA_OPTS.budgets.map(o => mkChip(d.budgetStyle === o.id, `pickDna('budgetStyle','${o.id}')`, o.label)).join('')}</div>
-<div class="grid-3" style="margin-bottom:6px;">${DNA_OPTS.queues.map(o => mkChip(d.queueTolerance === o.id, `pickDna('queueTolerance','${o.id}')`, o.label)).join('')}</div>
-<div class="grid-3">${DNA_OPTS.walks.map(o => mkChip(d.walkStyle === o.id, `pickDna('walkStyle','${o.id}')`, o.label)).join('')}</div>
+<div class="q-label">${esc(cp.q4b)}</div>
+<div class="grid-3" style="margin-bottom:6px;">${opts.budgets.map(o => mkChip(d.budgetStyle === o.id, `pickDna('budgetStyle','${o.id}')`, o.label)).join('')}</div>
+<div class="grid-3" style="margin-bottom:6px;">${opts.queues.map(o => mkChip(d.queueTolerance === o.id, `pickDna('queueTolerance','${o.id}')`, o.label)).join('')}</div>
+<div class="grid-3">${opts.walks.map(o => mkChip(d.walkStyle === o.id, `pickDna('walkStyle','${o.id}')`, o.label)).join('')}</div>
 </div>
 <div class="q-block">
-<div class="q-label">5. 地雷避開與飲食禁忌（可複選）＋ 一句話補充</div>
-<div class="chip-wrap" style="margin-bottom:8px;">${DNA_OPTS.avoids.map(a => mkChip(d.customAvoids.includes(a), `toggleDna('customAvoids','${a}')`, a)).join('')}</div>
-<div class="field"><input type="text" id="dna-note-inp" placeholder="選填：例「不吃香菜、喜歡老建築與獨立書店、晚上想找安靜酒吧」" value="${esc(d.customNote)}" oninput="updateDnaNote(this.value)"></div>
+<div class="q-label">${esc(cp.q5)}</div>
+<div class="chip-wrap" style="margin-bottom:8px;">${opts.avoids.map(a => mkChip(d.customAvoids.includes(a), `toggleDna('customAvoids','${esc(a)}')`, a)).join('')}</div>
+<div class="field"><input type="text" id="dna-note-inp" placeholder="${esc(cp.notePh)}" value="${esc(d.customNote)}" oninput="updateDnaNote(this.value)"></div>
 </div>
 `;
 refreshPromptPreview();
@@ -771,13 +1039,13 @@ refreshPromptPreview();
 }
 function saveProfileManual() {
 persistProfile(true);
-showToast('✓ 已壓縮儲存旅人 DNA，主 App 已即時同步！');
+showToast(getGuideLang() === 'en' ? '✓ DNA saved & synced with main app!' : '✓ 已壓縮儲存旅人 DNA，主 App 已即時同步！');
 }
 function resetProfileGuide() {
 localStorage.removeItem(USER_TASTE_PROFILE_KEY);
 loadProfileState();
 renderDnaConsole();
-showToast('已重置旅人 DNA');
+showToast(getGuideLang() === 'en' ? 'Reset Traveler DNA' : '已重置旅人 DNA');
 }
 function setGuideMode(mode) {
 guideMode = mode === 'j' ? 'j' : 'p';
@@ -789,19 +1057,60 @@ refreshPromptPreview();
 }
 function buildDnaSummaryLines() {
 const d = profileState;
+const opts = getActiveDnaOpts();
+const isEn = getGuideLang() === 'en';
 const findP = (arr, id) => (arr.find(x => x.id === id) || {}).prompt || '';
+if (isEn) {
 return [
-`- 同行身分：${findP(DNA_OPTS.companions, d.companion)}`,
-`- 規劃習慣：${findP(DNA_OPTS.planningStyles, d.planningStyle)}`,
-`- 行程緊湊度：${findP(DNA_OPTS.tripPaces, d.tripPace)}`,
-`- 探店傾向：${findP(DNA_OPTS.discoveryStyles, d.discoveryStyle)}`,
+`- Companions: ${findP(opts.companions, d.companion)}`,
+`- Planning style: ${findP(opts.planningStyles, d.planningStyle)}`,
+`- Pace: ${findP(opts.tripPaces, d.tripPace)}`,
+`- Discovery style: ${findP(opts.discoveryStyles, d.discoveryStyle)}`,
+`- Interests: ${(d.interests || []).join(', ') || 'Varied experiences'}`,
+`- Thresholds: ${findP(opts.budgets, d.budgetStyle)}; ${findP(opts.queues, d.queueTolerance)}; ${findP(opts.walks, d.walkStyle)}`,
+d.customAvoids.length ? `- Avoid & dietary notes: ${d.customAvoids.join(', ')}` : '',
+d.customNote ? `- Extra notes: ${d.customNote}` : ''
+].filter(Boolean).join('\n');
+}
+return [
+`- 同行身分：${findP(opts.companions, d.companion)}`,
+`- 規劃習慣：${findP(opts.planningStyles, d.planningStyle)}`,
+`- 行程緊湊度：${findP(opts.tripPaces, d.tripPace)}`,
+`- 探店傾向：${findP(opts.discoveryStyles, d.discoveryStyle)}`,
 `- 重點興趣：${(d.interests || []).join('、') || '多元體驗'}`,
-`- 消費與排隊底線：${findP(DNA_OPTS.budgets, d.budgetStyle)}；${findP(DNA_OPTS.queues, d.queueTolerance)}；${findP(DNA_OPTS.walks, d.walkStyle)}`,
+`- 消費與排隊底線：${findP(opts.budgets, d.budgetStyle)}；${findP(opts.queues, d.queueTolerance)}；${findP(opts.walks, d.walkStyle)}`,
 d.customAvoids.length ? `- 務必避開與禁忌：${d.customAvoids.join('、')}` : '',
 d.customNote ? `- 個人補充：${d.customNote}` : ''
 ].filter(Boolean).join('\n');
 }
 function buildJsonSchemaSkeleton(cur) {
+const isEn = getGuideLang() === 'en';
+if (isEn) {
+return `{
+"trip_meta": { "trip_id": "trip_slug_2026", "title": "Trip Title", "subtitle": "SUBTITLE", "currency": "${cur}" },
+"flights_and_hotels": {
+"flights": [{ "date": "11.06 (Fri)", "flight_no": "BR075", "route": "TPE ➔ BKK", "time": "09:00 - 12:00", "note": "Transit or baggage note" }],
+"hotels": [{ "date_str": "11.06 - 11.08 (2 nights)", "name": "Hotel Name", "lat": 13.7307, "lon": 100.5844, "map_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Name", "note": "Station exit, facilities or luggage note" }],
+"flight_note": "Airport transfer or check-in note"
+},
+"itinerary": [
+{
+"day": 1, "date": "11.06", "date_full": "2026-11-06", "coords": "13.7307,100.5844", "weather": "🌤️ 25°C - 32°C",
+"title": "Day Title", "subtitle": "Route summary", "critical_alert": "Key alert (or empty)", "plan_b": "Rain or low-energy indoor backup",
+"schedule": [
+{ "time": "14:00 - 15:30", "activity": "Category: Place Name", "desc": "Highlight, what to order or visit tip", "stay": 60, "move": 15, "transport": "", "lat": 13.731, "lon": 100.585, "area": "Neighborhood", "map_url": "https://www.google.com/maps/search/?api=1&query=Place+City" }
+],
+"hotel": { "name": "Tonight Hotel Name", "map_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Name" }
+}
+],
+"theme_guide": [{ "area": "Area", "tag": "Architecture", "name": "Spot Name", "hours": "09:00 - 18:00", "fee": "Admission", "best": "Main highlight", "desc": "Details", "lat": 13.731, "lon": 100.585, "map_url": "https://www.google.com/maps/search/?api=1&query=Spot+City" }],
+"poi_database": [{ "area": "Area", "tag": "Specialty Coffee", "name": "Venue Name", "hours": "08:00 - 18:00", "closed": "None", "price": "Price range", "signature": "Signature item", "desc": "Tip", "lat": 13.731, "lon": 100.585, "map_url": "https://www.google.com/maps/search/?api=1&query=Cafe+City" }],
+"budget": { "regions": [{ "name": "Transit & Dining", "items": [{ "label": "🚆 Airport Transit", "value": "~500" }], "total": "~500" }], "note": "Budget note" },
+"logistics": { "items": [{ "icon": "📶", "title": "Prep Tip", "desc": "Connectivity, transit card, payments or attire" }], "alerts": [] },
+"checklist_items": ["Passport & boarding pass", "Power bank", "Compact umbrella"],
+"emergency": { "guides": [{ "icon": "🆘", "title": "Emergency Numbers", "bullets": ["Police / Emergency contact"] }] }
+}`;
+}
 return `{
 "trip_meta": { "trip_id": "trip_slug_2026", "title": "旅程中文主標題", "subtitle": "ENGLISH SUBTITLE", "currency": "${cur}" },
 "flights_and_hotels": {
@@ -829,13 +1138,32 @@ return `{
 }
 function buildConversionPrompt() {
 const dnaText = buildDnaSummaryLines();
+const isEn = getGuideLang() === 'en';
 if (guideMode === 'p') {
-const dest = (document.getElementById('p-dest').value || '目的地城市').trim();
+const dest = (document.getElementById('p-dest').value || (isEn ? 'Destination City' : '目的地城市')).trim();
 const cur = document.getElementById('p-cur').value || 'usd';
 const dates = (document.getElementById('p-dates').value || '').trim();
-const flights = (document.getElementById('p-flights').value || '尚未填寫').trim();
-const hotels = (document.getElementById('p-hotels').value || '尚未填寫').trim();
-const must = (document.getElementById('p-must').value || '無，請依我的畫像自由嚴選').trim();
+const flights = (document.getElementById('p-flights').value || (isEn ? 'Not specified' : '尚未填寫')).trim();
+const hotels = (document.getElementById('p-hotels').value || (isEn ? 'Not specified' : '尚未填寫')).trim();
+const must = (document.getElementById('p-must').value || (isEn ? 'None, curate from my Traveler DNA' : '無，請依我的畫像自由嚴選')).trim();
+if (isEn) {
+return `You are a seasoned independent travel planner. I only have flights and hotels so far. Build a tailored, non-touristy itinerary strictly matching my Traveler DNA and output ONLY valid JSON matching the Travel Compass schema (no intro or extra commentary).
+[TRAVELER DNA]
+${dnaText}
+[TRIP SKELETON]
+- Destination: ${dest} (currency: ${cur})
+- Dates: ${dates}
+- Flights: ${flights}
+- Hotels: ${hotels}
+- Must-visit / must-eat: ${must}
+[RULES]
+1. Group stops geographically around each night's hotel coordinates; do not jump across distant districts on the same day.
+2. Respect my pace and J/P style; leave open exploration windows if flexible/P-style, with accurate lat/lon and coords.
+3. Use real places only and include 6–10 nearby spots in poi_database.
+4. Write all text in natural, concise English with lat/lon, area, and map_url.
+[JSON SCHEMA]
+${buildJsonSchemaSkeleton(cur)}`;
+}
 return `你是資深自由行規劃總監。我目前只有機票與飯店骨架，尚未排詳細行程。請嚴格依據我的【30 秒旅人畫像】為我規劃一版「去觀光團公版、真正貼合我個性」的初版行程，並直接輸出符合「隨身旅圖」格式的純合法 JSON（不要任何前言、解釋或 Markdown 圍欄之外的多餘說明）。
 【我的 30 秒旅人畫像（最高指導原則）】
 ${dnaText}
@@ -855,6 +1183,22 @@ ${buildJsonSchemaSkeleton(cur)}`;
 }
 const cur = document.getElementById('j-cur').value || 'jpy';
 const extra = (document.getElementById('j-extra').value || '').trim();
+if (isEn) {
+return `Convert my raw travel itinerary (spreadsheet/notes) into a pure valid JSON object for Travel Compass (no intro or extra commentary).
+[TRAVELER DNA]
+${dnaText}
+${extra ? `\n[EXTRA NOTES] ${extra}` : ''}
+[RULES]
+1. Preserve all days, dates (YYYY-MM-DD), flights, hotels, and schedule items.
+2. Add accurate "coords" ("lat,lon"), "lat", "lon", "area", and "map_url".
+3. Organize dining/cafes/spots into "poi_database" and "theme_guide" with opening/closure notes.
+4. Write all output in clear, natural English with currency "${cur}".
+[JSON SCHEMA]
+${buildJsonSchemaSkeleton(cur)}
+Paste raw itinerary below:
+---
+[Paste your spreadsheet or notes here]`;
+}
 return `請將我提供的原始旅遊行程（Excel／表格／文字筆記），完整轉換為「隨身旅圖」專用的純合法 JSON 格式（直接輸出 JSON 物件，不要前言與多餘解說）。
 【我的 30 秒旅人畫像（請依此補齊貼士、雨天備案與 poi_database 口袋建議）】
 ${dnaText}
@@ -876,8 +1220,10 @@ if (el) el.innerText = buildConversionPrompt();
 }
 function copyConversionPrompt() {
 const text = buildConversionPrompt();
+const isEn = getGuideLang() === 'en';
+const doneMsg = isEn ? '✓ Prompt copied! Paste into ChatGPT or Gemini' : '✓ 已複製專屬指令！快貼給 ChatGPT 或 Gemini';
 if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(text).then(() => showToast('✓ 已複製專屬指令！快貼給 ChatGPT 或 Gemini'));
+navigator.clipboard.writeText(text).then(() => showToast(doneMsg));
 } else {
 const ta = document.createElement('textarea');
 ta.value = text;
@@ -885,7 +1231,7 @@ ta.style.position = 'fixed';
 ta.style.opacity = '0';
 document.body.appendChild(ta);
 ta.select();
-try { document.execCommand('copy'); showToast('✓ 已複製專屬指令！'); } catch (e) {}
+try { document.execCommand('copy'); showToast(doneMsg); } catch (e) {}
 document.body.removeChild(ta);
 }
 }
@@ -901,7 +1247,13 @@ document.body.removeChild(a);
 URL.revokeObjectURL(url);
 }
 function downloadExcelCsvTemplate() {
-const rows = [
+const isEn = getGuideLang() === 'en';
+const rows = isEn ? [
+['Day', 'Date(YYYY-MM-DD)', 'Time', 'Activity / Place', 'Area', 'Transport', 'Stay(min)', 'Notes', 'Hotel'],
+['Day 1', '2026-11-06', '09:00-12:00', 'Arrive & head into city', 'Airport', 'Airport Express', '0', 'Luggage & transit card', 'City Design Hotel'],
+['Day 1', '2026-11-06', '14:30-15:30', 'Specialty Coffee Roastery', 'Downtown', 'Walk', '45', 'Signature pour-over', 'City Design Hotel'],
+['Day 2', '2026-11-07', '10:00-12:00', 'Art Museum & Old Quarter', 'Old Town', 'Metro', '120', 'Visit before midday crowd', 'City Design Hotel']
+] : [
 ['天數', '日期(YYYY-MM-DD)', '時間', '地點或活動名稱', '地區', '交通方式', '停留分鐘', '備註／必吃／提醒', '當晚住宿'],
 ['Day 1', '2026-11-06', '09:00-12:00', '航班抵達並前往市區', '機場', '機場快線', '0', '領取行李與交通卡', '市區設計旅店'],
 ['Day 1', '2026-11-06', '14:30-15:30', '獨立烘焙咖啡館', '市中心', '步行', '45', '招牌手沖單品', '市區設計旅店'],
@@ -909,25 +1261,26 @@ const rows = [
 ];
 const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
 downloadBlob(csv, 'travel_compass_template.csv', 'text/csv;charset=utf-8');
-showToast('✓ 已下載 Excel 範本 (.csv)');
+showToast(isEn ? '✓ Downloaded CSV template' : '✓ 已下載 Excel 範本 (.csv)');
 }
 function downloadSampleJson() {
 const obj = (typeof TripVault !== 'undefined' && TripVault.getSampleTemplate)
 ? TripVault.getSampleTemplate()
-: { trip_meta: { trip_id: 'sample_2026', title: '示範慢旅', subtitle: 'TRAVEL COMPASS', currency: 'jpy' }, itinerary: [] };
+: { trip_meta: { trip_id: 'sample_2026', title: 'Sample Trip', subtitle: 'TRAVEL COMPASS', currency: 'jpy' }, itinerary: [] };
 downloadBlob(JSON.stringify(obj, null, 2), 'sample_trip.json', 'application/json;charset=utf-8');
-showToast('✓ 已下載範例 JSON');
+showToast(getGuideLang() === 'en' ? '✓ Downloaded sample JSON' : '✓ 已下載範例 JSON');
 }
 function parsePastedTripJson() {
+const isEn = getGuideLang() === 'en';
 const raw = (document.getElementById('json-paste-area').value || '').trim();
-if (!raw) throw new Error('請先貼上 AI 產出的 JSON 文字');
+if (!raw) throw new Error(isEn ? 'Please paste JSON text first.' : '請先貼上 AI 產出的 JSON 文字');
 const cleaned = raw.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
 const s = cleaned.indexOf('{');
 const e = cleaned.lastIndexOf('}');
-if (s === -1 || e <= s) throw new Error('找不到完整的 JSON 大括號 { ... }');
+if (s === -1 || e <= s) throw new Error(isEn ? 'Could not find a complete JSON object { ... }.' : '找不到完整的 JSON 大括號 { ... }');
 const parsed = JSON.parse(cleaned.slice(s, e + 1));
 if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.itinerary) || !parsed.itinerary.length) {
-throw new Error('JSON 缺少有效的 itinerary 每日行程陣列');
+throw new Error(isEn ? 'JSON is missing a valid itinerary array.' : 'JSON 缺少有效的 itinerary 每日行程陣列');
 }
 return (typeof TripVault !== 'undefined' && TripVault.normalizeTripData)
 ? TripVault.normalizeTripData(parsed)
@@ -940,33 +1293,41 @@ el.className = 'status-msg ' + (ok ? 'ok' : 'err');
 el.innerText = msg;
 }
 function validateAndOpenInApp() {
+const isEn = getGuideLang() === 'en';
 try {
 const norm = parsePastedTripJson();
 persistProfile(true);
-const title = (norm.trip_meta && norm.trip_meta.title) || '我的新行程';
+const title = (norm.trip_meta && norm.trip_meta.title) || (isEn ? 'My New Trip' : '我的新行程');
 if (typeof TripVault !== 'undefined' && TripVault.saveLocalTrip) {
 const entry = TripVault.saveLocalTrip(norm, `${(norm.trip_meta && norm.trip_meta.trip_id) || 'my_trip'}.json`);
 TripVault.setActiveGuestTripId(entry.id);
-setJsonStatus(true, `✓ 格式驗證通過！已將「${title}」（共 ${norm.itinerary.length} 天）存入這支手機，正在開啟主 App...`);
+setJsonStatus(true, isEn
+? `✓ Validated! Saved "${title}" (${norm.itinerary.length} days) locally. Opening app...`
+: `✓ 格式驗證通過！已將「${title}」（共 ${norm.itinerary.length} 天）存入這支手機，正在開啟主 App...`);
 setTimeout(() => { window.location.href = 'index.html'; }, 650);
 } else {
-setJsonStatus(true, `✓ 格式驗證通過！「${title}」共 ${norm.itinerary.length} 天（請改點「下載 .json 備份」再匯入主 App）。`);
+setJsonStatus(true, isEn
+? `✓ Validated "${title}" (${norm.itinerary.length} days). Download .json backup to import.`
+: `✓ 格式驗證通過！「${title}」共 ${norm.itinerary.length} 天（請改點「下載 .json 備份」再匯入主 App）。`);
 }
 } catch (err) {
-setJsonStatus(false, '⚠️ 驗證失敗：' + (err.message || err));
+setJsonStatus(false, (isEn ? '⚠️ Validation failed: ' : '⚠️ 驗證失敗：') + (err.message || err));
 }
 }
 function validateAndDownloadJson() {
+const isEn = getGuideLang() === 'en';
 try {
 const norm = parsePastedTripJson();
 const slug = String((norm.trip_meta && norm.trip_meta.trip_id) || 'my_trip').replace(/[^a-zA-Z0-9_-]/g, '') || 'my_trip';
 downloadBlob(JSON.stringify(norm, null, 2), `${slug}.json`, 'application/json;charset=utf-8');
-setJsonStatus(true, `✓ 格式驗證通過！已下載 ${slug}.json（共 ${norm.itinerary.length} 天）。`);
+setJsonStatus(true, isEn
+? `✓ Validated! Downloaded ${slug}.json (${norm.itinerary.length} days).`
+: `✓ 格式驗證通過！已下載 ${slug}.json（共 ${norm.itinerary.length} 天）。`);
 } catch (err) {
-setJsonStatus(false, '⚠️ 驗證失敗：' + (err.message || err));
+setJsonStatus(false, (isEn ? '⚠️ Validation failed: ' : '⚠️ 驗證失敗：') + (err.message || err));
 }
 }
-applyGuideTheme();
+applyGuideLocaleUI();
 loadProfileState();
 renderDnaConsole();</script>
 <script>if ('WebSocket' in window) {
