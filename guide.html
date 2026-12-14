@@ -8,7 +8,7 @@
 <title>隨身旅圖 Travel Compass — 30 秒旅人調音與 J／P 人行程產生器</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <script src="core/crypto-vault.js"></script>
 <script src="core/tc-storage.js"></script>
 <script src="core/tc-i18n.js"></script>
@@ -415,6 +415,15 @@ font-size: 0.76rem;
 background: var(--bg-card-alt);
 padding: 1px 5px;
 border-radius: 5px;
+}
+:root[lang="en"] body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+:root[lang="en"] .brand,
+:root[lang="en"] .hero h1,
+:root[lang="en"] .card h2 {
+font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+letter-spacing: -0.02em;
 }
 </style>
 </head>
@@ -1056,20 +1065,41 @@ document.getElementById('pane-mode-p').style.display = guideMode === 'p' ? 'bloc
 document.getElementById('pane-mode-j').style.display = guideMode === 'j' ? 'block' : 'none';
 refreshPromptPreview();
 }
+const AVOID_EN_PROMPT_MAP = {
+'避開觀光團打卡店': 'Skip tourist traps',
+'避開連鎖速食': 'No fast-food chains',
+'不排 10:00 前早鳥': 'No early <10:00 rush',
+'下雨室內優先': 'Indoor rain backup',
+'不愛預約綁死': 'Avoid rigid bookings',
+'不吃牛': 'No beef',
+'不吃豬': 'No pork',
+'不吃海鮮／生食': 'No raw seafood',
+'蔬食／素食': 'Vegetarian',
+'不吃辣': 'No spicy food',
+'推車／無障礙優先': 'Stroller / step-free priority'
+};
+function mapInterestToEnPrompt(id) {
+const enList = (DNA_OPTS_BY_LANG.en && DNA_OPTS_BY_LANG.en.interests) || [];
+const hit = enList.find(x => x.id === id);
+if (hit) return hit.label.replace(/^[^A-Za-z0-9]+\s*/, '').trim();
+return id;
+}
 function buildDnaSummaryLines() {
 const d = profileState;
 const opts = getActiveDnaOpts();
 const isEn = getGuideLang() === 'en';
 const findP = (arr, id) => (arr.find(x => x.id === id) || {}).prompt || '';
 if (isEn) {
+const enInterests = (d.interests || []).map(mapInterestToEnPrompt);
+const enAvoids = (d.customAvoids || []).map(a => AVOID_EN_PROMPT_MAP[a] || a);
 return [
 `- Companions: ${findP(opts.companions, d.companion)}`,
 `- Planning style: ${findP(opts.planningStyles, d.planningStyle)}`,
 `- Pace: ${findP(opts.tripPaces, d.tripPace)}`,
 `- Discovery style: ${findP(opts.discoveryStyles, d.discoveryStyle)}`,
-`- Interests: ${(d.interests || []).join(', ') || 'Varied experiences'}`,
+`- Interests: ${enInterests.join(', ') || 'Varied experiences'}`,
 `- Thresholds: ${findP(opts.budgets, d.budgetStyle)}; ${findP(opts.queues, d.queueTolerance)}; ${findP(opts.walks, d.walkStyle)}`,
-d.customAvoids.length ? `- Avoid & dietary notes: ${d.customAvoids.join(', ')}` : '',
+enAvoids.length ? `- Avoid & dietary notes: ${enAvoids.join(', ')}` : '',
 d.customNote ? `- Extra notes: ${d.customNote}` : ''
 ].filter(Boolean).join('\n');
 }
