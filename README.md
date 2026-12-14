@@ -7,7 +7,7 @@
 <a id="english"></a>
 ## English
 
-A personal travel companion side project built with static HTML, CSS, and JavaScript. Designed around a **backend-free, login-free, local-first** workflow so structured trip JSON files can be saved to a mobile home screen (PWA) and referenced on the go.
+A personal travel companion side project built with static HTML, CSS, and modular vanilla JavaScript. Designed around a **backend-free, login-free, local-first** workflow so structured trip JSON files can be saved to a mobile home screen (PWA) and referenced on the go.
 
 * **Live Site:** [simonnyu.github.io/mytravelsite](https://simonnyu.github.io/mytravelsite/)
 * **Trip Guide & Generator:** [guide.html](https://simonnyu.github.io/mytravelsite/guide.html)
@@ -16,26 +16,44 @@ A personal travel companion side project built with static HTML, CSS, and JavaSc
 
 Planning an independent trip often means bouncing between spreadsheets, map bookmarks, and AI chats, while many travel apps require creating an account and syncing personal plans to a cloud server. This project explores a lighter alternative:
 
-* **Data stays on your device:** No backend server or database. Itineraries, packing checklists, favorites, and preferences are stored locally in the browser's `localStorage`.
+* **Data stays on your device:** No backend server or database. Itineraries, packing checklists, favorites, and preferences are stored locally in the browser's `localStorage` (with LZ-UTF16 compression).
 * **Bring Your Own Key (BYOK):** AI and place-search features are optional. Add your own API keys only if needed; browsing itineraries and using basic tools works without any keys.
-* **Real places first, AI curation second:** Nearby discovery prioritizes fetching real venues via Google Places, sorting them locally by distance and operating status before asking AI to summarize key details—helping reduce the risk of closed or hallucinated places.
+* **Real places first, AI curation second:** Nearby discovery prioritizes fetching real venues via **Google Places API (New)**, sorting them locally by distance and operating status before asking AI to summarize key details—helping reduce the risk of closed or hallucinated places.
 
 ### Key Features
 
 * **Portable Itinerary & Travel Wallet:** Countdown dashboard, daily timeline, flight cards (with public route lookup), hotel stays with local-language taxi show cards, weather, currency converter, budget overview, and packing checklist.
-* **Traveler Preferences & Trip Generator (`guide.html`):** Quick tap-based setup to capture travel pace and preferences, helping turn either an existing draft (J-type planners) or a flights-and-hotels outline (P-type flexible travelers) into compatible trip JSON.
-* **Nearby Radar & Swipe Picking:** Caches scanned nearby spots locally, estimates distance and detour effort, and lets you review candidates in a swipe deck or grouped list; place drawers also support quick on-demand summaries.
+* **Traveler Preferences & Trip Generator (`guide.html`):** Bilingual tap-based setup to capture travel pace and preferences, helping turn either an existing draft (J-type planners) or a flights-and-hotels outline (P-type flexible travelers) into compatible trip JSON.
+* **Nearby Radar & Swipe Picking:** Caches scanned nearby spots locally (400m spatial reuse, strictly capped at ≤30 days per Google Maps Platform terms), estimates distance and detour effort, and lets you review candidates in a swipe deck or grouped list; place drawers also support quick on-demand summaries.
 * **Device-to-Device Sync & Companion Matching:** Supports in-app QR codes (multi-frame cycling for larger trips) and plain-text shortcodes so syncing and smart merging can stay inside a home-screen web app while preserving each user's personal checklist, favorites, and settings. Also includes lightweight J/P role separation, daytime gap sync reminders, and companion swipe matching.
 * **Bilingual UI & Translation:** Built-in Traditional Chinese and English interfaces, with optional AI translation between Chinese and English before sharing while keeping coordinates, map links, and local taxi cards intact.
 
-### Data & Notes
+### Project Structure
 
-* Trip data, personal settings, and API keys are stored locally in the browser. Sharing or exporting for companions removes API keys and common booking notes by default.
-* Outbound requests are limited to user-configured AI / Google Places services and public utility APIs for weather, exchange rates, and flight routes.
+* `index.html` — Main PWA shell & local-first entry screen.
+* `guide.html` — Bilingual 30-second Traveler DNA setup, J/P prompt builder, JSON validator, and API setup guide.
+* `core/` — Decoupled client-side modules:
+  * `travel-core.css` — Dual-theme (Dark / Paper) responsive stylesheet.
+  * `crypto-vault.js` — Trip schema normalizer and local multi-trip library (`TripVault`).
+  * `tc-storage.js` — LZ-UTF16 localStorage wrapper, URL deflate codec, and HTML/URL sanitizers.
+  * `tc-i18n.js` — Traditional Chinese / English UI dictionary and AI output language directive.
+  * `tc-views.js` — Dashboard, daily itinerary, flights/hotels, explore lists, budget, and tools views.
+  * `tc-sheet.js` — Native-style bottom sheet, timezone/operating checks, smart lookup, and 3-second spot briefs.
+  * `tc-ai-engine.js` — Dual-engine AI router (Gemini / OpenAI) and Google Places API (New) BYOK client.
+  * `tc-radar-dna.js` — Traveler DNA profile, 6-category swipe deck, Explore AI concierge, and trip workspace.
+  * `tc-qr.js` — Pure-JS offline QR encoder, multi-frame QR player, and in-app camera scanner.
+  * `tc-companion.js` & `tc-share-translate.js` — J/P companion matching, smart sync nudges, and AI translation.
+
+### Data, Privacy & Google Places API Policy Notes
+
+* Trip data, personal settings, and API keys are stored strictly locally in the browser. Sharing or exporting for companions removes API keys and common booking notes by default.
+* Outbound requests are restricted by HTML Content Security Policy (CSP) to user-configured AI / Google Places services and public utility APIs for weather, exchange rates, and flight routes.
+* **Google Places API (New) Compliance:** When users supply their own Google Places API (New) key, all non-map place lists, swipe cards, and curated results display **Powered by Google** attribution and direct Google Maps links (`googleMapsUri`). Local cache expiration is capped at **30 days maximum** and stored solely for personal offline trip reference, not for redistribution or resale.
 * AI-generated summaries, translations, and time estimates are for reference only. Please confirm live opening hours, prices, and transit updates on-site or via Google Maps.
 
-### Acknowledgements
+### Acknowledgements & Data Sources
 
+* Place search & venue details (BYOK): [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview) — *Powered by Google*
 * Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
 * In-app camera QR decoding fallback: [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0)
 * Currency exchange rates: [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api) (CC0-1.0)
@@ -46,7 +64,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 <a id="繁體中文"></a>
 ## 繁體中文
 
-一個以純靜態網頁（HTML / CSS / JavaScript）製作的個人旅遊輔助 Side Project，主打**無後端、免登入、以瀏覽器本機儲存為主**，方便將整理好的行程 JSON 存成手機主畫面（PWA）隨身查看。
+一個以純靜態網頁（HTML / CSS / 模組化 JavaScript）製作的個人旅遊輔助 Side Project，主打**無後端、免登入、以瀏覽器本機儲存為主**，方便將整理好的行程 JSON 存成手機主畫面（PWA）隨身查看。
 
 * **線上頁面**：[simonnyu.github.io/mytravelsite](https://simonnyu.github.io/mytravelsite/)
 * **行程整理與引導頁**：[guide.html](https://simonnyu.github.io/mytravelsite/guide.html)
@@ -55,26 +73,44 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 排自由行時常要在試算表、地圖收藏與 AI 對話間來回切換，多數旅遊工具也需要註冊帳號或將行程存上雲端。這個專案想嘗試另一種較輕量的做法：
 
-* **資料留在各自裝置**：不架設後端伺服器與資料庫，行程、行李勾選、收藏與個人偏好皆存在瀏覽器本機的 `localStorage`。
+* **資料留在各自裝置**：不架設後端伺服器與資料庫，行程、行李勾選、收藏與個人偏好皆存在瀏覽器本機的 `localStorage`（內建 LZ-UTF16 無損壓縮）。
 * **自帶金鑰（BYOK）**：AI 與地點檢索為選配功能，有需要再填入自己的 API Key；未設定金鑰也能正常瀏覽行程與使用基本工具。
-* **先查實店、再由 AI 整理**：探索周邊時優先透過 Google Places 取得實際店家，在前端依距離與營業狀態排序後再請 AI 整理重點，減少直接問 AI 容易遇到已歇業或虛構店家的狀況。
+* **先查實店、再由 AI 整理**：探索周邊時優先透過 **Google Places API (New)** 取得實際店家，在前端依距離與營業狀態排序後再請 AI 整理重點，減少直接問 AI 容易遇到已歇業或虛構店家的狀況。
 
 ### 主要功能
 
 * **隨身行程與票宿整理**：包含看板倒數、每日時間軸、航班資訊（搭配公開航線查詢）、住宿與當地語言司機出示卡、天氣、匯率換算、預算與行李清單。
-* **旅人偏好與行程產生（`guide.html`）**：透過簡單選項記錄旅遊節奏與偏好，輔助將既有行程草稿（J 人）或僅有機酒的骨架（P 人）整理成對應的行程 JSON。
-* **周邊雷達與滑卡挑選**：快取掃描過的周邊店家，在前端估算距離與順路程度後，以滑卡或清單方式挑選口袋名單；單點抽屜內也提供快速重點整理。
+* **旅人偏好與行程產生（`guide.html`）**：中英雙語點擊式介面記錄旅遊節奏與偏好，輔助將既有行程草稿（J 人）或僅有機酒的骨架（P 人）整理成對應的行程 JSON。
+* **周邊雷達與滑卡挑選**：本機快取掃描過的周邊店家（400m 商圈復用，依 Google Maps Platform 規範嚴格上限 30 天），在前端估算距離與順路程度後，以滑卡或清單方式挑選口袋名單；單點抽屜內也提供快速重點整理。
 * **裝置間同步與同行配對**：支援 App 內建 QR Code（長行程採多幀輪播）與純文字短碼傳遞，盡量在主畫面網頁 App 內就能完成同步與智慧合併（保留各自的個人紀錄與設定）；亦提供簡單的 J/P 分工、日間空檔同步提醒與旅伴滑卡共識比對。
 * **中英雙語介面與翻譯**：內建繁中與英文介面，分享前可選擇透過 AI 在中英文間翻譯行程文字，同時保留原本的座標、連結與司機字卡。
 
-### 資料與使用提醒
+### 檔案與模組結構
+
+* `index.html`：主 PWA 殼層與本機優先歡迎入口。
+* `guide.html`：雙語 30 秒旅人 DNA 調音、J/P 指令產生器、JSON 驗證與 API 教學頁。
+* `core/`：解耦後的前端模組：
+  * `travel-core.css`：暗黑／米色雙主題響應式樣式。
+  * `crypto-vault.js`：行程資料正規化與本機多行程管理（`TripVault`）。
+  * `tc-storage.js`：LZ-UTF16 壓縮儲存、URL 壓縮編解碼與 XSS／URL 淨化工具。
+  * `tc-i18n.js`：繁體中文／英文介面辭典與 AI 輸出語言指令。
+  * `tc-views.js`：看板、每日行程、票宿憑證、探索清單、預算與工具視圖。
+  * `tc-sheet.js`：原生感底部抽屜、目的地時區與營業檢查、智慧快查與 3 秒快篩卡。
+  * `tc-ai-engine.js`：雙引擎 AI 路由（Gemini / OpenAI）與 Google Places API (New) BYOK 客戶端。
+  * `tc-radar-dna.js`：旅人畫像、6 大類滑卡引擎、探索 AI 顧問與行程切換工作區。
+  * `tc-qr.js`：純 JS 離線 QR 產生器、多幀輪播播放器與 App 內建相機掃碼器。
+  * `tc-companion.js`、`tc-share-translate.js`：J/P 旅伴共識配對、空檔同步提醒與 AI 行程翻譯。
+
+### 資料、隱私與 Google Places API 規範提醒
 
 * 行程資料、個人設定與 API Key 僅保存於使用者瀏覽器本機；匯出或分享給旅伴時會預設移除 API Key 與常見訂位備註。
-* 外部連線僅限使用者自行設定的 AI / Google Places 服務，以及天氣、匯率、航線等公開查詢介面。
+* 透過 HTML Content Security Policy（CSP）限制外部連線，僅允許使用者自行設定的 AI / Google Places 服務，以及天氣、匯率、航線等公開查詢介面。
+* **Google Places API (New) 規範標示**：當使用者自帶 Google Places API (New) Key 檢索實店時，所有非地圖檢視之推薦卡片、滑卡與清單皆依法顯示 **Powered by Google** 來源標示並保留 Google Maps 直連連結（`googleMapsUri`）；本機快取效期嚴格上限 **30 天**，且僅供個人行旅離線參考，不作公開散布或轉售用途。
 * AI 整理的重點、翻譯與時間估算僅供參考，實際營業狀態、票價與交通變動仍以現場或 Google Maps 公告為準。
 
-### 開源工具與資料致謝
+### 開源工具與資料來源致謝
 
+* 地點檢索與商家資料（BYOK）：[Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview) — *Powered by Google*
 * 氣象資料：[Open-Meteo](https://open-meteo.com/)（CC BY 4.0）
 * 內建相機 QR 解碼備援：[jsQR](https://github.com/cozmo/jsQR)（Apache-2.0）
 * 匯率資料：[fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api)（CC0-1.0）

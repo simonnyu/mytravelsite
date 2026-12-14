@@ -555,9 +555,10 @@ border-radius: 5px;
 前往 Google AI Studio 免費申請一組 Gemini API Key 貼上即可啟用「3 秒快篩、6 大類滑卡 AI 情報補齊、微時刻 Top 3 策展」。即使不綁 AI Key，本工具內建的<strong>純 JS 本機演算法（貝氏評分、潛力股偵測、打烊預警、順路走廊、多樣性重排）</strong>依然可獨立運作！
 </div>
 <div class="callout" id="g-callout-2">
-<strong>2. Google Places API (New) 鎖死 $0 防呆必設 3 件事</strong><br>
+<strong>2. Google Places API (New) 鎖死 $0 防呆與規範必知</strong><br>
 • <strong>啟用正確服務</strong>：在 Google Cloud Library 啟用 <code>Places API (New)</code>（不是舊版 Places API）。<br>
-• <strong>鎖定每日配額防扣款</strong>：在 Quotas 將每日上限設為 <code>30–50 次</code>（遠低於每月免費門檻），搭配主 App 400m 空間快取與 LZ 壓縮，正常旅遊完全 $0。<br>
+• <strong>鎖定每日配額防扣款</strong>：在 Quotas 將每日上限設為 <code>30–50 次</code>（遠低於每月免費門檻），搭配主 App 400m 空間快取（依 Google Maps Platform 規範嚴格上限 30 天）與 LZ 壓縮，正常旅遊完全 $0。<br>
+• <strong>來源標示與條款合規</strong>：主 App 所有 Google Places 實店檢索結果均自動顯示 <strong>Powered by Google</strong> 歸屬標示並保留 Google Maps 直連連結；本機暫存僅供個人行旅參考，請勿另行轉售或公開散布。<br>
 • <strong>手機開 GitHub Pages 避免 403</strong>：在 Credentials ➔ Website restrictions 同時填入以下規則（涵蓋 iOS Safari 跨站 Referer 特性）：<br>
 <code>https://your-username.github.io/*</code><br>
 <code>https://your-username.github.io/repo-name/*</code><br>
@@ -618,7 +619,7 @@ s4Tag: 'STEP 04 · FREE AI & PLACES $0 SETUP',
 s4Title: '綁定自己的免費 AI 與 Google Places 實店雷達（各用各的免費額度）',
 s4Sub: '打開主 App ➔ <strong>工具 ➔ 筆記設定 ➔ AI 隨行顧問設定</strong>，所有金鑰僅存於你自己的手機瀏覽器：',
 callout1: '<strong>1. 免費 AI 引擎（Gemini / ChatGPT 二選一）</strong><br>前往 Google AI Studio 免費申請一組 Gemini API Key 貼上即可啟用「3 秒快篩、6 大類滑卡 AI 情報補齊、微時刻 Top 3 策展」。即使不綁 AI Key，本工具內建的<strong>純 JS 本機演算法（貝氏評分、潛力股偵測、打烊預警、順路走廊、多樣性重排）</strong>依然可獨立運作！',
-callout2: '<strong>2. Google Places API (New) 鎖死 $0 防呆必設 3 件事</strong><br>• <strong>啟用正確服務</strong>：在 Google Cloud Library 啟用 <code>Places API (New)</code>（不是舊版 Places API）。<br>• <strong>鎖定每日配額防扣款</strong>：在 Quotas 將每日上限設為 <code>30–50 次</code>（遠低於每月免費門檻），搭配主 App 400m 空間快取與 LZ 壓縮，正常旅遊完全 $0。<br>• <strong>手機開 GitHub Pages 避免 403</strong>：在 Credentials ➔ Website restrictions 同時填入以下規則（涵蓋 iOS Safari 跨站 Referer 特性）：<br><code>https://你的帳號.github.io/*</code><br><code>https://你的帳號.github.io/專案名/*</code><br><code>https://your-username.github.io/repo-name</code>',
+callout2: '<strong>2. Google Places API (New) 鎖死 $0 防呆與規範必知</strong><br>• <strong>啟用正確服務</strong>：在 Google Cloud Library 啟用 <code>Places API (New)</code>（不是舊版 Places API）。<br>• <strong>鎖定每日配額防扣款</strong>：在 Quotas 將每日上限設為 <code>30–50 次</code>（遠低於每月免費門檻），搭配主 App 400m 空間快取（依 Google Maps Platform 規範嚴格上限 30 天）與 LZ 壓縮，正常旅遊完全 $0。<br>• <strong>來源標示與條款合規</strong>：主 App 所有 Google Places 實店結果均自動顯示 <strong>Powered by Google</strong> 標示與 Google Maps 直連連結；本機暫存僅供個人使用，請勿轉售或公開散布。<br>• <strong>手機開 GitHub Pages 避免 403</strong>：在 Credentials ➔ Website restrictions 同時填入以下規則（涵蓋 iOS Safari 跨站 Referer 特性）：<br><code>https://your-username.github.io/*</code><br><code>https://your-username.github.io/repo-name/*</code><br><code>https://your-username.github.io/repo-name</code>',
 callout3: '🔒 <strong>隱私與風險透明度</strong>：本站無後端、無資料庫、無廣告追蹤碼，並於 HTML 層級啟用嚴格 <strong>Content Security Policy (CSP)</strong> 連線白名單。請勿在公用電腦綁定個人 API Key；AI 產出之攻略文字僅供決策參考，現場營業與排隊狀況請以 Google Maps 最新公告為準。',
 q1: '1. 這趟的身分與同行者',
 q2a: '2A. 規劃習慣（J / P 風格）',
@@ -681,7 +682,7 @@ s4Tag: 'STEP 04 · FREE AI & PLACES $0 SETUP',
 s4Title: 'Connect Your Own Free AI & Google Places Radar (Your Own Free Tier)',
 s4Sub: 'Open Main App ➔ <strong>Tools ➔ Notes & Settings ➔ AI Companion Settings</strong>. Keys stay strictly in your own browser:',
 callout1: '<strong>1. Free AI Engine (Gemini or ChatGPT)</strong><br>Get a free Gemini API key from Google AI Studio to enable 3-second spot briefs, 6-category card AI enrichment, and Top 3 moment curation. Even without an AI key, the built-in <strong>local JS engine (Bayesian rating, hidden gem detector, closing alerts, corridor & diversity ranking)</strong> runs offline.',
-callout2: '<strong>2. Google Places API (New) — 3 Must-Do Steps to Stay at $0</strong><br>• <strong>Enable the right API</strong>: Enable <code>Places API (New)</code> in Google Cloud Library (not legacy Places API).<br>• <strong>Cap daily quota</strong>: Set daily limit to <code>30–50 requests</code> in Quotas (well inside free tier), paired with 400m spatial cache and LZ compression.<br>• <strong>GitHub Pages Referrer rule</strong>: In Credentials ➔ Website restrictions, add:<br><code>https://your-username.github.io/*</code><br><code>https://your-username.github.io/repo-name/*</code><br><code>https://your-username.github.io/repo-name</code>',
+callout2: '<strong>2. Google Places API (New) — $0 Cap & Policy Compliance</strong><br>• <strong>Enable the right API</strong>: Enable <code>Places API (New)</code> in Google Cloud Library (not legacy Places API).<br>• <strong>Cap daily quota</strong>: Set daily limit to <code>30–50 requests</code> in Quotas (well inside free tier), paired with 400m local spatial cache (strictly capped at 30 days per Google Maps Platform terms) and LZ compression.<br>• <strong>Attribution & Terms</strong>: Non-map place results automatically display <strong>Powered by Google</strong> attribution and link directly to Google Maps; cached data stays local for personal trip reference only.<br>• <strong>GitHub Pages Referrer rule</strong>: In Credentials ➔ Website restrictions, add:<br><code>https://your-username.github.io/*</code><br><code>https://your-username.github.io/repo-name/*</code><br><code>https://your-username.github.io/repo-name</code>',
 callout3: '🔒 <strong>Privacy & Transparency</strong>: Zero backend servers, zero databases, zero ad trackers, and strict HTML <strong>Content Security Policy (CSP)</strong>. Never enter personal API keys on shared computers; AI travel tips are for reference—check Google Maps for live hours and closures.',
 q1: '1. Travel Role & Companions',
 q2a: '2A. Planning Style (J / P)',
@@ -811,8 +812,8 @@ walks: [
 { id: 'save_energy', label: '🚕 Low-Walk / Easy', prompt: 'Minimal walking/hills (near stations or taxi)' }
 ],
 avoids: [
-'Skip tourist traps', 'No fast-food chains', 'No early <10:00 rush', 'Indoor rain backup', 'Avoid rigid bookings',
-'No beef', 'No pork', 'No raw seafood', 'Vegetarian', 'No spicy food', 'Stroller / step-free priority'
+'避開觀光團打卡店', '避開連鎖速食', '不排 10:00 前早鳥', '下雨室內優先', '不愛預約綁死',
+'不吃牛', '不吃豬', '不吃海鮮／生食', '蔬食／素食', '不吃辣', '推車／無障礙優先'
 ]
 }
 };
@@ -1015,7 +1016,7 @@ document.getElementById('dna-form-root').innerHTML = `
 </div>
 <div class="q-block">
 <div class="q-label">${esc(cp.q5)}</div>
-<div class="chip-wrap" style="margin-bottom:8px;">${opts.avoids.map(a => mkChip(d.customAvoids.includes(a), `toggleDna('customAvoids','${esc(a)}')`, a)).join('')}</div>
+<div class="chip-wrap" style="margin-bottom:8px;">${opts.avoids.map(a => { const enMap = { '避開觀光團打卡店': 'Skip tourist traps', '避開連鎖速食': 'No fast-food chains', '不排 10:00 前早鳥': 'No early <10:00 rush', '下雨室內優先': 'Indoor rain backup', '不愛預約綁死': 'Avoid rigid bookings', '不吃牛': 'No beef', '不吃豬': 'No pork', '不吃海鮮／生食': 'No raw seafood', '蔬食／素食': 'Vegetarian', '不吃辣': 'No spicy food', '推車／無障礙優先': 'Stroller / step-free priority' }; const disp = lang === 'en' ? (enMap[a] || a) : a; return mkChip(d.customAvoids.includes(a), `toggleDna('customAvoids','${esc(a)}')`, disp); }).join('')}</div>
 <div class="field"><input type="text" id="dna-note-inp" placeholder="${esc(cp.notePh)}" value="${esc(d.customNote)}" oninput="updateDnaNote(this.value)"></div>
 </div>
 `;
@@ -1330,38 +1331,5 @@ setJsonStatus(false, (isEn ? '⚠️ Validation failed: ' : '⚠️ 驗證失敗
 applyGuideLocaleUI();
 loadProfileState();
 renderDnaConsole();</script>
-<script>if ('WebSocket' in window) {
-(function () {
-function refreshCSS() {
-var sheets = [].slice.call(document.getElementsByTagName("link"));
-var head = document.getElementsByTagName("head")[0];
-for (var i = 0; i < sheets.length; ++i) {
-var elem = sheets[i];
-var parent = elem.parentElement || head;
-parent.removeChild(elem);
-var rel = elem.rel;
-if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-}
-parent.appendChild(elem);
-}
-}
-var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-var address = protocol + window.location.host + window.location.pathname + '/ws';
-var socket = new WebSocket(address);
-socket.onmessage = function (msg) {
-if (msg.data == 'reload') window.location.reload();
-else if (msg.data == 'refreshcss') refreshCSS();
-};
-if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-console.log('Live reload enabled.');
-sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-}
-})();
-}
-else {
-console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-}</script>
 </body>
 </html>
