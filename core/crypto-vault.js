@@ -1,2 +1,406 @@
-/* Travel Compass Packed Module (core/crypto-vault.js) */
-(function(p,k){try{var b=atob(p),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k.charCodeAt(i%k.length);(0,eval)(new TextDecoder('utf-8').decode(u));}catch(e){console.error('[PackLoader:core/crypto-vault.js]',e);}})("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","X3xEkqgcsgYMVDlPJmAK");
+(function (global) {
+'use strict';
+const LOCAL_TRIPS_KEY = 'trip_local_library_v1';
+const ACTIVE_GUEST_ID_KEY = 'trip_active_guest_id_v1';
+const PBKDF2_ITERS = 100000;
+function fnv1aHash(str) {
+let h = 0x811c9dc5;
+const s = String(str || '');
+for (let i = 0; i < s.length; i++) {
+h ^= s.charCodeAt(i);
+h = Math.imul(h, 0x01000193);
+}
+return (h >>> 0).toString(16).padStart(8, '0');
+}
+function utf8ToBase64(str) {
+const bytes = new TextEncoder().encode(String(str));
+let bin = '';
+for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+return btoa(bin);
+}
+function base64ToUtf8(b64) {
+const bin = atob(String(b64));
+const bytes = new Uint8Array(bin.length);
+for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+return new TextDecoder('utf-8').decode(bytes);
+}
+function constantTimeEqual(a, b) {
+const sa = String(a || '');
+const sb = String(b || '');
+if (sa.length !== sb.length) return false;
+let diff = 0;
+for (let i = 0; i < sa.length; i++) diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+return diff === 0;
+}
+function encryptV2(dataObj, pin) {
+if (typeof CryptoJS === 'undefined') {
+throw new Error('尚未載入 CryptoJS 函式庫');
+}
+const cleanPin = String(pin || '').trim();
+if (!cleanPin) throw new Error('密碼不可為空');
+const plaintext = typeof dataObj === 'string' ? dataObj : JSON.stringify(dataObj);
+const salt = CryptoJS.lib.WordArray.random(16);
+const iv = CryptoJS.lib.WordArray.random(16);
+const derived = CryptoJS.PBKDF2(cleanPin, salt, {
+keySize: 16,
+iterations: PBKDF2_ITERS,
+hasher: CryptoJS.algo.SHA256
+});
+const aesKey = CryptoJS.lib.WordArray.create(derived.words.slice(0, 8), 32);
+const macKey = CryptoJS.lib.WordArray.create(derived.words.slice(8, 16), 32);
+const encrypted = CryptoJS.AES.encrypt(plaintext, aesKey, {
+iv: iv,
+mode: CryptoJS.mode.CBC,
+padding: CryptoJS.pad.Pkcs7
+});
+const saltHex = salt.toString(CryptoJS.enc.Hex);
+const ivHex = iv.toString(CryptoJS.enc.Hex);
+const cipherB64 = encrypted.ciphertext.toString(CryptoJS.enc.Base64);
+const macHex = CryptoJS.HmacSHA256(saltHex + '.' + ivHex + '.' + cipherB64, macKey).toString(CryptoJS.enc.Hex);
+const envelope = JSON.stringify({
+v: 2,
+it: PBKDF2_ITERS,
+s: saltHex,
+i: ivHex,
+c: cipherB64,
+m: macHex
+});
+return 'TV2.' + utf8ToBase64(envelope);
+}
+function decryptAny(cipherText, pin) {
+if (typeof CryptoJS === 'undefined') {
+throw new Error('尚未載入 CryptoJS 函式庫');
+}
+const raw = String(cipherText || '').trim();
+const cleanPin = String(pin || '').trim();
+if (!raw || !cleanPin) throw new Error('缺少密文或密碼');
+if (raw.startsWith('TV2.')) {
+const env = JSON.parse(base64ToUtf8(raw.slice(4)));
+if (!env || env.v !== 2 || !env.s || !env.i || !env.c || !env.m) {
+throw new Error('加密封包格式損毀');
+}
+const salt = CryptoJS.enc.Hex.parse(env.s);
+const iv = CryptoJS.enc.Hex.parse(env.i);
+const iters = Math.min(300000, Math.max(10000, Number(env.it) || PBKDF2_ITERS));
+const derived = CryptoJS.PBKDF2(cleanPin, salt, {
+keySize: 16,
+iterations: iters,
+hasher: CryptoJS.algo.SHA256
+});
+const aesKey = CryptoJS.lib.WordArray.create(derived.words.slice(0, 8), 32);
+const macKey = CryptoJS.lib.WordArray.create(derived.words.slice(8, 16), 32);
+const expectedMac = CryptoJS.HmacSHA256(env.s + '.' + env.i + '.' + env.c, macKey).toString(CryptoJS.enc.Hex);
+if (!constantTimeEqual(expectedMac, env.m)) {
+throw new Error('密碼錯誤或資料已被竄改');
+}
+const decrypted = CryptoJS.AES.decrypt(
+{ ciphertext: CryptoJS.enc.Base64.parse(env.c) },
+aesKey,
+{ iv: iv, mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7 }
+);
+const str = decrypted.toString(CryptoJS.enc.Utf8);
+if (!str) throw new Error('解密失敗');
+return normalizeTripData(JSON.parse(str));
+}
+const bytes = CryptoJS.AES.decrypt(raw, cleanPin);
+const decryptedStr = bytes.toString(CryptoJS.enc.Utf8);
+if (!decryptedStr) throw new Error('密碼錯誤');
+return normalizeTripData(JSON.parse(decryptedStr));
+}
+function normalizeTripData(rawInput) {
+let obj = rawInput;
+if (typeof obj === 'string') {
+const trimmed = obj.trim();
+if (!trimmed) {
+obj = {};
+} else {
+try {
+obj = JSON.parse(trimmed);
+} catch (e) {
+obj = {};
+}
+}
+}
+if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+return {
+trip_meta: { title: '未命名旅程', subtitle: 'TRAVEL COMPASS', currency: 'jpy' },
+flights_and_hotels: { flights: [], hotels: [], flight_note: '' },
+itinerary: [],
+theme_guide: [],
+poi_database: [],
+budget: { regions: [], note: '' },
+logistics: { items: [], alerts: [] },
+checklist_items: [],
+emergency: { guides: [] }
+};
+}
+if (obj.data && typeof obj.data === 'object' && (obj.data.itinerary || obj.data.trip_meta)) {
+obj = obj.data;
+} else if (obj.payload && typeof obj.payload === 'object' && (obj.payload.itinerary || obj.payload.trip_meta)) {
+obj = obj.payload;
+}
+const hasMeta = obj.trip_meta && typeof obj.trip_meta === 'object';
+const hasItin = Array.isArray(obj.itinerary);
+if (!hasMeta && !hasItin) {
+throw new Error('JSON 缺少 trip_meta 或 itinerary 必要欄位，請參考標準範本格式。');
+}
+const out = {
+...obj,
+trip_meta: {
+title: '未命名旅程',
+subtitle: 'TRAVEL COMPASS',
+currency: 'jpy',
+...(hasMeta ? obj.trip_meta : {})
+},
+flights_and_hotels: {
+flights: Array.isArray(obj.flights_and_hotels?.flights) ? obj.flights_and_hotels.flights : [],
+hotels: Array.isArray(obj.flights_and_hotels?.hotels) ? obj.flights_and_hotels.hotels : [],
+flight_note: obj.flights_and_hotels?.flight_note || ''
+},
+itinerary: (hasItin ? obj.itinerary : []).map((d, idx) => ({
+day: Number(d.day) || (idx + 1),
+date: d.date || `Day ${idx + 1}`,
+date_full: d.date_full || '',
+coords: d.coords || '',
+weather: d.weather || '',
+title: d.title || `第 ${idx + 1} 天行程`,
+subtitle: d.subtitle || '',
+story_block: d.story_block || '',
+plan_b: d.plan_b || '',
+critical_alert: d.critical_alert || '',
+photo_notes: d.photo_notes || '',
+operational_modules: Array.isArray(d.operational_modules) ? d.operational_modules : [],
+hotel: d.hotel || null,
+schedule: Array.isArray(d.schedule) ? d.schedule.map(s => ({
+time: s.time || '',
+activity: s.activity || '未命名節點',
+desc: s.desc || '',
+stay: Number(s.stay) || 0,
+move: Number(s.move) || 0,
+transport: s.transport || '',
+from: s.from || '',
+to: s.to || '',
+lat: typeof s.lat === 'number' ? s.lat : (s.lat !== undefined && s.lat !== '' && !isNaN(Number(s.lat)) ? Number(s.lat) : undefined),
+lon: typeof s.lon === 'number' ? s.lon : (s.lon !== undefined && s.lon !== '' && !isNaN(Number(s.lon)) ? Number(s.lon) : undefined),
+coords: s.coords || '',
+area: s.area || '',
+map_url: s.map_url || '',
+instagram: s.instagram || ''
+})) : []
+})),
+theme_guide: Array.isArray(obj.theme_guide) ? obj.theme_guide : [],
+poi_database: Array.isArray(obj.poi_database) ? obj.poi_database : [],
+budget: {
+regions: Array.isArray(obj.budget?.regions) ? obj.budget.regions : [],
+note: obj.budget?.note || ''
+},
+logistics: {
+items: Array.isArray(obj.logistics?.items) ? obj.logistics.items : [],
+alerts: Array.isArray(obj.logistics?.alerts) ? obj.logistics.alerts : []
+},
+checklist_items: Array.isArray(obj.checklist_items) ? obj.checklist_items : [],
+emergency: {
+guides: Array.isArray(obj.emergency?.guides) ? obj.emergency.guides : []
+}
+};
+return out;
+}
+function computeTripId(data) {
+if (!data || typeof data !== 'object') return 'default';
+const explicitId = data.trip_meta && data.trip_meta.trip_id;
+if (explicitId) return 't_' + String(explicitId).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+const title = (data.trip_meta && data.trip_meta.title) || '';
+const firstDate = (data.itinerary && data.itinerary[0] && data.itinerary[0].date_full) || '';
+const daysLen = (data.itinerary && data.itinerary.length) || 0;
+return 't_' + fnv1aHash(`${title}|${firstDate}|${daysLen}`);
+}
+function listLocalTrips() {
+try {
+const list = JSON.parse(localStorage.getItem(LOCAL_TRIPS_KEY) || '[]');
+return Array.isArray(list) ? list : [];
+} catch (e) {
+return [];
+}
+}
+function saveLocalTrip(rawData, fileName) {
+const normalized = normalizeTripData(rawData);
+const id = computeTripId(normalized);
+const list = listLocalTrips().filter(item => item.id !== id);
+const entry = {
+id: id,
+fileName: fileName || 'custom_trip.json',
+title: normalized.trip_meta.title || fileName || '我的旅程',
+subtitle: normalized.trip_meta.subtitle || '',
+daysCount: normalized.itinerary.length,
+updatedAt: Date.now(),
+data: normalized
+};
+list.unshift(entry);
+const trimmed = list.slice(0, 8);
+try {
+localStorage.setItem(LOCAL_TRIPS_KEY, JSON.stringify(trimmed));
+localStorage.setItem(ACTIVE_GUEST_ID_KEY, id);
+} catch (e) {
+throw new Error('手機瀏覽器儲存空間不足，請先刪除舊的本機行程後再匯入。');
+}
+return entry;
+}
+function getLocalTrip(id) {
+const hit = listLocalTrips().find(item => item.id === id) || null;
+if (!hit) return null;
+if (typeof hit.data === 'string') {
+try {
+hit.data = JSON.parse(hit.data);
+} catch (e) {}
+}
+return hit;
+}
+function deleteLocalTrip(id) {
+const list = listLocalTrips().filter(item => item.id !== id);
+try {
+localStorage.setItem(LOCAL_TRIPS_KEY, JSON.stringify(list));
+if (localStorage.getItem(ACTIVE_GUEST_ID_KEY) === id) {
+localStorage.removeItem(ACTIVE_GUEST_ID_KEY);
+}
+} catch (e) {}
+return list;
+}
+function getActiveGuestTripId() {
+try { return localStorage.getItem(ACTIVE_GUEST_ID_KEY) || ''; } catch (e) { return ''; }
+}
+function setActiveGuestTripId(id) {
+try {
+if (id) localStorage.setItem(ACTIVE_GUEST_ID_KEY, id);
+else localStorage.removeItem(ACTIVE_GUEST_ID_KEY);
+} catch (e) {}
+}
+function getSampleTemplate() {
+return {
+trip_meta: {
+trip_id: 'kyoto_sample_2026',
+title: '京都三日慢旅範本',
+subtitle: 'KYOTO COFFEE & ARCHITECTURE',
+currency: 'jpy'
+},
+flights_and_hotels: {
+flights: [
+{
+date: '10.10 (六)',
+flight_no: 'JX820',
+route: '台北桃園 (TPE) ➔ 大阪關西 (KIX)',
+time: '08:30 - 12:15',
+note: '抵達後轉 HARUKA 特急直達京都站'
+}
+],
+hotels: [
+{
+date_str: '10.10 - 10.13 (3晚)',
+name: '京都站前設計旅店',
+lat: 34.9858,
+lon: 135.7588,
+map_url: 'https://www.google.com/maps/search/?api=1&query=Kyoto+Station',
+note: '步行 5 分鐘至地鐵站，可寄放行李'
+}
+],
+flight_note: '💡 範例提醒：建議提前線上報到並截圖 QR Code。'
+},
+itinerary: [
+{
+day: 1,
+date: '10.10',
+date_full: '2026-10-10',
+coords: '34.9858,135.7588',
+weather: '🌤️ 14°C - 22°C',
+title: '抵達京都 × 鴨川散步與精品手沖',
+subtitle: '關西機場 ➔ 京都站寄行李 ➔ 獨立咖啡 ➔ 鴨川夕陽',
+critical_alert: '入境尖峰建議預留 60 分鐘緩衝。',
+plan_b: '若遇雨天可改逛京都車站大樓與美術館。',
+schedule: [
+{
+time: '14:30 - 15:30',
+activity: '晨間／午後手沖：Kurasu Kyoto Stand',
+desc: '京都站步行 5 分鐘的人氣自家烘焙咖啡吧，先來杯淺焙手沖醒神。',
+stay: 45,
+move: 15,
+lat: 34.9875,
+lon: 135.7565,
+area: '京都站',
+map_url: 'https://www.google.com/maps/search/?api=1&query=Kurasu+Kyoto+Stand'
+}
+],
+hotel: {
+name: '京都站前設計旅店',
+map_url: 'https://www.google.com/maps/search/?api=1&query=Kyoto+Station'
+}
+}
+],
+theme_guide: [
+{
+area: '京都站',
+tag: '建築美學',
+name: '京都車站空中徑路',
+hours: '10:00 - 22:00',
+fee: '免費參觀',
+best: '原廣司設計巨型鋼構光影與市區夜景',
+desc: '免費登高俯瞰京都塔的室內空中走廊，雨天備案極佳。',
+lat: 34.9858,
+lon: 135.7588,
+map_url: 'https://www.google.com/maps/search/?api=1&query=Kyoto+Station+Skyway'
+}
+],
+poi_database: [
+{
+area: '京都站',
+tag: '精品咖啡',
+name: 'Kurasu Kyoto Stand',
+hours: '08:00 - 18:00',
+closed: '無休',
+price: '¥600 - ¥1,000',
+signature: '手沖單品淺焙＆焙茶拿鐵',
+desc: '空間俐落，適合剛抵達京都時快速來一杯高品質咖啡。',
+lat: 34.9875,
+lon: 135.7565,
+map_url: 'https://www.google.com/maps/search/?api=1&query=Kurasu+Kyoto+Stand'
+}
+],
+budget: {
+regions: [
+{
+name: '交通與餐飲預估',
+items: [
+{ label: '🚄 機場特急 HARUKA 來回', value: '¥4,400' },
+{ label: '☕ 咖啡與在地餐飲', value: '約 ¥12,000 - ¥18,000' }
+],
+total: '約 ¥16,400 - ¥22,400'
+}
+],
+note: '💡 可依個人行程自由增減分類。'
+},
+logistics: {
+items: [
+{ icon: '📶', title: '網路與交通卡', desc: '出發前先綁定 iPhone Suica／ICOCA 並開通 eSIM。' }
+],
+alerts: []
+},
+checklist_items: ['護照與電子機票', '行動電源與充電線', '折疊傘與防風外套'],
+emergency: {
+guides: [
+{ icon: '🆘', title: '日本緊急聯絡電話', bullets: ['報警：110', '救護車／火警：119'] }
+]
+}
+};
+}
+global.TripVault = {
+encryptV2: encryptV2,
+decryptAny: decryptAny,
+normalizeTripData: normalizeTripData,
+computeTripId: computeTripId,
+listLocalTrips: listLocalTrips,
+saveLocalTrip: saveLocalTrip,
+getLocalTrip: getLocalTrip,
+deleteLocalTrip: deleteLocalTrip,
+getActiveGuestTripId: getActiveGuestTripId,
+setActiveGuestTripId: setActiveGuestTripId,
+getSampleTemplate: getSampleTemplate
+};
+})(window);

@@ -1,2 +1,550 @@
-/* Travel Compass Packed Module (core/tc-companion.js) */
-(function(p,k){try{var b=atob(p),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k.charCodeAt(i%k.length);(0,eval)(new TextDecoder('utf-8').decode(u));}catch(e){console.error('[PackLoader:core/tc-companion.js]',e);}})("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","Vlg240lvIH0CtzoGGsLk");
+(function (global) {
+'use strict';
+const ROLE_PROFILE_KEY = 'tc_companion_profile_v1';
+const STATE_PREFIX = 'tc_companion_state_v1_';
+function normNameKey(name) {
+return String(name || '').toLowerCase().replace(/[\s・\-—（）()「」『』]/g, '');
+}
+function getTripKey(explicitTripId) {
+if (explicitTripId) return explicitTripId;
+if (typeof global.getCoreState === 'function') {
+const st = global.getCoreState();
+if (st && st.currentTripId) return st.currentTripId;
+}
+return 'default';
+}
+function getCompanionProfile() {
+const def = { role: 'planner', nickname: '我' };
+try {
+const raw = global.TCStorage ? global.TCStorage.getJson(ROLE_PROFILE_KEY, null) : JSON.parse(localStorage.getItem(ROLE_PROFILE_KEY) || 'null');
+if (raw && typeof raw === 'object') {
+return {
+role: raw.role === 'voter' ? 'voter' : 'planner',
+nickname: String(raw.nickname || '我').trim().slice(0, 14) || '我'
+};
+}
+} catch (e) {}
+return def;
+}
+function saveCompanionProfile(patch) {
+const cur = getCompanionProfile();
+const next = {
+role: patch && patch.role ? (patch.role === 'voter' ? 'voter' : 'planner') : cur.role,
+nickname: patch && patch.nickname !== undefined ? (String(patch.nickname || '').trim().slice(0, 14) || '我') : cur.nickname
+};
+try {
+if (global.TCStorage) global.TCStorage.setJson(ROLE_PROFILE_KEY, next);
+else localStorage.setItem(ROLE_PROFILE_KEY, JSON.stringify(next));
+} catch (e) {}
+return next;
+}
+function getTripSyncState(tripId) {
+const tid = getTripKey(tripId);
+const def = {
+myLikes: {},
+myPasses: [],
+companions: {},
+lastSyncAt: 0,
+dirtySwipes: 0,
+dirtyItinerary: 0,
+dirtyPocket: 0,
+nudgeDismissedUntil: 0
+};
+try {
+const raw = global.TCStorage
+? global.TCStorage.getJson(STATE_PREFIX + tid, null)
+: JSON.parse(localStorage.getItem(STATE_PREFIX + tid) || 'null');
+if (raw && typeof raw === 'object') {
+return {
+...def,
+...raw,
+myLikes: (raw.myLikes && typeof raw.myLikes === 'object') ? raw.myLikes : {},
+myPasses: Array.isArray(raw.myPasses) ? raw.myPasses : [],
+companions: (raw.companions && typeof raw.companions === 'object') ? raw.companions : {}
+};
+}
+} catch (e) {}
+return def;
+}
+function saveTripSyncState(state, tripId) {
+const tid = getTripKey(tripId);
+try {
+if (global.TCStorage) global.TCStorage.setJson(STATE_PREFIX + tid, state);
+else localStorage.setItem(STATE_PREFIX + tid, JSON.stringify(state));
+} catch (e) {}
+}
+function recordMySwipeVote(item, direction, noteText = '') {
+if (!item) return;
+const st = getTripSyncState();
+const pid = String(item.placeId || '').trim();
+const nKey = normNameKey(item.name);
+const key = pid || nKey;
+if (!key) return;
+if (direction === 'like') {
+st.myLikes[key] = {
+id: pid,
+name: String(item.name || '').trim(),
+area: String(item.area || '').trim(),
+cat: String(item.category || item.tag || '').trim(),
+note: String(noteText || (st.myLikes[key] && st.myLikes[key].note) || '').trim().slice(0, 60),
+ts: Date.now()
+};
+st.myPasses = st.myPasses.filter(k => k !== key && k !== nKey);
+st.dirtySwipes = (st.dirtySwipes || 0) + 1;
+} else if (direction === 'pass') {
+delete st.myLikes[key];
+if (!st.myPasses.includes(key)) st.myPasses.push(key);
+if (st.myPasses.length > 200) st.myPasses = st.myPasses.slice(-200);
+}
+saveTripSyncState(st);
+}
+function recordMyPocketReaction(spotName, liked, area = '', tag = '', noteText = '') {
+const nKey = normNameKey(spotName);
+if (!nKey) return;
+const st = getTripSyncState();
+if (liked) {
+st.myLikes[nKey] = {
+id: '',
+name: String(spotName || '').trim(),
+area: String(area || '').trim(),
+cat: String(tag || '').trim(),
+note: String(noteText || (st.myLikes[nKey] && st.myLikes[nKey].note) || '').trim().slice(0, 60),
+ts: Date.now()
+};
+st.dirtyPocket = (st.dirtyPocket || 0) + 1;
+} else {
+delete st.myLikes[nKey];
+}
+saveTripSyncState(st);
+}
+function markSyncDirty(kind, tripId) {
+const st = getTripSyncState(tripId);
+if (kind === 'itinerary') st.dirtyItinerary = (st.dirtyItinerary || 0) + 1;
+else if (kind === 'pocket') st.dirtyPocket = (st.dirtyPocket || 0) + 1;
+else st.dirtySwipes = (st.dirtySwipes || 0) + 1;
+saveTripSyncState(st, tripId);
+}
+function markSyncClean(tripId) {
+const st = getTripSyncState(tripId);
+st.lastSyncAt = Date.now();
+st.dirtySwipes = 0;
+st.dirtyItinerary = 0;
+st.dirtyPocket = 0;
+st.nudgeDismissedUntil = 0;
+saveTripSyncState(st, tripId);
+}
+function dismissSyncNudge(hours = 12) {
+const st = getTripSyncState();
+st.nudgeDismissedUntil = Date.now() + hours * 3600 * 1000;
+saveTripSyncState(st);
+}
+function buildOutgoingVotePack() {
+const prof = getCompanionProfile();
+const st = getTripSyncState();
+const gd = typeof global.getCoreState === 'function' ? global.getCoreState().globalData : null;
+const likesMap = {};
+Object.values(st.myLikes || {}).forEach(v => {
+if (!v || !v.name) return;
+const k = v.id || normNameKey(v.name);
+likesMap[k] = {
+id: v.id || '',
+n: v.name,
+a: v.area || '',
+c: v.cat || '',
+nt: v.note || ''
+};
+});
+if (gd && typeof global.isFavItem === 'function') {
+(gd.poi_database || []).forEach(p => {
+if (p && p.name && global.isFavItem(`poi::${p.name}`)) {
+const k = normNameKey(p.name);
+if (!likesMap[k]) likesMap[k] = { id: '', n: p.name, a: p.area || '', c: p.tag || '美食', nt: '' };
+}
+});
+(gd.theme_guide || []).forEach(g => {
+if (g && g.name && global.isFavItem(`theme::${g.name}`)) {
+const k = normNameKey(g.name);
+if (!likesMap[k]) likesMap[k] = { id: '', n: g.name, a: g.area || '', c: g.tag || '景點', nt: '' };
+}
+});
+}
+return {
+u: prof.nickname || '旅伴',
+r: prof.role,
+ts: Date.now(),
+l: Object.values(likesMap).slice(0, 80)
+};
+}
+function mergeCompanionVotePack(votePack, tripId) {
+if (!votePack || !Array.isArray(votePack.l)) {
+return { companionName: '旅伴', totalReceived: 0, consensusMatches: [], companionWants: [] };
+}
+const st = getTripSyncState(tripId);
+const myProf = getCompanionProfile();
+let compName = String(votePack.u || '旅伴').trim().slice(0, 14) || '旅伴';
+if (compName === myProf.nickname) compName = `${compName}(旅伴)`;
+const compLikes = {};
+votePack.l.forEach(item => {
+if (!item || !item.n) return;
+const k = item.id || normNameKey(item.n);
+compLikes[k] = {
+id: item.id || '',
+name: item.n,
+area: item.a || '',
+cat: item.c || '',
+note: item.nt || ''
+};
+});
+st.companions[compName] = {
+role: votePack.r === 'voter' ? 'voter' : 'planner',
+likes: compLikes,
+updatedAt: votePack.ts || Date.now()
+};
+st.lastSyncAt = Date.now();
+saveTripSyncState(st, tripId);
+const myLikedKeys = new Set(Object.keys(st.myLikes || {}));
+const myLikedNames = new Set(Object.values(st.myLikes || {}).map(x => normNameKey(x.name)));
+const gd = typeof global.getCoreState === 'function' ? global.getCoreState().globalData : null;
+if (gd && typeof global.isFavItem === 'function') {
+(gd.poi_database || []).forEach(p => { if (p && p.name && global.isFavItem(`poi::${p.name}`)) myLikedNames.add(normNameKey(p.name)); });
+(gd.theme_guide || []).forEach(g => { if (g && g.name && global.isFavItem(`theme::${g.name}`)) myLikedNames.add(normNameKey(g.name)); });
+}
+const consensusMatches = [];
+const companionWants = [];
+Object.values(compLikes).forEach(cl => {
+const nk = normNameKey(cl.name);
+const iLiked = (cl.id && myLikedKeys.has(cl.id)) || myLikedNames.has(nk);
+if (iLiked) consensusMatches.push(cl);
+else companionWants.push(cl);
+});
+return {
+companionName: compName,
+totalReceived: Object.keys(compLikes).length,
+consensusMatches,
+companionWants
+};
+}
+function getCompanionMatchInfo(placeId, spotName, tripId) {
+const st = getTripSyncState(tripId);
+const pid = String(placeId || '').trim();
+const nk = normNameKey(spotName);
+if (!pid && !nk) return { isConsensus: false, companionWants: false, likedBy: [], notes: [] };
+let iLiked = Boolean((pid && st.myLikes[pid]) || (nk && st.myLikes[nk]));
+if (!iLiked && nk) {
+iLiked = Object.values(st.myLikes || {}).some(v => normNameKey(v.name) === nk);
+}
+if (!iLiked && spotName && typeof global.isFavItem === 'function') {
+iLiked = global.isFavItem(`poi::${spotName}`) || global.isFavItem(`theme::${spotName}`);
+}
+const likedBy = [];
+const notes = [];
+Object.entries(st.companions || {}).forEach(([compName, compData]) => {
+if (!compData || !compData.likes) return;
+let hit = (pid && compData.likes[pid]) || (nk && compData.likes[nk]) || null;
+if (!hit && nk) {
+hit = Object.values(compData.likes).find(v => normNameKey(v.name) === nk) || null;
+}
+if (hit) {
+likedBy.push(compName);
+if (hit.note) notes.push({ by: compName, text: hit.note });
+}
+});
+const isConsensus = iLiked && likedBy.length > 0;
+const companionWants = !iLiked && likedBy.length > 0;
+return {
+iLiked,
+isConsensus,
+companionWants,
+likedBy,
+totalLikes: (iLiked ? 1 : 0) + likedBy.length,
+notes
+};
+}
+function getConsensusDashboardLists(tripId) {
+const st = getTripSyncState(tripId);
+const consensus = [];
+const wants = [];
+const seen = new Set();
+Object.entries(st.companions || {}).forEach(([compName, compData]) => {
+if (!compData || !compData.likes) return;
+Object.values(compData.likes).forEach(cl => {
+const k = cl.id || normNameKey(cl.name);
+if (!k || seen.has(k)) return;
+seen.add(k);
+const info = getCompanionMatchInfo(cl.id, cl.name, tripId);
+const row = { ...cl, likedBy: info.likedBy, totalLikes: info.totalLikes, notes: info.notes };
+if (info.isConsensus) consensus.push(row);
+else if (info.companionWants) wants.push(row);
+});
+});
+return {
+companions: Object.entries(st.companions || {}).map(([name, c]) => ({
+name,
+role: c.role,
+count: Object.keys(c.likes || {}).length,
+updatedAt: c.updatedAt || 0
+})),
+consensus,
+wants
+};
+}
+function parseSlotRangeMins(timeStr) {
+const matches = String(timeStr || '').match(/(\d{1,2}):(\d{2})/g);
+if (!matches || !matches.length) return null;
+const toM = (t) => {
+const parts = t.split(':').map(Number);
+return parts[0] * 60 + parts[1];
+};
+const start = toM(matches[0]);
+const end = matches.length >= 2 ? toM(matches[1]) : start + 60;
+return { start, end: end < start ? end + 1440 : end };
+}
+function getDestinationLocalClockInfo(gd) {
+const now = new Date();
+let todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+let nowMins = now.getHours() * 60 + now.getMinutes();
+try {
+const firstDay = gd && gd.itinerary && gd.itinerary[0];
+if (firstDay && typeof global.resolveContextCoords === 'function' && typeof global.getDestinationNowParts === 'function') {
+const c = global.resolveContextCoords({ dayNum: firstDay.day, title: firstDay.title, coords: firstDay.coords });
+const dn = global.getDestinationNowParts({ dayNum: firstDay.day }, c);
+if (dn && typeof dn.mins === 'number' && !isNaN(dn.mins)) {
+nowMins = dn.mins;
+}
+}
+} catch (e) {}
+return { todayIso, nowMins, curHour: Math.floor(nowMins / 60) };
+}
+function getTripDayDiff(gd, todayIso) {
+const firstDate = gd && gd.itinerary && gd.itinerary[0] && gd.itinerary[0].date_full;
+if (!firstDate || !/^\d{4}-\d{2}-\d{2}$/.test(firstDate)) return null;
+const p = firstDate.split('-').map(Number);
+const start = new Date(p[0], p[1] - 1, p[2]);
+const tp = String(todayIso || '').split('-').map(Number);
+const today = tp.length === 3 ? new Date(tp[0], tp[1] - 1, tp[2]) : new Date();
+today.setHours(0, 0, 0, 0);
+const diffStart = Math.round((start - today) / 86400000);
+const totalDays = (gd.itinerary || []).length || 1;
+const todayDayObj = (gd.itinerary || []).find(d => d && d.date_full === todayIso) || null;
+return { diffStart, inTrip: diffStart <= 0 && diffStart > -totalDays, todayDayObj };
+}
+function cleanShortSlotTitle(rawAct) {
+const s = String(rawAct || '').replace(/^(【[^】]+】)?\s*[^：:]{2,12}[：:]\s*/, '').replace(/[（(][^）)]*[）)]/g, '').trim();
+return (s || String(rawAct || '').trim()).slice(0, 14);
+}
+function detectDaytimeGapNudge(todayDayObj, nowMins, dirtyCount, hoursSinceSync, hasCompanion) {
+if (!todayDayObj) return null;
+const hasPendingChanges = dirtyCount >= 1;
+if (hoursSinceSync < 1.5) return null;
+const MEAL_RE = /早餐|早午餐|午餐|中餐|咖啡|喫茶|brunch|breakfast|lunch|cafe|coffee|食堂|拉麵|壽司|燒肉|餐廳|早茶|點心/i;
+const TRANSIT_RE = /搭|移動|新幹線|名鐵|jr|地鐵|捷運|電車|火車|巴士|客運|接駁|轉乘|機場|計程車|步行|單車|➔|→/i;
+const slots = (Array.isArray(todayDayObj.schedule) ? todayDayObj.schedule : [])
+.map(s => {
+const rng = parseSlotRangeMins(s.time);
+if (!rng) return null;
+const hay = `${s.activity || ''} ${s.desc || ''}`;
+return {
+start: rng.start,
+end: rng.end,
+title: cleanShortSlotTitle(s.activity),
+isMeal: MEAL_RE.test(hay) && rng.start <= 14 * 60 + 30,
+isTransit: Boolean(s.transport) || TRANSIT_RE.test(String(s.activity || ''))
+};
+})
+.filter(Boolean)
+.sort((a, b) => a.start - b.start);
+if (nowMins >= 8 * 60 && nowMins <= 15 * 60 + 30) {
+for (let i = 0; i < slots.length; i++) {
+const cur = slots[i];
+if (!cur.isMeal) continue;
+const nxt = slots[i + 1] || null;
+const windowStart = cur.end - 15;
+const windowEnd = nxt ? nxt.start : Math.min(15 * 60 + 30, cur.end + 75);
+if (nowMins >= windowStart && nowMins <= windowEnd) {
+if (hasPendingChanges || (hasCompanion && hoursSinceSync >= 4)) {
+const minsToNext = nxt ? Math.max(0, nxt.start - nowMins) : 0;
+const nextHint = nxt
+? (minsToNext > 0 ? `距「${nxt.title}」還有 ${minsToNext} 分` : `準備前往「${nxt.title}」`)
+: '早午餐收尾空檔';
+return {
+id: 'post_meal_gap',
+icon: '☕',
+title: `早午餐空檔・${nextHint}`,
+sub: hasPendingChanges
+? `剛記下 ${dirtyCount} 筆新想法！趁下一站出發前掃碼同步下午／晚上計畫`
+: '對下午或晚上有新想法嗎？趁出發前與旅伴掃碼對表（免開瀏覽器）',
+cta: '📷 空檔同步'
+};
+}
+}
+}
+}
+if (nowMins >= 7 * 60 + 30 && nowMins <= 18 * 60 + 30 && hasPendingChanges) {
+const curTransit = slots.find(s => s.isTransit && nowMins >= s.start - 5 && nowMins <= s.end + 10);
+if (curTransit) {
+return {
+id: 'transit_gap',
+icon: '🚆',
+title: '交通移動空檔・同步下午／晚上新點子',
+sub: `你有 ${dirtyCount} 筆新收藏或調整，趁搭車時間跟旅伴掃碼同步共識`,
+cta: '📷 搭車同步'
+};
+}
+}
+if (nowMins >= 8 * 60 && nowMins <= 14 * 60 + 30) {
+const busyInside = slots.some(s => !s.isMeal && !s.isTransit && nowMins >= s.start && nowMins < s.end - 10);
+if (!busyInside && (hasPendingChanges || (hasCompanion && nowMins >= 11 * 60 + 30 && hoursSinceSync >= 6))) {
+const nextSlot = slots.find(s => s.start > nowMins) || null;
+const minsLeft = nextSlot ? (nextSlot.start - nowMins) : 0;
+const slotText = (nextSlot && minsLeft >= 10 && minsLeft <= 120)
+? `距「${nextSlot.title}」還有 ${minsLeft} 分`
+: (nowMins < 11 * 60 ? '早上出發空檔' : '午間銜接空檔');
+return {
+id: 'morning_midday_gap',
+icon: '🌤️',
+title: `${slotText}・同步下午／晚上想法`,
+sub: hasPendingChanges
+? `剛累積 ${dirtyCount} 筆新靈感，趁下一站前跟旅伴交換口袋與行程`
+: '趁出發前的空檔跟旅伴對一下下午與晚上的口袋清單',
+cta: '📷 出碼同步'
+};
+}
+}
+return null;
+}
+function getSmartSyncNudge(context = 'dashboard', extra = {}) {
+const st = getTripSyncState();
+if (st.nudgeDismissedUntil && Date.now() < st.nudgeDismissedUntil) return null;
+const prof = getCompanionProfile();
+const gd = typeof global.getCoreState === 'function' ? global.getCoreState().globalData : null;
+if (!gd) return null;
+const clock = getDestinationLocalClockInfo(gd);
+const timing = getTripDayDiff(gd, clock.todayIso);
+const hoursSinceSync = st.lastSyncAt ? (Date.now() - st.lastSyncAt) / 3600000 : 999;
+const dirtySpots = (st.dirtySwipes || 0) + (st.dirtyPocket || 0);
+const totalDirty = dirtySpots + (st.dirtyItinerary || 0);
+const hasCompanion = Object.keys(st.companions || {}).length > 0;
+if (context === 'radar') {
+if ((st.dirtySwipes || 0) >= 5) {
+return {
+id: 'swipe_batch',
+icon: '💘',
+title: `你新收了 ${st.dirtySwipes} 間心動店`,
+sub: '出碼或複製短碼給旅伴，立刻看雙方「🔥 旅伴共識」配對結果',
+cta: '📷 出碼配對'
+};
+}
+if (extra && extra.deckEmpty && (st.dirtySwipes || 0) >= 2) {
+return {
+id: 'deck_done',
+icon: '🎉',
+title: '這批雷達卡片滑完了！',
+sub: `共有 ${st.dirtySwipes} 間新收藏尚未同步給旅伴`,
+cta: '📷 同步心願單'
+};
+}
+return null;
+}
+if (context === 'itinerary') {
+if (!timing || !timing.inTrip || !timing.todayDayObj) return null;
+if (extra && extra.dayNum && Number(extra.dayNum) !== Number(timing.todayDayObj.day)) return null;
+return detectDaytimeGapNudge(timing.todayDayObj, clock.nowMins, totalDirty, hoursSinceSync, hasCompanion);
+}
+if (prof.role === 'planner' && (st.dirtyItinerary || 0) > 0) {
+return {
+id: 'itin_updated',
+icon: '📦',
+title: '行程已更新新版',
+sub: '在 App 內出 QR Code 或短碼，旅伴免開瀏覽器就能無痛智慧合併',
+cta: '📷 出碼同步'
+};
+}
+if (timing && timing.inTrip && timing.todayDayObj) {
+const daytimeNudge = detectDaytimeGapNudge(timing.todayDayObj, clock.nowMins, totalDirty, hoursSinceSync, hasCompanion);
+if (daytimeNudge) return daytimeNudge;
+}
+if (timing && hoursSinceSync >= 24) {
+if (timing.diffStart === 1) {
+return {
+id: 'pretrip_d1',
+icon: '✈️',
+title: '明天出發！最後一次跟旅伴對表同步',
+sub: '確認雙方手機裡的行程、票宿與口袋備案都是最新版本',
+cta: '📷 立即同步'
+};
+}
+if (timing.diffStart === 7) {
+return {
+id: 'pretrip_d7',
+icon: '🗓️',
+title: '出發倒數 7 天：同步口袋共識',
+sub: '跟旅伴交換滑卡心願單，趁現在把高人氣餐廳訂位搞定',
+cta: '💘 看配對同步'
+};
+}
+}
+if (timing && timing.inTrip && clock.curHour >= 20 && dirtySpots >= 2 && hoursSinceSync >= 12) {
+return {
+id: 'evening_wrap',
+icon: '🌙',
+title: `今天挖到 ${dirtySpots} 間新口袋好店`,
+sub: '睡前跟旅伴面對面掃碼同步明日備案（免開瀏覽器）',
+cta: '📷 睡前同步'
+};
+}
+if ((st.dirtySwipes || 0) >= 5) {
+return {
+id: 'dash_swipes',
+icon: '💘',
+title: `累積 ${st.dirtySwipes} 間新滑卡收藏待同步`,
+sub: '與旅伴掃碼交換投票，立即配對雙方都想去的店',
+cta: '📷 出碼同步'
+};
+}
+return null;
+}
+function renderSmartSyncNudgeBannerHtml(context = 'dashboard', extra = {}) {
+const nudge = getSmartSyncNudge(context, extra);
+if (!nudge) return '';
+const esc = global.escapeHtmlInline || (s => String(s || ''));
+const snoozeHours = ['post_meal_gap', 'transit_gap', 'morning_midday_gap'].includes(nudge.id) ? 3 : 12;
+return `
+<div class="sync-nudge-card" id="sync-nudge-${nudge.id}">
+<div class="sync-nudge-left">
+<span class="sync-nudge-ico">${nudge.icon}</span>
+<div class="sync-nudge-text">
+<div class="sync-nudge-title">${esc(nudge.title)}</div>
+<div class="sync-nudge-sub">${esc(nudge.sub)}</div>
+</div>
+</div>
+<div class="sync-nudge-acts">
+<button type="button" class="sync-nudge-btn" onclick="openShareTripSheet('send')">${esc(nudge.cta)}</button>
+<button type="button" class="sync-nudge-close" onclick="dismissSmartSyncNudgeBanner(${snoozeHours})" aria-label="稍後提醒">✕</button>
+</div>
+</div>`;
+}
+function dismissSmartSyncNudgeBanner(hours = 12) {
+if (typeof hapticTick === 'function') hapticTick(6);
+dismissSyncNudge(Number(hours) || 12);
+document.querySelectorAll('.sync-nudge-card').forEach(el => el.remove());
+}
+global.TCCompanion = {
+normNameKey,
+getCompanionProfile,
+saveCompanionProfile,
+getTripSyncState,
+recordMySwipeVote,
+recordMyPocketReaction,
+markSyncDirty,
+markSyncClean,
+dismissSyncNudge,
+buildOutgoingVotePack,
+mergeCompanionVotePack,
+getCompanionMatchInfo,
+getConsensusDashboardLists,
+getSmartSyncNudge,
+detectDaytimeGapNudge
+};
+global.renderSmartSyncNudgeBannerHtml = renderSmartSyncNudgeBannerHtml;
+global.dismissSmartSyncNudgeBanner = dismissSmartSyncNudgeBanner;
+})(window);

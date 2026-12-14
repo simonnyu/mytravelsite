@@ -1,2 +1,274 @@
-/* Travel Compass Packed Module (core/tc-i18n.js) */
-(function(p,k){try{var b=atob(p),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k.charCodeAt(i%k.length);(0,eval)(new TextDecoder('utf-8').decode(u));}catch(e){console.error('[PackLoader:core/tc-i18n.js]',e);}})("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","vArBIIEt5gCior2VPduM");
+(function (global) {
+'use strict';
+const LANG_STORAGE_KEY = 'trip_ui_lang_v1';
+const SUPPORTED_LANGS = ['zh-TW', 'en'];
+const LANG_META = {
+'zh-TW': { code: 'zh-TW', short: '繁中', label: '🇹🇼 繁體中文', aiName: '台灣繁體中文（zh-TW）' },
+en: { code: 'en', short: 'EN', label: '🇺🇸 English', aiName: 'natural, concise English' }
+};
+const DICT = {
+'zh-TW': {
+appName: '隨身旅圖',
+tabDashboard: '看板',
+tabItinerary: '行程',
+tabFlights: '票宿',
+tabExplore: '探索',
+tabTools: '工具',
+titleDashboard: '隨身旅圖',
+titleItinerary: '每日行程',
+titleFlights: '票宿憑證',
+titleExplore: '探索',
+titleTools: '工具箱',
+topTrips: '📂 行程',
+topOverview: '全天總覽',
+topDaily: '單日分頁',
+topBackHome: '回看板',
+themePaper: '米色',
+themeDark: '暗黑',
+segTheme: '絕景',
+segPoi: '美食',
+segAi: '隨行 AI',
+segMoney: '💱 匯率預算',
+segChecklist: '✅ 行李',
+segLogistics: '⚙️ 筆記設定',
+segEmergency: '🛡️ 應變',
+explorePlaceholder: '搜口袋地點，或直接問 AI（例：附近安靜咖啡、雨天備案）',
+askAi: '✨ 問 AI',
+fxTitle: '💱 即時匯率換算',
+fxInputPh: '輸入金額',
+fxClear: '歸零',
+fxOutputLabel: '🇹🇼 約合台幣 (TWD)',
+chkTitle: '✅ 行前打包進度',
+chkPendingOnly: '只看未打包',
+chkReset: '重置打勾',
+welcomeTitle: '隨身旅圖\n零後端 AI 隨行旅遊助理',
+welcomeSub: '不管你是把行程排好排滿的 J 人，還是只訂好機酒的 P 人——先花 30 秒設定旅人 DNA，就能帶著本機行程、順路雷達滑卡與 AI 顧問出發。',
+welcomeDnaKicker: '🧬 STEP 1 · 30 秒認識我',
+welcomeDnaEmpty: '設定同行身分、J/P 節奏、緊湊度與探店風格',
+welcomeDnaStart: '開始設定 ›',
+welcomeDnaEdit: '調整 ›',
+welcomeImport: '📂 匯入 .json',
+welcomeGuide: '🧭 J／P 人生成行程',
+welcomeDemo: '👀 逛示範行程',
+welcomeSavedTitle: '📱 這支手機已儲存的行程',
+welcomeGuideTop: '📖 教學',
+shareBtn: '🔗 分享行程連結（支援翻譯）',
+shareSpotBtn: '分享此店',
+dnaCardTitle: '30 秒旅人 DNA 調音',
+dnaCardSub: '設定同行身分、J/P 節奏、緊湊度與探店風格',
+dnaKicker: 'TRAVELER DNA CONSOLE',
+dnaHeading: '30 秒認識我・旅人調音台',
+dnaPassportKicker: 'LIVE TRAVELER PASSPORT · 即時預覽',
+dnaPassportSub: '偏好與 Places 發查配方',
+dnaSaveBtn: '✓ 儲存我的旅人 DNA',
+dnaSkipBtn: '先略過',
+dnaResetBtn: '↺ 重置預設',
+dnaSavedToast: '✓ 已儲存旅人 DNA！Places 發查配方與本機演算法已同步',
+dnaResetToast: '已重置旅人 DNA',
+dnaQ1: '1. 這趟的身分與同行者',
+dnaQ2a: '2A. 規劃習慣（J / P 風格）',
+dnaQ2b: '2B. 行程緊湊度（獨立維度）',
+dnaQ3: '3. 全球通用興趣（可複選 2–4 項，直接收斂發查類別）',
+dnaQ4a: '4A. 探店風格（決定 Google Places 撈人氣名店或距離潛力股）',
+dnaQ4b: '4B. 三條現場底線（消費 ／ 排隊 ／ 體力）',
+dnaQ5: '5. 地雷避開與飲食禁忌（可複選，沒有可略過）',
+dnaNotePh: '一句話補充（選填，如：喜歡老建築改造、晚上想找安靜看書咖啡館）',
+dnaArchetypePlanJ: '精密策劃型',
+dnaArchetypePlanBal: '骨幹留白型',
+dnaArchetypePlanP: '隨興探索型',
+dnaArchetypePacePacked: '高效率行軍',
+dnaArchetypePaceMod: '順遊平衡',
+dnaArchetypePaceFlex: '彈性機動',
+dnaArchetypePaceSlow: '慢活細品',
+dnaArchetypeDiscPop: '名店派',
+dnaArchetypeDiscBal: '混搭派',
+dnaArchetypeDiscGems: '潛力探店派',
+dnaRecipePop: '經典名店派（POPULARITY）',
+dnaRecipeDist: '探店潛力股（DISTANCE）',
+dnaRecipeBalPop: '均衡混搭（POPULARITY）',
+dnaRecipeBalDist: '均衡順路（DISTANCE）'
+},
+en: {
+appName: 'Travel Compass',
+tabDashboard: 'Home',
+tabItinerary: 'Schedule',
+tabFlights: 'Wallet',
+tabExplore: 'Explore',
+tabTools: 'Tools',
+titleDashboard: 'Travel Compass',
+titleItinerary: 'Itinerary',
+titleFlights: 'Flights & Stays',
+titleExplore: 'Explore',
+titleTools: 'Travel Tools',
+topTrips: '📂 Trips',
+topOverview: 'Overview',
+topDaily: 'Daily View',
+topBackHome: 'Home',
+themePaper: 'Paper',
+themeDark: 'Dark',
+segTheme: 'Sights',
+segPoi: 'Food & Cafe',
+segAi: 'AI Concierge',
+segMoney: '💱 FX & Budget',
+segChecklist: '✅ Packing',
+segLogistics: '⚙️ Notes & AI',
+segEmergency: '🛡️ SOS',
+explorePlaceholder: 'Search saved spots or ask AI (e.g. quiet cafe, rainy plan)',
+askAi: '✨ Ask AI',
+fxTitle: '💱 Live FX Converter',
+fxInputPh: 'Amount',
+fxClear: 'Clear',
+fxOutputLabel: '🇹🇼 Approx. TWD',
+chkTitle: '✅ Packing Progress',
+chkPendingOnly: 'Unpacked Only',
+chkReset: 'Reset',
+welcomeTitle: 'Travel Compass\nLocal-First AI Travel Companion',
+welcomeSub: 'Whether you plan every hour or just booked flights & hotels — tune your 30-sec Traveler DNA and explore offline with smart local ranking & AI.',
+welcomeDnaKicker: '🧬 STEP 1 · 30-SEC TRAVELER DNA',
+welcomeDnaEmpty: 'Set companions, J/P style, trip pace & discovery mode',
+welcomeDnaStart: 'Set Up ›',
+welcomeDnaEdit: 'Edit ›',
+welcomeImport: '📂 Import .json',
+welcomeGuide: '🧭 Generate Trip Guide',
+welcomeDemo: '👀 Try Demo Trip',
+welcomeSavedTitle: '📱 Saved Trips on This Device',
+welcomeGuideTop: '📖 Guide',
+shareBtn: '🔗 Share Trip Link (Auto-Translate)',
+shareSpotBtn: 'Share Spot',
+dnaCardTitle: '30-Sec Traveler DNA & Tuning',
+dnaCardSub: '30-Sec Traveler DNA · Tune pace, J/P style & discovery mode',
+dnaKicker: 'TRAVELER DNA CONSOLE',
+dnaHeading: '30-Sec Traveler DNA',
+dnaPassportKicker: 'LIVE TRAVELER PASSPORT · SYNCED WITH APP',
+dnaPassportSub: 'Preferences & Places recipe',
+dnaSaveBtn: '✓ Save Traveler DNA',
+dnaSkipBtn: 'Skip',
+dnaResetBtn: '↺ Reset Default',
+dnaSavedToast: '✓ Traveler DNA saved & synced!',
+dnaResetToast: 'Traveler DNA reset',
+dnaQ1: '1. Travel Companions & Mode',
+dnaQ2a: '2A. Planning Style (J / P)',
+dnaQ2b: '2B. Trip Pace',
+dnaQ3: '3. Interests (Multi-select)',
+dnaQ4a: '4A. Discovery Style (Places Sort)',
+dnaQ4b: '4B. Daily Thresholds (Budget / Queue / Walk)',
+dnaQ5: '5. Avoids & Dietary Notes',
+dnaNotePh: 'Optional note (e.g. quiet cafe, architecture, no spicy food)...',
+dnaArchetypePlanJ: 'Structured Planner',
+dnaArchetypePlanBal: 'Flexible Backbone',
+dnaArchetypePlanP: 'Spontaneous Explorer',
+dnaArchetypePacePacked: 'Fast-Paced',
+dnaArchetypePaceMod: 'Balanced Flow',
+dnaArchetypePaceFlex: 'Loose & Flexible',
+dnaArchetypePaceSlow: 'Slow & Relaxed',
+dnaArchetypeDiscPop: 'Popular Picks',
+dnaArchetypeDiscBal: 'Balanced Mix',
+dnaArchetypeDiscGems: 'Hidden Gems',
+dnaRecipePop: 'Popular Picks (POPULARITY)',
+dnaRecipeDist: 'Hidden Gems (DISTANCE)',
+dnaRecipeBalPop: 'Balanced Mix (POPULARITY)',
+dnaRecipeBalDist: 'Balanced Route (DISTANCE)'
+}
+};
+function normalizeLangCode(raw) {
+const s = String(raw || '').trim().toLowerCase();
+if (!s) return '';
+if (s.startsWith('en')) return 'en';
+if (s.startsWith('zh')) return 'zh-TW';
+return '';
+}
+function detectInitialLang() {
+try {
+const p = new URLSearchParams(window.location.search).get('lang');
+const fromParam = normalizeLangCode(p);
+if (fromParam) {
+localStorage.setItem(LANG_STORAGE_KEY, fromParam);
+return fromParam;
+}
+} catch (e) {}
+try {
+const saved = normalizeLangCode(localStorage.getItem(LANG_STORAGE_KEY));
+if (saved) return saved;
+} catch (e) {}
+try {
+const nav = normalizeLangCode((navigator.language || navigator.userLanguage || ''));
+if (nav) return nav;
+} catch (e) {}
+return 'zh-TW';
+}
+let activeLang = detectInitialLang();
+function getAppLang() {
+return activeLang;
+}
+function tcT(key, fallback) {
+const pack = DICT[activeLang] || DICT['zh-TW'];
+if (pack && pack[key] !== undefined) return pack[key];
+if (DICT['zh-TW'][key] !== undefined) return DICT['zh-TW'][key];
+return fallback !== undefined ? fallback : key;
+}
+function getAiOutputLangDirective() {
+const meta = LANG_META[activeLang] || LANG_META['zh-TW'];
+if (activeLang === 'zh-TW') return '';
+return `【IMPORTANT OUTPUT LANGUAGE】Respond all user-facing text values strictly in ${meta.aiName} (keep proper local venue names bilingual when helpful, e.g., "Inuyama Castle (犬山城)"). Keep JSON keys strictly unchanged in English.`;
+}
+function applyStaticI18n() {
+document.documentElement.setAttribute('lang', activeLang);
+document.querySelectorAll('[data-i18n]').forEach(el => {
+const key = el.getAttribute('data-i18n');
+if (!key) return;
+const val = tcT(key);
+if (val.includes('\n')) {
+el.innerHTML = val.split('\n').map(line => (global.escapeHtmlInline ? global.escapeHtmlInline(line) : line)).join('<br>');
+} else {
+el.textContent = val;
+}
+});
+document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+const key = el.getAttribute('data-i18n-placeholder');
+if (key) el.setAttribute('placeholder', tcT(key));
+});
+if (global.TAB_TITLES) {
+global.TAB_TITLES.dashboard = tcT('titleDashboard');
+global.TAB_TITLES.itinerary = tcT('titleItinerary');
+global.TAB_TITLES.flights = tcT('titleFlights');
+global.TAB_TITLES.explore = tcT('titleExplore');
+global.TAB_TITLES.tools = tcT('titleTools');
+}
+if (typeof global.applySavedTheme === 'function') global.applySavedTheme();
+if (typeof global.updateExploreTabBadges === 'function') {
+global.updateExploreTabBadges(typeof global.getExploreSearchKeyword === 'function' ? global.getExploreSearchKeyword() : '');
+}
+if (typeof global.renderWelcomeScreenState === 'function') global.renderWelcomeScreenState();
+if (typeof global.updateTopbarContext === 'function' && typeof global.getCoreState === 'function') {
+global.updateTopbarContext(global.getCoreState().currentMainTab || 'dashboard');
+}
+}
+function setAppLang(langCode, showToastMsg = true) {
+const norm = normalizeLangCode(langCode) || 'zh-TW';
+activeLang = norm;
+try { localStorage.setItem(LANG_STORAGE_KEY, norm); } catch (e) {}
+applyStaticI18n();
+if (showToastMsg && typeof global.showNativeToast === 'function') {
+global.showNativeToast(`🌐 ${(LANG_META[norm] && LANG_META[norm].label) || norm}`);
+}
+}
+function cycleAppLang() {
+const idx = SUPPORTED_LANGS.indexOf(activeLang);
+const next = SUPPORTED_LANGS[(idx + 1) % SUPPORTED_LANGS.length];
+setAppLang(next, true);
+}
+global.TCI18n = {
+SUPPORTED_LANGS,
+LANG_META,
+getAppLang,
+setAppLang,
+cycleAppLang,
+tcT,
+applyStaticI18n,
+getAiOutputLangDirective
+};
+global.tcT = tcT;
+global.getAppLang = getAppLang;
+global.setAppLang = setAppLang;
+global.cycleAppLang = cycleAppLang;
+})(window);

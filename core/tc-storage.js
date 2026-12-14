@@ -1,2 +1,280 @@
-/* Travel Compass Packed Module (core/tc-storage.js) */
-(function(p,k){try{var b=atob(p),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k.charCodeAt(i%k.length);(0,eval)(new TextDecoder('utf-8').decode(u));}catch(e){console.error('[PackLoader:core/tc-storage.js]',e);}})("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","NohLOE5SepFqchB4OoV4");
+(function (global) {
+'use strict';
+function escapeHtmlInline(str) {
+return String(str || '')
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#39;');
+}
+function escapeJsQuote(str) {
+return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+function sanitizeSafeUrl(rawUrl, fallback = '') {
+const s = String(rawUrl || '').trim();
+if (!s) return fallback;
+if (/^(?:https?:\/\/|tel:|mailto:)/i.test(s)) {
+return s.replace(/["'<>\s]/g, (c) => encodeURIComponent(c));
+}
+return fallback;
+}
+const TCStorage = (() => {
+const PREFIX = 'LZ1:';
+const BASE = 256;
+const EOS = 256;
+const APP_KEY_RE = /^(?:tc_|trip|adsbdb|live_flight|flight_live)/i;
+function strToUtf8Bytes(str) {
+if (typeof TextEncoder !== 'undefined') {
+return new TextEncoder().encode(str);
+}
+const out = [];
+for (let i = 0; i < str.length; i++) {
+let c = str.charCodeAt(i);
+if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+const c2 = str.charCodeAt(++i);
+c = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+}
+if (c < 0x80) out.push(c);
+else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+else if (c < 0x10000) out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+else out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 0x3F), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+}
+return new Uint8Array(out);
+}
+function utf8BytesToStr(bytes) {
+if (typeof TextDecoder !== 'undefined') {
+return new TextDecoder('utf-8').decode(bytes);
+}
+let out = '';
+for (let i = 0; i < bytes.length;) {
+const b0 = bytes[i++];
+if (b0 < 0x80) { out += String.fromCharCode(b0); }
+else if ((b0 & 0xE0) === 0xC0) { out += String.fromCharCode(((b0 & 0x1F) << 6) | (bytes[i++] & 0x3F)); }
+else if ((b0 & 0xF0) === 0xE0) { out += String.fromCharCode(((b0 & 0x0F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F)); }
+else {
+let cp = ((b0 & 0x07) << 18) | ((bytes[i++] & 0x3F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F);
+cp -= 0x10000;
+out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+}
+}
+return out;
+}
+function compressUTF16(text) {
+const b = strToUtf8Bytes(String(text || ''));
+if (!b.length) return '';
+const dict = new Map();
+let dictSize = 257;
+let codeWidth = 9;
+let bitBuf = 0;
+let bitLen = 0;
+const outChars = [];
+const pushCode = (code) => {
+bitBuf = (bitBuf << codeWidth) | code;
+bitLen += codeWidth;
+while (bitLen >= 15) {
+bitLen -= 15;
+outChars.push(String.fromCharCode(BASE + ((bitBuf >> bitLen) & 0x7FFF)));
+bitBuf &= (1 << bitLen) - 1;
+}
+};
+let w = String.fromCharCode(b[0]);
+for (let i = 1; i < b.length; i++) {
+const k = String.fromCharCode(b[i]);
+const wk = w + k;
+if (dict.has(wk)) {
+w = wk;
+} else {
+pushCode(w.length === 1 ? w.charCodeAt(0) : dict.get(w));
+if (dictSize < 32767) {
+dict.set(wk, dictSize++);
+if (dictSize > (1 << codeWidth) && codeWidth < 15) codeWidth++;
+}
+w = k;
+}
+}
+pushCode(w.length === 1 ? w.charCodeAt(0) : dict.get(w));
+pushCode(EOS);
+if (bitLen > 0) {
+outChars.push(String.fromCharCode(BASE + ((bitBuf << (15 - bitLen)) & 0x7FFF)));
+}
+return outChars.join('');
+}
+function decompressUTF16(encoded) {
+if (!encoded) return '';
+const dict = [];
+for (let i = 0; i < 256; i++) dict.push([i]);
+dict.push([]);
+let dictSize = 257;
+let codeWidth = 9;
+let bitBuf = 0;
+let bitLen = 0;
+let pos = 0;
+const n = encoded.length;
+const readCode = () => {
+while (bitLen < codeWidth) {
+if (pos >= n) return EOS;
+const val = encoded.charCodeAt(pos++) - BASE;
+bitBuf = (bitBuf << 15) | (val & 0x7FFF);
+bitLen += 15;
+}
+bitLen -= codeWidth;
+const code = (bitBuf >> bitLen) & ((1 << codeWidth) - 1);
+bitBuf &= (1 << bitLen) - 1;
+return code;
+};
+const first = readCode();
+if (first === EOS || !dict[first]) return '';
+let w = dict[first];
+const outBytes = w.slice();
+while (true) {
+if (dictSize >= (1 << codeWidth) && codeWidth < 15) codeWidth++;
+const k = readCode();
+if (k === EOS) break;
+let entry;
+if (k < dict.length) {
+entry = dict[k];
+} else if (k === dict.length) {
+entry = w.concat(w[0]);
+} else {
+throw new Error('TCStorage: corrupt LZ stream');
+}
+for (let j = 0; j < entry.length; j++) outBytes.push(entry[j]);
+if (dictSize < 32767) {
+dict.push(w.concat(entry[0]));
+dictSize++;
+}
+w = entry;
+}
+return utf8BytesToStr(new Uint8Array(outBytes));
+}
+function getJson(key, fallback = null) {
+try {
+const raw = localStorage.getItem(key);
+if (raw === null || raw === '') return fallback;
+const jsonStr = raw.startsWith(PREFIX) ? decompressUTF16(raw.slice(PREFIX.length)) : raw;
+return JSON.parse(jsonStr);
+} catch (e) {
+return fallback;
+}
+}
+function setJson(key, obj) {
+const jsonStr = JSON.stringify(obj);
+let toStore = jsonStr;
+if (jsonStr.length >= 480) {
+try {
+const comp = PREFIX + compressUTF16(jsonStr);
+if (comp.length < jsonStr.length) toStore = comp;
+} catch (e) {}
+}
+localStorage.setItem(key, toStore);
+return { rawChars: jsonStr.length, storedChars: toStore.length, compressed: toStore.startsWith(PREFIX) };
+}
+function getAppStorageStats() {
+let appBytes = 0;
+let rawEstBytes = 0;
+let appKeyCount = 0;
+let compressedKeyCount = 0;
+let otherOriginBytes = 0;
+try {
+for (let i = 0; i < localStorage.length; i++) {
+const k = localStorage.key(i);
+const v = localStorage.getItem(k) || '';
+const b = (k.length + v.length) * 2;
+if (APP_KEY_RE.test(k)) {
+appKeyCount++;
+appBytes += b;
+if (v.startsWith(PREFIX)) {
+compressedKeyCount++;
+try {
+rawEstBytes += decompressUTF16(v.slice(PREFIX.length)).length * 2;
+} catch (e) {
+rawEstBytes += b * 2;
+}
+} else {
+rawEstBytes += b;
+}
+} else {
+otherOriginBytes += b;
+}
+}
+} catch (e) {}
+const savedPct = rawEstBytes > appBytes ? Math.round((1 - appBytes / rawEstBytes) * 100) : 0;
+return {
+appKb: Math.max(1, Math.round(appBytes / 1024)),
+rawKb: Math.max(1, Math.round(rawEstBytes / 1024)),
+savedPct,
+appKeyCount,
+compressedKeyCount,
+otherOriginKb: Math.round(otherOriginBytes / 1024)
+};
+}
+function bytesToBase64Url(bytes) {
+let bin = '';
+const chunkSize = 0x8000;
+for (let i = 0; i < bytes.length; i += chunkSize) {
+bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+}
+return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+function base64UrlToBytes(b64url) {
+let b64 = String(b64url || '').replace(/-/g, '+').replace(/_/g, '/');
+while (b64.length % 4) b64 += '=';
+const bin = atob(b64);
+const out = new Uint8Array(bin.length);
+for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+return out;
+}
+async function encodeSharePayload(obj) {
+const jsonStr = JSON.stringify(obj);
+const rawBytes = strToUtf8Bytes(jsonStr);
+if (typeof CompressionStream !== 'undefined') {
+try {
+const cs = new CompressionStream('deflate-raw');
+const writer = cs.writable.getWriter();
+writer.write(rawBytes);
+writer.close();
+const buf = await new Response(cs.readable).arrayBuffer();
+return 'd1.' + bytesToBase64Url(new Uint8Array(buf));
+} catch (e) {}
+}
+return 'u1.' + bytesToBase64Url(rawBytes);
+}
+async function decodeSharePayload(token) {
+const clean = String(token || '').trim();
+if (!clean) throw new Error('分享資料為空');
+if (clean.startsWith('d1.')) {
+if (typeof DecompressionStream === 'undefined') {
+throw new Error('此瀏覽器版本不支援連結解壓縮，請改用 .json 檔案匯入');
+}
+const compBytes = base64UrlToBytes(clean.slice(3));
+const ds = new DecompressionStream('deflate-raw');
+const writer = ds.writable.getWriter();
+writer.write(compBytes);
+writer.close();
+const buf = await new Response(ds.readable).arrayBuffer();
+return JSON.parse(utf8BytesToStr(new Uint8Array(buf)));
+}
+if (clean.startsWith('u1.')) {
+const rawBytes = base64UrlToBytes(clean.slice(3));
+return JSON.parse(utf8BytesToStr(rawBytes));
+}
+throw new Error('無法辨識的分享連結格式');
+}
+return {
+PREFIX,
+APP_KEY_RE,
+compressUTF16,
+decompressUTF16,
+getJson,
+setJson,
+getAppStorageStats,
+encodeSharePayload,
+decodeSharePayload
+};
+})();
+global.TCStorage = TCStorage;
+global.escapeHtmlInline = escapeHtmlInline;
+global.escapeJsQuote = escapeJsQuote;
+global.sanitizeSafeUrl = sanitizeSafeUrl;
+})(window);
