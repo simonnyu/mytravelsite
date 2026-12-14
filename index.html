@@ -3,125 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/jsqr@1.4.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://places.googleapis.com https://api.open-meteo.com https://cdn.jsdelivr.net https://api.adsbdb.com https://airlabs.co https://api.aviationstack.com https://aerodatabox.p.rapidapi.com; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="隨身旅圖">
-<meta name="theme-color" content="#090b0e" id="meta-theme-color">
-<title>環球慢活隨身旅圖</title>
+<meta name="theme-color" content="#0c0d10" id="meta-theme-color">
+<title>隨身旅圖 Travel Compass — 你的本機 AI 旅遊助理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="core/travel-core.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 <script src="core/crypto-vault.js"></script>
 </head>
-<body style="overflow: hidden;">
+<body>
 <input type="file" id="guest-json-input" accept=".json" style="display:none" onchange="handleGuestJsonUpload(event)">
-<div id="lock-screen">
-<div style="font-size: 2rem; margin-bottom: 10px;">🔐</div>
-<div style="font-family: 'Noto Serif TC', serif; font-size: 1.22rem; font-weight: 900; margin-bottom: 4px;">輸入 6 位數通行碼</div>
-<div id="auth-msg" style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 22px; min-height: 20px;">正在載入加密行程...</div>
-<div class="pin-dots" id="pin-dots">
-<div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-<div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+<div id="welcome-screen" aria-label="隨身旅圖歡迎畫面">
+<div class="welcome-wrap">
+<div class="welcome-topbar">
+<span class="welcome-brand-pill">✦ TRAVEL COMPASS</span>
+<div style="display:flex; gap:6px; align-items:center;">
+<button type="button" id="welcome-lang-btn" class="icon-pill-btn" onclick="cycleAppLang()">🌐 繁中</button>
+<a href="guide.html" class="icon-pill-btn" style="text-decoration:none;" data-i18n="welcomeGuideTop">📖 教學</a>
+<button type="button" id="welcome-theme-btn" class="icon-pill-btn" onclick="toggleWelcomeTheme()">☀️ 米色</button>
 </div>
-<div class="keypad">
-<div class="key-btn" onclick="pressKey('1')">1</div><div class="key-btn" onclick="pressKey('2')">2</div><div class="key-btn" onclick="pressKey('3')">3</div>
-<div class="key-btn" onclick="pressKey('4')">4</div><div class="key-btn" onclick="pressKey('5')">5</div><div class="key-btn" onclick="pressKey('6')">6</div>
-<div class="key-btn" onclick="pressKey('7')">7</div><div class="key-btn" onclick="pressKey('8')">8</div><div class="key-btn" onclick="pressKey('9')">9</div>
-<div class="key-btn empty"></div><div class="key-btn" onclick="pressKey('0')">0</div><div class="key-btn del" onclick="pressKey('del')">⌫</div>
 </div>
-<div class="lock-guest-zone">
-<button type="button" class="lock-guest-btn" onclick="triggerGuestJsonUpload()">📂 匯入我的行程 (.json)</button>
-<div id="lock-saved-guest-list" class="lock-saved-list"></div>
-<div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
-<a href="guide.html" target="_blank" rel="noopener" class="lock-template-link" style="text-decoration:none; color:var(--accent); font-weight:800;">📖 新手教學（Excel 轉 JSON）↗</a>
-<button type="button" class="lock-template-link" onclick="downloadTripTemplateJson()">📄 下載 JSON 範本</button>
+<section class="welcome-hero">
+<h1 class="welcome-title" data-i18n="welcomeTitle">隨身旅圖<br>零後端 AI 隨行旅遊助理</h1>
+<p class="welcome-sub" data-i18n="welcomeSub">不管你是把行程排好排滿的 J 人，還是只訂好機酒的 P 人——先花 30 秒設定旅人 DNA，就能帶著本機行程、順路雷達滑卡與 AI 顧問出發。</p>
+<button type="button" id="welcome-dna-card" class="welcome-dna-status" onclick="openTasteOnboardingSheet()">
+<div style="min-width:0; flex:1;">
+<div class="welcome-dna-k" data-i18n="welcomeDnaKicker">🧬 STEP 1 · 30 秒認識我</div>
+<div id="welcome-dna-text" class="welcome-dna-v">設定同行身分、J/P 節奏、緊湊度與探店風格</div>
 </div>
+<span id="welcome-dna-badge" class="welcome-dna-cta">開始設定 ›</span>
+</button>
+<div class="welcome-actions">
+<div class="welcome-btn-row">
+<button type="button" class="welcome-btn primary" onclick="triggerGuestJsonUpload()" data-i18n="welcomeImport">📂 匯入 .json</button>
+<button type="button" class="welcome-btn primary" onclick="openShareTripSheet('receive')">📷 掃碼／貼短碼</button>
+</div>
+<div class="welcome-btn-row">
+<a href="guide.html" class="welcome-btn accent" data-i18n="welcomeGuide">🧭 J／P 人生成行程</a>
+<button type="button" class="welcome-btn" onclick="loadSampleDemoTrip()" data-i18n="welcomeDemo">👀 逛示範行程</button>
+</div>
+</div>
+</section>
+<section id="welcome-saved-section" class="welcome-saved-box" style="display:none;">
+<div class="panel-head" style="margin-bottom:8px;">
+<span class="panel-title" data-i18n="welcomeSavedTitle">📱 這支手機已儲存的行程</span>
+<span id="welcome-saved-count" class="panel-link" style="cursor:default;">0 趟</span>
+</div>
+<div id="welcome-saved-list"></div>
+</section>
+<section class="welcome-privacy-card">
+🔒 <strong>隱私與資料承諾</strong>：你的所有行程、收藏、旅人畫像與 API Key（支援 LZ 無損壓縮）<strong>100% 僅留在這支手機的瀏覽器本機</strong>，不經過任何中繼伺服器。本工具採 <strong>實店資料 × 本機演算法 × AI 策展</strong> 混合運作，出發前建議點選地圖確認最新營業狀態。
+</section>
 </div>
 </div>
 <div class="app-shell">
-<header class="app-topbar" id="app-topbar">
+<header class="app-topbar is-home" id="app-topbar">
 <div class="topbar-left">
-<span id="meta-sub" class="topbar-kicker">TRAVEL COMPASS</span>
-<span id="topbar-title" class="topbar-heading">旅程看板</span>
+<span class="topbar-kicker" id="meta-sub">TRAVEL COMPASS</span>
+<div class="topbar-heading" id="topbar-title">隨身旅圖</div>
 </div>
 <div class="topbar-actions">
-<button id="theme-toggle-btn" class="icon-pill-btn" onclick="toggleTheme()">☀️ 米色</button>
-<button id="topbar-action-btn" class="icon-pill-btn" onclick="handleTopAction()">🔒 鎖定</button>
+<button type="button" class="icon-pill-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="切換深淺主題">☀️ 米色</button>
+<button type="button" class="icon-pill-btn" id="topbar-action-btn" onclick="handleTopAction()">📂 行程</button>
 </div>
 </header>
 <main class="app-canvas" id="app-canvas">
-<div id="dashboard" class="view active"></div>
-<div id="itinerary" class="view"></div>
-<div id="flights" class="view"></div>
-<div id="explore" class="view">
+<section id="dashboard" class="view active"></section>
+<section id="itinerary" class="view"></section>
+<section id="flights" class="view"></section>
+<section id="explore" class="view">
 <div class="sticky-subbar-wrap explore-sticky-wrap">
 <div class="explore-cmd-bar">
 <span class="explore-cmd-icon" aria-hidden="true">🔍</span>
-<input type="search" id="explore-search-input" class="explore-cmd-input"
-placeholder="搜口袋，或直接問 AI（如：下雨待一下午的咖啡）"
-oninput="onExploreQueryInput()"
-onkeydown="handleExploreQueryKeydown(event)">
-<button type="button" id="explore-clear-btn" class="explore-cmd-clear" onclick="clearExploreQuery()" style="display:none;" aria-label="清除搜尋">✕</button>
-<button type="button" id="explore-ai-btn" class="explore-ai-trigger" onclick="triggerExploreAiSearch(false)">✨ 問 AI</button>
+<input type="text" id="explore-search-input" class="explore-cmd-input" placeholder="搜口袋地點，或直接問 AI（例：附近安靜咖啡、雨天備案）" data-i18n-placeholder="explorePlaceholder" oninput="onExploreQueryInput()" onkeydown="handleExploreQueryKeydown(event)">
+<button type="button" id="explore-clear-btn" class="explore-cmd-clear" style="display:none;" onclick="clearExploreQuery()" aria-label="清除搜尋">✕</button>
+<button type="button" class="explore-ai-trigger" onclick="triggerExploreAiSearch(false)" data-i18n="askAi">✨ 問 AI</button>
 </div>
 <div class="segmented-bar">
-<button class="seg-btn active" id="seg-theme" onclick="switchSubPane('explore', 'theme')">絕景</button>
-<button class="seg-btn" id="seg-poi" onclick="switchSubPane('explore', 'poi')">美食</button>
-<button class="seg-btn" id="seg-explore-ai" onclick="switchSubPane('explore', 'explore-ai')">隨行 AI</button>
+<button type="button" id="seg-theme" class="seg-btn active" onclick="switchSubPane('explore','theme')">絕景</button>
+<button type="button" id="seg-poi" class="seg-btn" onclick="switchSubPane('explore','poi')">美食</button>
+<button type="button" id="seg-explore-ai" class="seg-btn" onclick="switchSubPane('explore','explore-ai')">隨行 AI</button>
 </div>
 </div>
 <div id="theme" class="sub-pane active">
-<div class="filter-row" id="theme-area-filters"></div>
+<div id="theme-area-filters" class="filter-row"></div>
 <div id="theme-list"></div>
 </div>
 <div id="poi" class="sub-pane">
-<div class="filter-row" id="poi-cat-filters"></div>
-<div class="filter-row" id="poi-area-filters"></div>
+<div id="poi-cat-filters" class="filter-row"></div>
+<div id="poi-area-filters" class="filter-row"></div>
 <div id="poi-list"></div>
 </div>
 <div id="explore-ai" class="sub-pane">
-<div class="filter-row" id="explore-ai-area-filters"></div>
+<div id="explore-ai-area-filters" class="filter-row"></div>
 <div id="explore-ai-stage"></div>
 </div>
-</div>
-<div id="tools" class="view">
+</section>
+<section id="tools" class="view">
 <div class="sticky-subbar-wrap">
 <div class="segmented-bar">
-<button class="seg-btn active" id="seg-money" onclick="switchSubPane('tools', 'money')">💱 匯率</button>
-<button class="seg-btn" id="seg-checklist" onclick="switchSubPane('tools', 'checklist')">✅ 行李</button>
-<button class="seg-btn" id="seg-logistics" onclick="switchSubPane('tools', 'logistics')">☀️ 筆記</button>
-<button class="seg-btn" id="seg-emergency" onclick="switchSubPane('tools', 'emergency')">🛡️ 應變</button>
+<button type="button" id="seg-money" class="seg-btn active" onclick="switchSubPane('tools','money')" data-i18n="segMoney">💱 匯率預算</button>
+<button type="button" id="seg-checklist" class="seg-btn" onclick="switchSubPane('tools','checklist')" data-i18n="segChecklist">✅ 行李</button>
+<button type="button" id="seg-logistics" class="seg-btn" onclick="switchSubPane('tools','logistics')" data-i18n="segLogistics">⚙️ 筆記設定</button>
+<button type="button" id="seg-emergency" class="seg-btn" onclick="switchSubPane('tools','emergency')" data-i18n="segEmergency">🛡️ 應變</button>
 </div>
 </div>
 <div id="money" class="sub-pane active">
 <div class="fx-card">
 <div class="fx-card-head">
-<span class="panel-title">💱 即時匯率換算</span>
-<span id="rate-status" class="fx-rate-pill tabular-nums">連線中...</span>
+<span class="panel-title" data-i18n="fxTitle">💱 即時匯率換算</span>
+<span id="rate-status" class="fx-rate-pill tabular-nums">更新中...</span>
 </div>
 <div class="fx-well">
-<select id="currency-selector" class="fx-cur-select">
+<select id="currency-selector" class="fx-cur-select" aria-label="選擇幣別">
 <option value="jpy">🇯🇵 JPY</option>
-<option value="thb">🇹🇭 THB</option>
+<option value="usd">🇺🇸 USD</option>
 <option value="eur">🇪🇺 EUR</option>
 <option value="gbp">🇬🇧 GBP</option>
-<option value="usd">🇺🇸 USD</option>
-<option value="isk">🇮🇸 ISK</option>
-<option value="idr">🇮🇩 IDR</option>
-<option value="myr">🇲🇾 MYR</option>
+<option value="thb">🇹🇭 THB</option>
 <option value="sgd">🇸🇬 SGD</option>
+<option value="myr">🇲🇾 MYR</option>
+<option value="idr">🇮🇩 IDR</option>
+<option value="isk">🇮🇸 ISK</option>
 </select>
-<input type="number" inputmode="decimal" id="foreign-amount" class="fx-num-input tabular-nums" placeholder="0">
+<input type="number" id="foreign-amount" class="fx-num-input tabular-nums" inputmode="decimal" placeholder="輸入金額" data-i18n-placeholder="fxInputPh">
 </div>
 <div class="quick-add-grid">
-<button type="button" class="step-btn tabular-nums" onclick="addAmount(100)">+100</button>
-<button type="button" class="step-btn tabular-nums" onclick="addAmount(500)">+500</button>
-<button type="button" class="step-btn tabular-nums" onclick="addAmount(1000)">+1K</button>
-<button type="button" class="step-btn tabular-nums" onclick="addAmount(5000)">+5K</button>
-<button type="button" class="step-btn clear" onclick="clearAmount()">歸零</button>
+<button type="button" class="step-btn" onclick="addAmount(100)">+100</button>
+<button type="button" class="step-btn" onclick="addAmount(500)">+500</button>
+<button type="button" class="step-btn" onclick="addAmount(1000)">+1K</button>
+<button type="button" class="step-btn" onclick="addAmount(5000)">+5K</button>
+<button type="button" class="step-btn clear" onclick="clearAmount()" data-i18n="fxClear">歸零</button>
 </div>
 <div class="fx-output-well">
-<span class="fx-twd-badge">🇹🇼 約合台幣 TWD</span>
+<span class="fx-twd-badge" data-i18n="fxOutputLabel">🇹🇼 約合台幣 (TWD)</span>
 <span class="fx-amount tabular-nums">NT$ <span id="twd-result">0</span></span>
 </div>
 </div>
@@ -129,256 +148,150 @@ onkeydown="handleExploreQueryKeydown(event)">
 </div>
 <div id="checklist" class="sub-pane">
 <div class="panel-card">
-<div class="panel-head" style="margin-bottom: 8px;">
-<span class="panel-title">✅ 行前打包進度</span>
-<span id="chk-label" class="tabular-nums" style="font-size: 0.84rem; font-weight: 900; color: var(--accent);">0%</span>
+<div class="panel-head" style="margin-bottom:6px;">
+<span class="panel-title" data-i18n="chkTitle">✅ 行前打包進度</span>
+<span id="chk-label" class="mini-pill accent tabular-nums">0/0 (0%)</span>
 </div>
 <div class="progress-track">
-<div class="progress-bar-fill" id="chk-fill"></div>
+<div id="chk-fill" class="progress-bar-fill"></div>
 </div>
 <div class="chk-toolbar">
-<button type="button" id="chk-pending-btn" class="chk-filter-btn" onclick="toggleChecklistPendingOnly()">只看未打勾</button>
-<button type="button" class="chk-filter-btn" onclick="resetAllChecklist()">全部重設</button>
+<button type="button" id="chk-pending-btn" class="chk-filter-btn" onclick="toggleChecklistPendingOnly()" data-i18n="chkPendingOnly">只看未打包</button>
+<button type="button" class="chk-filter-btn" style="color:var(--danger);" onclick="resetAllChecklist()" data-i18n="chkReset">重置打勾</button>
 </div>
 </div>
 <div id="chk-list"></div>
 </div>
 <div id="logistics" class="sub-pane"></div>
 <div id="emergency" class="sub-pane"></div>
-</div>
+</section>
 </main>
-<nav class="bottom-dock" id="bottom-dock">
-<button class="b-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
-<div class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
-<span class="b-tab-label">看板</span>
+<nav class="bottom-dock" aria-label="主導覽列">
+<button type="button" class="b-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
+<span class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+<span class="b-tab-label" data-i18n="tabDashboard">看板</span>
 </button>
-<button class="b-tab" data-tab="itinerary" onclick="switchTab('itinerary')">
-<div class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-<span class="b-tab-label">行程</span>
+<button type="button" class="b-tab" data-tab="itinerary" onclick="switchTab('itinerary')">
+<span class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+<span class="b-tab-label" data-i18n="tabItinerary">行程</span>
 </button>
-<button class="b-tab" data-tab="explore" onclick="switchTab('explore')">
-<div class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-<span class="b-tab-label">探索</span>
+<button type="button" class="b-tab" data-tab="flights" onclick="switchTab('flights')">
+<span class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>
+<span class="b-tab-label" data-i18n="tabFlights">票宿</span>
 </button>
-<button class="b-tab" data-tab="flights" onclick="switchTab('flights')">
-<div class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
-<span class="b-tab-label">票宿</span>
+<button type="button" class="b-tab" data-tab="explore" onclick="switchTab('explore')">
+<span class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span>
+<span class="b-tab-label" data-i18n="tabExplore">探索</span>
 </button>
-<button class="b-tab" data-tab="tools" onclick="switchTab('tools')">
-<div class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
-<span class="b-tab-label">工具</span>
+<button type="button" class="b-tab" data-tab="tools" onclick="switchTab('tools')">
+<span class="b-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+<span class="b-tab-label" data-i18n="tabTools">工具</span>
 </button>
 </nav>
 </div>
 <div id="ios-toast" class="ios-toast" role="status" aria-live="polite"></div>
 <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeNativeSheet()"></div>
 <div id="native-sheet" class="native-sheet" role="dialog" aria-modal="true">
-<div class="sheet-grabber-zone" id="sheet-grabber-zone"><div class="sheet-grabber"></div></div>
-<div class="sheet-scroll-body" id="native-sheet-body"></div>
+<div id="sheet-grabber-zone" class="sheet-grabber-zone"><div class="sheet-grabber"></div></div>
+<div id="native-sheet-body" class="sheet-scroll-body"></div>
 </div>
 <script>window.APP_MODE = 'production';</script>
-<script src="core/travel-core.js"></script>
-<script>const MAX_ATTEMPTS = 5;
-const LOCK_MINUTES = 3;
-let currentPin = '';
-let isLockedOut = false;
-let lockTimer = null;
-let activeEncryptedSrc = 'secure_data.js';
-let encryptedSourceReady = false;
-function resolveEncryptedSrcParam() {
-try {
-const p = new URLSearchParams(window.location.search).get('src');
-if (p && /^[a-zA-Z0-9_/-]+\.js$/.test(p) && !p.includes('..') && !p.startsWith('/')) {
-return p;
+<script src="core/tc-storage.js"></script>
+<script src="core/tc-i18n.js"></script>
+<script src="core/tc-views.js"></script>
+<script src="core/tc-sheet.js"></script>
+<script src="core/tc-ai-engine.js"></script>
+<script src="core/tc-radar-dna.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="core/tc-qr.js"></script>
+<script src="core/tc-companion.js"></script>
+<script src="core/tc-share-translate.js"></script>
+<script>function escapeWelcomeText(s) {
+return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-} catch (e) {}
-return 'secure_data.js';
-}
-function loadEncryptedScript() {
-activeEncryptedSrc = resolveEncryptedSrcParam();
-const msg = document.getElementById('auth-msg');
-const script = document.createElement('script');
-script.src = activeEncryptedSrc + '?t=' + Date.now();
-script.onload = () => {
-encryptedSourceReady = (typeof encryptedTripData !== 'undefined' && Boolean(encryptedTripData));
-if (msg && !isLockedOut) {
-msg.style.color = 'var(--text-secondary)';
-msg.innerText = encryptedSourceReady
-? `行程資料已加密保護 (${activeEncryptedSrc})`
-: `加密檔案內容為空 (${activeEncryptedSrc})`;
-}
-};
-script.onerror = () => {
-encryptedSourceReady = false;
-if (msg && !isLockedOut) {
-msg.style.color = 'var(--text-muted)';
-msg.innerText = `未找到 ${activeEncryptedSrc}，可直接匯入您的 JSON 行程`;
-}
-};
-document.head.appendChild(script);
-}
-function renderLockScreenGuestTrips() {
-const box = document.getElementById('lock-saved-guest-list');
-if (!box || typeof TripVault === 'undefined') return;
-const trips = TripVault.listLocalTrips();
-if (!trips.length) {
-box.innerHTML = '';
-return;
-}
-box.innerHTML = trips.slice(0, 3).map(t => `
-<button type="button" class="lock-saved-btn" onclick="switchToGuestTrip('${String(t.id).replace(/'/g, "\\'")}')">
-<span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📱 ${t.title}</span>
-<span style="font-size:0.66rem; color:var(--accent); flex-shrink:0;">開啟 ›</span>
-</button>
-`).join('');
-}
-window.renderLockScreenGuestTrips = renderLockScreenGuestTrips;
-function lockApp() {
-currentPin = '';
-updateDots();
-const msg = document.getElementById('auth-msg');
-if (msg) {
-msg.style.color = 'var(--text-secondary)';
-msg.innerText = `已重新鎖定 (${activeEncryptedSrc})`;
-}
-renderLockScreenGuestTrips();
-document.body.style.overflow = 'hidden';
-const lockEl = document.getElementById('lock-screen');
-if (lockEl) lockEl.style.display = 'flex';
-}
-window.lockApp = lockApp;
-function checkLockStatus() {
-const lockUntil = localStorage.getItem('trip_lockout_time');
-if (lockUntil && Date.now() < parseInt(lockUntil, 10)) {
-startLockdown(parseInt(lockUntil, 10));
-} else if (lockUntil) {
-localStorage.removeItem('trip_lockout_time');
-localStorage.removeItem('trip_failed_attempts');
+function syncWelcomeThemeBtn() {
+const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+const btn = document.getElementById('welcome-theme-btn');
+if (btn) btn.innerText = cur === 'dark'
+? `☀️ ${typeof tcT === 'function' ? tcT('themePaper') : '米色'}`
+: `🌙 ${typeof tcT === 'function' ? tcT('themeDark') : '暗黑'}`;
+const lBtn = document.getElementById('welcome-lang-btn');
+if (lBtn && window.TCI18n) {
+const lm = window.TCI18n.LANG_META[window.TCI18n.getAppLang()];
+lBtn.innerText = `🌐 ${(lm && lm.short) || '繁中'}`;
 }
 }
-function startLockdown(endTime) {
-isLockedOut = true;
-currentPin = '';
-updateDots();
-const msg = document.getElementById('auth-msg');
-if (msg) msg.style.color = 'var(--danger)';
-lockTimer = setInterval(() => {
-const remaining = Math.ceil((endTime - Date.now()) / 1000);
-if (remaining <= 0) {
-clearInterval(lockTimer);
-isLockedOut = false;
-localStorage.removeItem('trip_lockout_time');
-localStorage.removeItem('trip_failed_attempts');
-if (msg) {
-msg.style.color = 'var(--text-secondary)';
-msg.innerText = '系統已解鎖，請輸入通行碼';
+function toggleWelcomeTheme() {
+if (typeof window.toggleTheme === 'function') window.toggleTheme();
+syncWelcomeThemeBtn();
 }
-} else if (msg) {
-const m = Math.floor(remaining / 60);
-const s = remaining % 60;
-msg.innerText = `錯誤次數過多，請等待 ${m}分 ${s}秒`;
-}
-}, 1000);
-}
-function pressKey(val) {
-if (isLockedOut) {
-triggerShake();
-return;
-}
-if (navigator.vibrate) navigator.vibrate(25);
-const msg = document.getElementById('auth-msg');
-if (msg) {
-msg.style.color = 'var(--text-secondary)';
-msg.innerText = '行程資料已加密保護';
-}
-if (val === 'del') {
-currentPin = currentPin.slice(0, -1);
-} else if (currentPin.length < 6) {
-currentPin += val;
-}
-updateDots();
-if (currentPin.length === 6) setTimeout(verifyPin, 90);
-}
-document.addEventListener('keydown', (e) => {
-const lockEl = document.getElementById('lock-screen');
-if (!lockEl || lockEl.style.display === 'none') return;
-if (e.key >= '0' && e.key <= '9') pressKey(e.key);
-else if (e.key === 'Backspace') pressKey('del');
-});
-function updateDots() {
-const dots = document.querySelectorAll('.pin-dot');
-dots.forEach((dot, i) => {
-dot.classList.remove('filled', 'error');
-if (i < currentPin.length) dot.classList.add('filled');
-});
-}
-function triggerShake() {
-const dotsBox = document.getElementById('pin-dots');
-document.querySelectorAll('.pin-dot').forEach(d => d.classList.add('error'));
-if (dotsBox) {
-dotsBox.classList.remove('shake');
-void dotsBox.offsetWidth;
-dotsBox.classList.add('shake');
-}
-}
-function verifyPin() {
-const msg = document.getElementById('auth-msg');
-if (typeof encryptedTripData === 'undefined' || !encryptedTripData) {
-triggerShake();
-currentPin = '';
-updateDots();
-if (msg) {
-msg.style.color = 'var(--danger)';
-msg.innerText = `找不到 ${activeEncryptedSrc}，請確認檔案已發佈`;
-}
-return;
-}
-let failedAttempts = parseInt(localStorage.getItem('trip_failed_attempts') || '0', 10);
-try {
-const decryptedObj = TripVault.decryptAny(encryptedTripData, currentPin);
-window.setCoreGlobalData(decryptedObj);
-localStorage.removeItem('trip_failed_attempts');
-document.getElementById('lock-screen').style.display = 'none';
-document.body.style.overflow = '';
-window.bootSystem({
-mode: 'encrypted',
-id: '',
-label: '加密主行程',
-srcFile: activeEncryptedSrc
-});
-} catch (e) {
-triggerShake();
-failedAttempts++;
-localStorage.setItem('trip_failed_attempts', failedAttempts);
-if (failedAttempts >= MAX_ATTEMPTS) {
-const unlockTime = Date.now() + (LOCK_MINUTES * 60 * 1000);
-localStorage.setItem('trip_lockout_time', unlockTime);
-startLockdown(unlockTime);
+function renderWelcomeScreenState() {
+syncWelcomeThemeBtn();
+if (typeof window.getUserTasteProfile === 'function' && typeof window.derivePlacesSearchRecipe === 'function') {
+const prof = window.getUserTasteProfile();
+const txtEl = document.getElementById('welcome-dna-text');
+const badgeEl = document.getElementById('welcome-dna-badge');
+if (prof && prof.onboarded) {
+const recipe = window.derivePlacesSearchRecipe(prof, '全部', { mode: 'walk' });
+if (txtEl) txtEl.innerText = `已建立畫像 · ${recipe.discoveryLabel} · 半徑 ${Math.round(recipe.radius)}m`;
+if (badgeEl) badgeEl.innerText = '調整 ›';
 } else {
-currentPin = '';
-updateDots();
-if (msg) {
-msg.style.color = 'var(--danger)';
-msg.innerText = `密碼錯誤，剩餘 ${MAX_ATTEMPTS - failedAttempts} 次機會`;
+if (txtEl) txtEl.innerText = '設定同行身分、J/P 節奏、緊湊度與探店風格';
+if (badgeEl) badgeEl.innerText = '開始設定 ›';
 }
 }
+const sec = document.getElementById('welcome-saved-section');
+const listEl = document.getElementById('welcome-saved-list');
+const cntEl = document.getElementById('welcome-saved-count');
+if (!sec || !listEl || typeof TripVault === 'undefined') return;
+const trips = TripVault.listLocalTrips() || [];
+if (!trips.length) {
+sec.style.display = 'none';
+listEl.innerHTML = '';
+return;
 }
+sec.style.display = 'block';
+if (cntEl) cntEl.innerText = `${trips.length} 趟`;
+listEl.innerHTML = trips.slice(0, 6).map(t => {
+const safeId = String(t.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+const dStr = new Date(t.updatedAt || Date.now()).toLocaleDateString('zh-TW');
+return `
+<div class="trip-ws-card" onclick="switchToGuestTrip('${safeId}')">
+<div style="min-width:0; flex:1;">
+<div class="trip-ws-title">📱 ${escapeWelcomeText(t.title)}</div>
+<div class="trip-ws-meta tabular-nums">${t.daysCount || 0} 天 · ${escapeWelcomeText(t.fileName || '')} · 更新於 ${dStr}</div>
+</div>
+<span class="mini-pill accent" style="flex-shrink:0;">開啟 ›</span>
+</div>`;
+}).join('');
 }
+window.renderWelcomeScreenState = renderWelcomeScreenState;
+function showWelcomeScreen() {
+renderWelcomeScreenState();
+document.body.style.overflow = 'hidden';
+const el = document.getElementById('welcome-screen');
+if (el) el.style.display = 'flex';
+}
+window.showWelcomeScreen = showWelcomeScreen;
+window.lockApp = showWelcomeScreen;
 window.updateTopbarContext = function (tabId) {
 const st = window.getCoreState ? window.getCoreState() : {};
 const heading = document.getElementById('topbar-title');
 const actionBtn = document.getElementById('topbar-action-btn');
 if (heading) {
-heading.innerText = (window.TAB_TITLES && window.TAB_TITLES[tabId]) || '隨身旅圖';
+heading.innerText = tabId === 'dashboard'
+? ((st.globalData && st.globalData.trip_meta && st.globalData.trip_meta.title) || '隨身旅圖')
+: ((window.TAB_TITLES && window.TAB_TITLES[tabId]) || '隨身旅圖');
 }
 if (!actionBtn) return;
-const isGuest = st.currentTripSourceMeta && st.currentTripSourceMeta.mode === 'guest';
 if (tabId === 'itinerary') {
-actionBtn.innerText = st.itineraryOverviewMode ? '單日分頁' : '全天總覽';
+actionBtn.innerText = st.itineraryOverviewMode
+? (typeof tcT === 'function' ? tcT('topDaily') : '單日分頁')
+: (typeof tcT === 'function' ? tcT('topOverview') : '全天總覽');
 } else if (tabId === 'dashboard') {
-actionBtn.innerText = isGuest ? '📂 行程' : '🔒 鎖定';
+actionBtn.innerText = typeof tcT === 'function' ? tcT('topTrips') : '📂 行程';
 } else {
-actionBtn.innerText = '回看板';
+actionBtn.innerText = typeof tcT === 'function' ? tcT('topBackHome') : '回看板';
 }
 };
 window.handleTopAction = function () {
@@ -388,22 +301,35 @@ window.toggleItineraryOverviewMode();
 window.updateTopbarContext('itinerary');
 window.scrollAppToTop();
 } else if (st.currentMainTab === 'dashboard') {
-if (st.currentTripSourceMeta && st.currentTripSourceMeta.mode === 'guest') {
 window.openTripWorkspaceSheet();
-} else {
-lockApp();
-}
 } else {
 window.switchTab('dashboard');
 }
 };
-checkLockStatus();
-loadEncryptedScript();
-renderLockScreenGuestTrips();
-(function autoOpenGuestFromUrl() {
-const guestId = new URLSearchParams(window.location.search).get('guest');
-if (guestId && typeof TripVault !== 'undefined' && TripVault.getLocalTrip(guestId) && typeof window.switchToGuestTrip === 'function') {
-window.switchToGuestTrip(guestId);
+(async function bootLocalFirstEntry() {
+if (window.TCI18n && typeof window.TCI18n.applyStaticI18n === 'function') {
+window.TCI18n.applyStaticI18n();
+}
+const params = new URLSearchParams(window.location.search);
+const forceWelcome = params.get('welcome') === '1';
+let openedExisting = false;
+if (!forceWelcome && typeof TripVault !== 'undefined' && TripVault.listLocalTrips) {
+const trips = TripVault.listLocalTrips() || [];
+if (trips.length > 0) {
+const activeId = (typeof TripVault.getActiveGuestTripId === 'function' ? TripVault.getActiveGuestTripId() : '') || '';
+const target = trips.find(t => t.id === activeId) || trips[0];
+const fullEntry = TripVault.getLocalTrip(target.id);
+if (fullEntry && fullEntry.data && typeof window.activateGuestTripEntry === 'function') {
+window.activateGuestTripEntry(fullEntry);
+openedExisting = true;
+}
+}
+}
+if (!openedExisting) {
+showWelcomeScreen();
+}
+if (typeof window.checkIncomingShareUrl === 'function') {
+await window.checkIncomingShareUrl();
 }
 })();</script>
 <script>if ('WebSocket' in window) {
