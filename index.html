@@ -147,9 +147,13 @@
 </div>
 <div class="fx-output-well">
 <span class="fx-twd-badge" data-i18n="fxOutputLabel">🇹🇼 約合台幣 (TWD)</span>
+<div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
 <span class="fx-amount tabular-nums">NT$ <span id="twd-result">0</span></span>
+<button type="button" class="mode-switch-btn" style="padding:5px 9px;" onclick="prefillExpenseFromFx()">＋ 記帳</button>
 </div>
 </div>
+</div>
+<div id="expense-ledger"></div>
 <div id="budget-render"></div>
 </div>
 <div id="checklist" class="sub-pane">
@@ -207,10 +211,10 @@
 <script>window.APP_MODE = 'production';</script>
 <script src="core/tc-storage.js?v=18"></script>
 <script src="core/tc-i18n.js?v=19"></script>
-<script src="core/tc-views.js?v=25"></script>
+<script src="core/tc-views.js?v=26"></script>
 <script src="core/tc-sheet.js?v=32"></script>
 <script src="core/tc-ai-engine.js?v=27"></script>
-<script src="core/tc-radar-dna.js?v=38"></script>
+<script src="core/tc-radar-dna.js?v=39"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script src="core/tc-qr.js?v=21"></script>
 <script src="core/tc-companion.js?v=19"></script>
