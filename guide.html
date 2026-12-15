@@ -572,7 +572,7 @@ letter-spacing: -0.02em;
 <p class="muted" id="g-j-intro">無論你的行程目前在 <strong>Excel、Google 試算表、Notion 或備忘錄</strong>，直接把原稿貼在下方指令最後面送給 ChatGPT／Gemini 即可一鍵轉成標準 JSON：</p>
 <div id="j-carried-note" class="callout" style="display:none; margin-bottom:10px; font-size:0.78rem;"></div>
 <div class="field-grid">
-<div class="field">
+<div class="field full">
 <label for="j-cur" id="lbl-j-cur">目的地主要幣別</label>
 <select id="j-cur" onchange="syncGuideCurrency('j')">
 <option value="jpy">🇯🇵 JPY (jpy)</option>
@@ -585,14 +585,17 @@ letter-spacing: -0.02em;
 <option value="twd">🇹🇼 TWD (twd)</option>
 </select>
 </div>
-<div class="field">
-<label for="j-extra" id="lbl-j-extra">補充要求（選填）</label>
-<input type="text" id="j-extra" placeholder="例：保留拍攝建議與公休日，並補齊每日雨備" oninput="refreshPromptPreview()">
-</div>
 </div>
 <div class="btn-row" style="margin-bottom:12px;">
 <button type="button" class="btn" id="g-dl-csv-btn" onclick="downloadExcelCsvTemplate()">📊 下載 Excel 空白範本 (.csv)</button>
 <button type="button" class="btn" id="g-dl-json-btn" onclick="downloadSampleJson()">📄 下載完成品 JSON 範例</button>
+</div>
+</div>
+<div class="q-block" style="margin-top:4px; margin-bottom:14px;">
+<div class="q-label" id="lbl-trip-extra">🎯 這趟特別條件／會員偏好（選填・只在這一趟生效，不改「30 秒認識我」）</div>
+<div class="chip-wrap" id="trip-extra-chips" style="margin-bottom:8px;"></div>
+<div class="field full">
+<textarea id="trip-extra-rules" rows="2" placeholder="點上方標籤快速帶入，或手寫這趟才有的調整（例：長距離不便處改叫 Uber／包車、星盟／萬豪會員優先、Day 2 想吃燒肉、保留拍攝與雨備...）" oninput="refreshPromptPreview()"></textarea>
 </div>
 </div>
 <div class="q-label" id="g-prompt-label">📋 即時組裝好的專屬 Prompt（已嵌入你的 30 秒旅人 DNA）：</div>
@@ -676,7 +679,7 @@ lblPHotels: '下榻飯店與住宿晚數（以飯店為圓心排順路動線）'
 lblPMust: '0–3 個一定要去或想吃的口袋點（選填，可留空）',
 jIntro: '無論你的行程目前在 <strong>Excel、Google 試算表、Notion 或備忘錄</strong>，直接把原稿貼在下方指令最後面送給 ChatGPT／Gemini 即可一鍵轉成標準 JSON：',
 lblJCur: '目的地主要幣別',
-lblJExtra: '補充要求（選填）',
+lblTripExtra: '🎯 這趟特別條件／會員偏好（選填・只在這一趟生效，不改「30 秒認識我」）',
 dlCsv: '📊 下載 Excel 空白範本 (.csv)',
 dlJson: '📄 下載完成品 JSON 範例',
 promptLabel: '📋 即時組裝好的專屬 Prompt（已嵌入你的 30 秒旅人 DNA）：',
@@ -742,7 +745,7 @@ lblPHotels: 'Hotels & Nights (Anchor Route Around Stay)',
 lblPMust: '0–3 Must-Visit / Must-Eat Spots (Optional)',
 jIntro: 'Whether your draft is in <strong>Excel, Google Sheets, Notion, or notes</strong>, paste it at the bottom of the prompt below and send to ChatGPT or Gemini to convert into valid JSON:',
 lblJCur: 'Destination Primary Currency',
-lblJExtra: 'Extra Instructions (Optional)',
+lblTripExtra: '🎯 This-Trip Conditions & Loyalty Overrides (Optional · Does not alter Step 1 DNA)',
 dlCsv: '📊 Download Blank CSV Template',
 dlJson: '📄 Download Sample Trip JSON',
 promptLabel: '📋 Live Custom Prompt (Includes Your 30s Traveler DNA):',
@@ -899,6 +902,89 @@ const GUIDE_SAMPLE_DEFAULTS = {
 'p-flights': 'Arrive BKK 09:00; Depart 17:30',
 'p-hotels': 'Day 1-2 Thong Lo design hotel; Day 3-4 Chao Phraya riverside hotel'
 };
+const TRIP_EXTRA_PRESETS = [
+{
+id: 'transit_flex',
+label: '🚗 長距離可包車／叫車',
+labelEn: '🚗 Rideshare / Charter When Far',
+text: '• 交通彈性：市區以大眾交通為主，但遇長距離或轉乘不便處，改建議搭計程車、Uber 或包車。',
+textEn: '- Transit Flexibility: Public transit in city centers, but suggest taxi/Uber/private charter for long distances or awkward transfers.'
+},
+{
+id: 'air_loyalty',
+label: '✈️ 航空聯盟／會員偏好',
+labelEn: '✈️ Airline Alliance / Loyalty',
+text: '• 航空偏好：優先搭配我習慣的航空體系（請填入如：星盟／長榮／華航／天合，或直接依機票截圖讀取）。',
+textEn: '- Airline Preference: Prioritize my preferred alliance/carrier (edit here, e.g. Star Alliance / EVA / SkyTeam, or read from screenshot).'
+},
+{
+id: 'hotel_loyalty',
+label: '🏨 飯店會籍／連鎖品牌',
+labelEn: '🏨 Hotel Loyalty / Chains',
+text: '• 飯店品牌：住宿或備案優先考量常見連鎖體系（請填入如：萬豪／希爾頓／IHG／日系商旅，或依訂房截圖判讀）。',
+textEn: '- Hotel Loyalty: Prioritize preferred chains (edit here, e.g. Marriott / Hilton / IHG / Hyatt, or read from booking screenshot).'
+},
+{
+id: 'big_luggage',
+label: '🧳 大件行李／少換飯店',
+labelEn: '🧳 Large Luggage / Fewer Moves',
+text: '• 攜帶大行李：盡量定點連住減少換飯店，車站優先標註電梯出口或寄物櫃提示。',
+textEn: '- Large Luggage: Minimize hotel changes; note station elevators and luggage lockers when transferring.'
+},
+{
+id: 'chill_group',
+label: '👨‍👩‍👧‍👦 同行放緩／隨時可休',
+labelEn: '👨‍👩‍👧‍👦 Slower Companion Pace',
+text: '• 本次同行節奏：步行距離縮短、中途多留咖啡廳或室內坐位休息點，避免連趕兩天早起。',
+textEn: '- Companion Pace: Shorter walks with seated cafe breaks; avoid back-to-back early mornings.'
+}
+];
+const selectedTripPresetIds = new Set();
+function renderTripExtraChips() {
+const box = document.getElementById('trip-extra-chips');
+if (!box) return;
+const isEn = getGuideLang() === 'en';
+box.innerHTML = TRIP_EXTRA_PRESETS.map(p => {
+const act = selectedTripPresetIds.has(p.id);
+return `<button type="button" class="chip ${act ? 'active' : ''}" onclick="toggleTripExtraPreset('${p.id}')">${esc(isEn ? p.labelEn : p.label)}</button>`;
+}).join('');
+}
+function syncTripExtraPresetsLang(lang) {
+const ta = document.getElementById('trip-extra-rules');
+if (!ta || !ta.value) return;
+const isEn = lang === 'en';
+const lines = String(ta.value).split('\n');
+let changed = false;
+const mapped = lines.map(l => {
+const tr = l.trimEnd();
+const hit = TRIP_EXTRA_PRESETS.find(p => tr === p.text || tr === p.textEn);
+if (!hit) return l;
+const target = isEn ? hit.textEn : hit.text;
+if (tr !== target) changed = true;
+return target;
+});
+if (changed) ta.value = mapped.join('\n');
+}
+function toggleTripExtraPreset(id) {
+const preset = TRIP_EXTRA_PRESETS.find(x => x.id === id);
+const ta = document.getElementById('trip-extra-rules');
+if (!preset || !ta) return;
+const isEn = getGuideLang() === 'en';
+const line = isEn ? preset.textEn : preset.text;
+const lines = String(ta.value || '').split('\n').map(s => s.trimEnd()).filter(Boolean);
+if (selectedTripPresetIds.has(id)) {
+selectedTripPresetIds.delete(id);
+const zhPrefix = preset.text.split('：')[0];
+const enPrefix = preset.textEn.split(':')[0];
+ta.value = lines.filter(l => l !== preset.text && l !== preset.textEn && !l.startsWith(zhPrefix) && !l.startsWith(enPrefix)).join('\n');
+} else {
+selectedTripPresetIds.add(id);
+if (!lines.some(l => l === preset.text || l === preset.textEn)) lines.push(line);
+ta.value = lines.join('\n');
+}
+renderTripExtraChips();
+refreshPromptPreview();
+}
 function updateScreenshotUiState() {
 const lang = getGuideLang();
 const cp = GUIDE_COPY[lang] || GUIDE_COPY['zh-TW'];
@@ -1001,7 +1087,9 @@ setText('lbl-p-hotels', cp.lblPHotels);
 setText('lbl-p-must', cp.lblPMust);
 setHtml('g-j-intro', cp.jIntro);
 setText('lbl-j-cur', cp.lblJCur);
-setText('lbl-j-extra', cp.lblJExtra);
+setText('lbl-trip-extra', cp.lblTripExtra);
+syncTripExtraPresetsLang(lang);
+renderTripExtraChips();
 const isEnPh = lang === 'en';
 const shotHint = screenshotMode
 ? (isEnPh ? 'Leave blank — AI reads from your screenshots' : '可直接留白，AI 會直接從你附的截圖讀取')
@@ -1012,7 +1100,9 @@ const phMap = {
 'p-flights': shotHint || (isEnPh ? 'e.g. JX820 08:30-12:15' : '例：JX802 去程 08:30、回程 19:20'),
 'p-hotels': shotHint || (isEnPh ? 'e.g. Day 1-4 Prague Old Town hotel' : '例：Day 1-3 新宿飯店；Day 4-5 上野飯店'),
 'p-must': isEnPh ? 'e.g. Weekend market, booked dinner (or attach spot screenshots)' : '例：週末市集、已預約餐廳（留空或貼截圖皆可）',
-'j-extra': isEnPh ? 'e.g. Keep photo tips and closed days' : '例：保留拍攝建議與公休日，並補齊每日雨備'
+'trip-extra-rules': isEnPh
+? 'Tap chips above or type this-trip adjustments (e.g. Uber for long routes, Star Alliance/Marriott loyalty, keep rain backups...)'
+: '點上方標籤快速帶入，或手寫這趟才有的調整（例：長距離不便處改叫 Uber／包車、星盟／萬豪會員優先、保留拍攝與雨備...）'
 };
 Object.keys(phMap).forEach(pid => { const el = document.getElementById(pid); if (el) el.placeholder = phMap[pid]; });
 setText('g-dl-csv-btn', cp.dlCsv);
@@ -1317,6 +1407,9 @@ return `{
 function buildConversionPrompt() {
 const dnaText = buildDnaSummaryLines();
 const isEn = getGuideLang() === 'en';
+const extraRules = (document.getElementById('trip-extra-rules') && document.getElementById('trip-extra-rules').value || '').trim();
+const overrideBlockZh = extraRules ? `\n【這趟特別條件與例外調整（遇衝突時優先於平時常態畫像）】\n${extraRules}\n` : '';
+const overrideBlockEn = extraRules ? `\n[THIS-TRIP CONDITIONS & OVERRIDES — Takes priority over default Traveler DNA when conflicting]\n${extraRules}\n` : '';
 const screenshotRulesZh = screenshotMode ? `
 【圖片／截圖自動辨識規則（我會在對話中隨附截圖給你）】
 - 我會在對話中一併上傳「機票／行程確認信、訂房明細（Agoda／Booking／飯店官網）、IG 美食或別人分享的行程截圖」。任何下方標註為「請直接從截圖讀取」或未填的項目，請直接從圖片精準萃取，切勿憑空捏造圖片上沒有的班次或確認碼！
@@ -1351,8 +1444,7 @@ if (isEn) {
 return `You are a seasoned independent travel planner. I only have flights/hotels (or booking screenshots) so far. Build a tailored, non-touristy itinerary strictly matching my Traveler DNA and output ONLY valid JSON matching the Travel Compass schema (no intro or extra commentary).
 [TRAVELER DNA]
 ${dnaText}
-${screenshotRulesEn}
-[TRIP SKELETON]
+${overrideBlockEn}${screenshotRulesEn}[TRIP SKELETON]
 - Destination: ${dest} (currency: ${cur})
 - Dates: ${dates}
 - Flights: ${flights}
@@ -1369,8 +1461,7 @@ ${buildJsonSchemaSkeleton(cur)}`;
 return `你是資深自由行規劃總監。我目前只有機票與飯店${screenshotMode ? '（與訂位／參考截圖）' : '骨架'}，尚未排詳細行程。請嚴格依據我的【30 秒旅人畫像】為我規劃一版「去觀光團公版、真正貼合我個性」的初版行程，並直接輸出符合「隨身旅圖」格式的純合法 JSON（不要任何前言、解釋或 Markdown 圍欄之外的多餘說明）。
 【我的 30 秒旅人畫像（最高指導原則）】
 ${dnaText}
-${screenshotRulesZh}
-【本趟行程骨架】
+${overrideBlockZh}${screenshotRulesZh}【本趟行程骨架】
 - 目的地：${dest}（主要幣別：${cur}）
 - 日期天數：${dates}
 - 航班資訊：${flights}
@@ -1385,7 +1476,6 @@ ${screenshotRulesZh}
 ${buildJsonSchemaSkeleton(cur)}`;
 }
 const cur = document.getElementById('j-cur').value || 'jpy';
-const extra = (document.getElementById('j-extra').value || '').trim();
 const carriedLines = window._guideSkelDirty ? [
 (document.getElementById('p-dest').value || '').trim() ? `- ${isEn ? 'Destination' : '目的地'}：${document.getElementById('p-dest').value.trim()}` : '',
 (document.getElementById('p-dates').value || '').trim() ? `- ${isEn ? 'Dates' : '日期天數'}：${document.getElementById('p-dates').value.trim()}` : '',
@@ -1396,8 +1486,7 @@ if (isEn) {
 return `Convert my raw travel itinerary (${screenshotMode ? 'uploaded screenshots and/or notes' : 'spreadsheet/notes'}) into a pure valid JSON object for Travel Compass (no intro or extra commentary).
 [TRAVELER DNA]
 ${dnaText}
-${screenshotRulesEn}${carriedLines ? `\n[TRIP SKELETON CONTEXT]\n${carriedLines}` : ''}
-${extra ? `\n[EXTRA NOTES] ${extra}` : ''}
+${overrideBlockEn}${screenshotRulesEn}${carriedLines ? `\n[TRIP SKELETON CONTEXT]\n${carriedLines}` : ''}
 [RULES]
 1. Preserve all days, dates (YYYY-MM-DD), flights, hotels, and schedule items.
 2. Add accurate "coords" ("lat,lon"), "lat", "lon", "area", and "map_url".
@@ -1412,8 +1501,7 @@ ${screenshotMode ? '[Optional extra notes if any — otherwise read directly fro
 return `請將我提供的原始旅遊行程（${screenshotMode ? '對話中上傳的行程表／訂房／機票截圖與補充筆記' : 'Excel／表格／文字筆記'}），完整轉換為「隨身旅圖」專用的純合法 JSON 格式（直接輸出 JSON 物件，不要前言與多餘解說）。
 【我的 30 秒旅人畫像（請依此補齊貼士、雨天備案與 poi_database 口袋建議）】
 ${dnaText}
-${screenshotRulesZh}${carriedLines ? `\n【本趟行程骨架背景】\n${carriedLines}` : ''}
-${extra ? `\n【額外要求】${extra}` : ''}
+${overrideBlockZh}${screenshotRulesZh}${carriedLines ? `\n【本趟行程骨架背景】\n${carriedLines}` : ''}
 【轉換規則】
 1. 完整保留我原本的每日天數、日期 (YYYY-MM-DD)、航班、飯店與時間軸節點，不可擅自刪減。
 2. 自動為每一天補上正確的 "coords": "緯度,經度"、為每個景點與店家補上精準 "lat"、"lon"、"area" 與 "map_url"。
