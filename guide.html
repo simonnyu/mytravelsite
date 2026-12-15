@@ -430,6 +430,70 @@ line-height: 1.58;
 }
 .callout.emerald { border-left-color: var(--emerald); }
 .callout strong { color: var(--text-primary); }
+.api-card-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 10px;
+margin-top: 8px;
+}
+@media (max-width: 560px) { .api-card-grid { grid-template-columns: 1fr; } }
+.api-mini-card {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 11px 12px;
+display: flex;
+flex-direction: column;
+gap: 7px;
+}
+.api-step-list {
+margin: 0;
+padding-left: 18px;
+font-size: 0.78rem;
+line-height: 1.55;
+color: var(--text-secondary);
+}
+.api-step-list li { margin-bottom: 2px; }
+.api-link-row {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+margin-top: 2px;
+}
+.api-link-btn {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+padding: 6px 10px;
+border-radius: 8px;
+font-size: 0.74rem;
+font-weight: 800;
+text-decoration: none;
+border: 1px solid var(--border-strong);
+background: var(--bg-card-alt);
+color: var(--text-primary);
+cursor: pointer;
+font-family: inherit;
+}
+.api-link-btn.primary {
+background: var(--cta-bg);
+color: var(--cta-text);
+border-color: transparent;
+}
+.api-details {
+margin-top: 10px;
+padding: 9px 11px;
+border-radius: 10px;
+background: var(--bg-card);
+border: 1px solid var(--border);
+font-size: 0.77rem;
+line-height: 1.55;
+}
+.api-details summary {
+cursor: pointer;
+font-weight: 800;
+color: var(--text-primary);
+}
 .status-msg {
 margin-top: 9px;
 padding: 9px 12px;
@@ -693,7 +757,46 @@ s4Tag: 'STEP 04 · ZERO-KEY FIRST + OPTIONAL AI / PLACES',
 s4Title: '免綁任何 Key 就能出發（進階再選配免費 AI／Places）',
 s4Sub: '普通使用者只要在上方 <strong>STEP 02</strong> 複製指令給網頁版 ChatGPT／Gemini 產出 JSON 就能開玩！想進一步在旅途中即時策展再依需求選配（<strong>工具 ➔ 筆記設定 ➔ AI 隨行顧問設定</strong>）：',
 callout1: '<strong>Lv.1 免 Key 立即用（100% 免費、免申請帳號）</strong><br>• <strong>預載備案＋離線雷達</strong>：匯入 JSON 後，本機演算法直接計算順路距離、打烊預警與天氣穿搭。<br>• <strong>Google Maps 找附近＋一鍵跳轉</strong>：不需任何 API Key，在「探索」分頁與每張行程卡都能一鍵帶入座標與關鍵字開啟 Google Maps 找真實店家。',
-callout2: '<strong>Lv.2～3 雙軌圖資與 AI 選配（在「工具 ➔ 筆記設定 ➔ AI 隨行顧問設定」切換）</strong><br>• <strong>Lv.2 免綁信用卡（推薦完整體驗）</strong>：申請免費 <strong>Gemini Key</strong>（Google AI Studio）＋ 免費 <strong>TomTom 商業圖資 Key</strong>（<code>developer.tomtom.com</code> 免綁信用卡；建議在 Dashboard 開啟 <strong>Domain Whitelisting</strong> 填入你的網址），即可在 App 內啟用實店探店雷達、3 秒快篩與微時刻 Top 3。<br>• <strong>Lv.3 Google Places API (New)（選配專業版）</strong>：在 Google Cloud 啟用 <code>Places API (New)</code> 並設每日 <code>30–50 次</code>上限，可額外解鎖 Google 星等、評論數與即時營業狀態（所有結果均附 <strong>Powered by Google</strong> 標示；手機開 GitHub Pages 請於 Website restrictions 加入 <code>https://your-username.github.io/*</code>）。',
+callout2: `<strong>Lv.2 免綁卡推薦：2 分鐘開通免費 AI ＋ 商業實店圖資</strong>
+<div class="api-card-grid">
+<div class="api-mini-card">
+<strong>✨ 免費 Gemini AI</strong>
+<ol class="api-step-list">
+<li>點下方按鈕進入 Google AI Studio</li>
+<li>點 <strong>Create API key</strong> 並複製金鑰</li>
+<li>貼入主 App「工具 ➔ 筆記設定 ➔ AI 隨行顧問」</li>
+</ol>
+<div class="api-link-row">
+<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="api-link-btn primary">🚀 前往取得 Gemini Key ↗</a>
+</div>
+</div>
+<div class="api-mini-card">
+<strong>🗺️ 免費 TomTom 實店圖資（免綁卡）</strong>
+<ol class="api-step-list">
+<li>點下方按鈕免費註冊（<strong>免信用卡</strong>）</li>
+<li>建立 App ➔ 勾選 <strong>Search API</strong> ➔ 複製 Key</li>
+<li>貼入主 App「圖資」分頁並按實測</li>
+</ol>
+<div class="api-link-row">
+<a href="https://developer.tomtom.com/" target="_blank" rel="noopener" class="api-link-btn primary">🚀 前往 TomTom 申請 ↗</a>
+<button type="button" class="api-link-btn" onclick="copyOriginForApi(false)">📋 複製白名單網域</button>
+</div>
+</div>
+</div>
+<details class="api-details">
+<summary>⭐ Lv.3 進階選配：Google Places API (New)（需綁卡・含真實星等與即時開門）</summary>
+<ol class="api-step-list" style="margin-top:6px;">
+<li>點下方按鈕啟用 <code>Places API (New)</code></li>
+<li>在 <strong>Quotas</strong> 設每日 <code>30–50 次</code>上限鎖死 <strong>$0</strong></li>
+<li>建立金鑰並將下方網域規則貼入 Website restrictions</li>
+</ol>
+<div class="api-link-row" style="margin-top:6px;">
+<a href="https://console.cloud.google.com/apis/library/places-backend.googleapis.com" target="_blank" rel="noopener" class="api-link-btn">🔗 啟用 Places API (New) ↗</a>
+<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" class="api-link-btn">🔑 建立金鑰 ↗</a>
+<button type="button" class="api-link-btn" onclick="copyOriginForApi(true)">📋 複製網域規則 (/*)</button>
+</div>
+<div style="margin-top:6px; font-size:0.72rem; color:var(--text-secondary);">※ 所有結果均依規範顯示 <strong>Powered by Google</strong> 標示；手機開 GitHub Pages 建議貼上含 <code>/*</code> 的網域規則。</div>
+</details>`,
 callout3: '🔒 <strong>隱私與風險透明度</strong>：本站無後端、無資料庫、無廣告追蹤碼，並於 HTML 層級啟用嚴格 <strong>Content Security Policy (CSP)</strong> 連線白名單。請勿在公用電腦綁定個人 API Key；AI 產出之攻略文字僅供決策參考，現場營業與排隊狀況請以 Google Maps 最新公告為準。',
 q1: '1. 這趟的身分與同行者',
 q2a: '2A. 規劃習慣（J / P 風格）',
@@ -759,7 +862,46 @@ s4Tag: 'STEP 04 · ZERO-KEY FIRST + OPTIONAL AI / PLACES',
 s4Title: 'Works With Zero API Keys (Optional Upgrades Later)',
 s4Sub: 'Regular travelers only need <strong>STEP 02</strong> to generate a rich JSON and go! Optional keys can be added anytime in <strong>Tools ➔ Notes & Settings ➔ AI Companion Settings</strong>:',
 callout1: '<strong>Lv.1 Zero-Key Mode (100% Free, No Sign-up)</strong><br>• <strong>Pre-loaded Backup Pool & Offline Engine</strong>: Bayesian score, closing alerts, detour math & weather tips run locally.<br>• <strong>Google Maps Search Handoff</strong>: Every card and the Explore tab can open nearby real spots directly in Google Maps with pre-filled area keywords—no API key required.',
-callout2: '<strong>Lv.2–3 Dual-Track AI & Maps (Switch in Tools ➔ Notes & Settings ➔ AI Companion)</strong><br>• <strong>Lv.2 Free & No Credit Card (Recommended)</strong>: Add a free <strong>Gemini Key</strong> (Google AI Studio) + free <strong>TomTom Search API Key</strong> (<code>developer.tomtom.com</code>, no card needed; enable <strong>Domain Whitelisting</strong> for your site origin) for in-app commercial POIs, card enrichment & Top 3 curation.<br>• <strong>Lv.3 Google Places API (New) (Optional Pro)</strong>: Enable <code>Places API (New)</code> in Google Cloud with a daily cap of <code>30–50 requests</code> to unlock Google ratings & live open status (results display <strong>Powered by Google</strong>; add <code>https://your-username.github.io/*</code> to Website restrictions).',
+callout2: `<strong>Lv.2 Free &amp; No Credit Card: 2-Min AI + Commercial POI Setup</strong>
+<div class="api-card-grid">
+<div class="api-mini-card">
+<strong>✨ Free Gemini AI</strong>
+<ol class="api-step-list">
+<li>Tap below to open Google AI Studio</li>
+<li>Click <strong>Create API key</strong> and copy it</li>
+<li>Paste into App <strong>Tools ➔ Notes &amp; Settings</strong></li>
+</ol>
+<div class="api-link-row">
+<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="api-link-btn primary">🚀 Get Gemini Key ↗</a>
+</div>
+</div>
+<div class="api-mini-card">
+<strong>🗺️ Free TomTom POIs (No Card)</strong>
+<ol class="api-step-list">
+<li>Tap below to sign up free (<strong>no credit card</strong>)</li>
+<li>Create an App ➔ check <strong>Search API</strong> ➔ copy Key</li>
+<li>Paste in the App <strong>Maps</strong> tab &amp; test</li>
+</ol>
+<div class="api-link-row">
+<a href="https://developer.tomtom.com/" target="_blank" rel="noopener" class="api-link-btn primary">🚀 Open TomTom Portal ↗</a>
+<button type="button" class="api-link-btn" onclick="copyOriginForApi(false)">📋 Copy Whitelist Domain</button>
+</div>
+</div>
+</div>
+<details class="api-details">
+<summary>⭐ Lv.3 Optional Pro: Google Places API (New) (Card Required · Live Ratings &amp; Hours)</summary>
+<ol class="api-step-list" style="margin-top:6px;">
+<li>Enable <code>Places API (New)</code> via the link below</li>
+<li>Set a daily cap of <code>30–50 requests</code> in <strong>Quotas</strong> to stay at <strong>$0</strong></li>
+<li>Create an API key and paste the domain restriction rule below</li>
+</ol>
+<div class="api-link-row" style="margin-top:6px;">
+<a href="https://console.cloud.google.com/apis/library/places-backend.googleapis.com" target="_blank" rel="noopener" class="api-link-btn">🔗 Enable Places API (New) ↗</a>
+<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" class="api-link-btn">🔑 Create Key ↗</a>
+<button type="button" class="api-link-btn" onclick="copyOriginForApi(true)">📋 Copy Domain Rule (/*)</button>
+</div>
+<div style="margin-top:6px; font-size:0.72rem; color:var(--text-secondary);">Results display <strong>Powered by Google</strong> attribution as required.</div>
+</details>`,
 callout3: '🔒 <strong>Privacy & Transparency</strong>: Zero backend servers, zero databases, zero ad trackers, and strict HTML <strong>Content Security Policy (CSP)</strong>. Never enter personal API keys on shared computers; AI travel tips are for reference—check Google Maps for live hours and closures.',
 q1: '1. Travel Role & Companions',
 q2a: '2A. Planning Style (J / P)',
@@ -1517,13 +1659,14 @@ function refreshPromptPreview() {
 const el = document.getElementById('prompt-preview');
 if (el) el.innerText = buildConversionPrompt();
 }
-function copyConversionPrompt() {
-const text = buildConversionPrompt();
-const isEn = getGuideLang() === 'en';
-const doneMsg = isEn ? '✓ Prompt copied! Paste into ChatGPT or Gemini' : '✓ 已複製專屬指令！快貼給 ChatGPT 或 Gemini';
+function copyGuideText(text, doneMsg) {
 if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(text).then(() => showToast(doneMsg));
+navigator.clipboard.writeText(text).then(() => showToast(doneMsg)).catch(() => fallbackCopyGuide(text, doneMsg));
 } else {
+fallbackCopyGuide(text, doneMsg);
+}
+}
+function fallbackCopyGuide(text, doneMsg) {
 const ta = document.createElement('textarea');
 ta.value = text;
 ta.style.position = 'fixed';
@@ -1533,6 +1676,17 @@ ta.select();
 try { document.execCommand('copy'); showToast(doneMsg); } catch (e) {}
 document.body.removeChild(ta);
 }
+function copyOriginForApi(withWildcard) {
+const origin = window.location.origin;
+const val = withWildcard ? (origin + '/*') : origin;
+const isEn = getGuideLang() === 'en';
+copyGuideText(val, (isEn ? '✓ Copied domain: ' : '✓ 已複製白名單網址：') + val);
+}
+function copyConversionPrompt() {
+const text = buildConversionPrompt();
+const isEn = getGuideLang() === 'en';
+const doneMsg = isEn ? '✓ Prompt copied! Paste into ChatGPT or Gemini' : '✓ 已複製專屬指令！快貼給 ChatGPT 或 Gemini';
+copyGuideText(text, doneMsg);
 }
 function downloadBlob(content, filename, mime) {
 const blob = new Blob([content], { type: mime });
