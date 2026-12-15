@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<script src="core/crypto-vault.js?v=18"></script>
+<script src="core/crypto-vault.js?v=19"></script>
 <script src="core/tc-storage.js?v=18"></script>
 <script src="core/tc-i18n.js?v=18"></script>
 <style>
@@ -80,7 +80,7 @@ background: var(--bg-app);
 color: var(--text-primary);
 font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
 line-height: 1.62;
-padding-bottom: 64px;
+padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 .topbar {
 position: sticky;
@@ -109,7 +109,14 @@ text-decoration: none;
 display: inline-flex;
 align-items: center;
 gap: 6px;
+min-width: 0;
+flex: 1;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
 }
+.brand-extra { color: var(--text-secondary); font-weight: 700; }
+.topbar-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
 .pill-btn {
 border: 1px solid var(--border-strong);
 background: var(--bg-card);
@@ -133,8 +140,37 @@ border-color: transparent;
 @media (max-width: 520px) {
 .topbar { padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px; }
 .topbar-in { gap: 8px; }
-.brand { font-size: 0.88rem; line-height: 1.25; min-width: 0; }
-.pill-btn { padding: 5px 9px; font-size: 0.72rem; }
+.brand { font-size: 0.9rem; line-height: 1.25; }
+.brand-extra { display: none; }
+.topbar-actions { gap: 5px; }
+.pill-btn { padding: 5px 9px; font-size: 0.72rem; flex-shrink: 0; }
+}
+.pwa-tip-card {
+display: none;
+align-items: flex-start;
+justify-content: space-between;
+gap: 10px;
+background: var(--sky-soft);
+border: 1px solid rgba(56, 189, 248, 0.34);
+border-left: 3px solid var(--sky);
+border-radius: 16px;
+padding: 11px 13px;
+font-size: 0.78rem;
+color: var(--text-secondary);
+line-height: 1.5;
+}
+.pwa-tip-card strong { color: var(--text-primary); display: block; font-size: 0.82rem; margin-bottom: 2px; }
+.pwa-tip-close {
+border: 1px solid var(--border-strong);
+background: var(--bg-card);
+color: var(--text-muted);
+border-radius: 999px;
+padding: 3px 9px;
+font-size: 0.7rem;
+font-weight: 800;
+cursor: pointer;
+flex-shrink: 0;
+white-space: nowrap;
 }
 .wrap {
 max-width: 780px;
@@ -254,7 +290,13 @@ margin-bottom: 7px;
 .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-@media (max-width: 480px) { .grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+.grid-3 { gap: 5px; }
+.grid-3 .chip { padding: 8px 5px; font-size: 0.72rem; line-height: 1.28; }
+.grid-3.grid-stack-xs { grid-template-columns: 1fr; }
+.grid-3.grid-stack-xs .chip { padding: 9px 11px; font-size: 0.77rem; }
+}
+.q4b-sublabel { font-size: 0.69rem; font-weight: 800; color: var(--text-muted); margin: 8px 0 4px; }
 .chip {
 border: 1px solid var(--border-strong);
 background: var(--bg-card-alt);
@@ -436,8 +478,8 @@ letter-spacing: -0.02em;
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<a href="index.html" class="brand" id="g-brand">🧭 隨身旅圖 · 新手與行程產生器</a>
-<div style="display:flex; gap:6px; align-items:center;">
+<a href="index.html" class="brand" id="g-brand">🧭 <span class="brand-main">隨身旅圖</span><span class="brand-extra"> · 新手與行程產生器</span></a>
+<div class="topbar-actions">
 <button type="button" id="g-lang-btn" class="pill-btn" onclick="cycleGuideLang()">🌐 EN</button>
 <button type="button" id="theme-btn" class="pill-btn" onclick="toggleGuideTheme()">☀️ 米色</button>
 <a href="index.html" id="g-open-app" class="pill-btn primary">開啟主 App ›</a>
@@ -445,6 +487,10 @@ letter-spacing: -0.02em;
 </div>
 </header>
 <main class="wrap">
+<div id="guide-pwa-tip" class="pwa-tip-card" role="note">
+<div id="guide-pwa-tip-body"></div>
+<button type="button" id="guide-pwa-tip-close" class="pwa-tip-close" onclick="dismissGuidePwaTip()">知道了 ✕</button>
+</div>
 <section class="hero">
 <span class="hero-kicker" id="g-hero-kicker">LOCAL-FIRST · ZERO SERVER · FOR J &amp; P TRAVELERS</span>
 <h1 id="g-hero-title">3 分鐘把 AI 變成你的專屬旅遊助理</h1>
@@ -483,11 +529,11 @@ letter-spacing: -0.02em;
 <div class="field-grid">
 <div class="field">
 <label for="p-dest" id="lbl-p-dest">目的地城市／國家</label>
-<input type="text" id="p-dest" value="Bangkok, Thailand" placeholder="e.g. Lisbon, Bangkok, London, Tokyo" oninput="refreshPromptPreview()">
+<input type="text" id="p-dest" value="Bangkok, Thailand" placeholder="例：東京、仙台、布拉格、曼谷" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
 </div>
 <div class="field">
 <label for="p-cur" id="lbl-p-cur">主要幣別</label>
-<select id="p-cur" onchange="refreshPromptPreview()">
+<select id="p-cur" onchange="syncGuideCurrency('p')">
 <option value="thb">🇹🇭 THB (thb)</option>
 <option value="jpy">🇯🇵 JPY (jpy)</option>
 <option value="eur">🇪🇺 EUR (eur)</option>
@@ -500,28 +546,29 @@ letter-spacing: -0.02em;
 </div>
 <div class="field">
 <label for="p-dates" id="lbl-p-dates">出發 ～ 回程日期</label>
-<input type="text" id="p-dates" value="2026-11-06 ~ 2026-11-10 (5 days 4 nights)" placeholder="e.g. 2026-10-10 ~ 2026-10-14" oninput="refreshPromptPreview()">
+<input type="text" id="p-dates" value="2026-11-06 ~ 2026-11-10 (5 days 4 nights)" placeholder="例：2026-12-20 ~ 2026-12-25 (6天5夜)" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
 </div>
 <div class="field">
 <label for="p-flights" id="lbl-p-flights">航班去回時間（選填）</label>
-<input type="text" id="p-flights" value="Arrive BKK 09:00; Depart 17:30" placeholder="e.g. JX820 08:30-12:15" oninput="refreshPromptPreview()">
+<input type="text" id="p-flights" value="Arrive BKK 09:00; Depart 17:30" placeholder="例：JX802 去程 08:30、回程 19:20" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
 </div>
 <div class="field full">
 <label for="p-hotels" id="lbl-p-hotels">下榻飯店與住宿晚數（以飯店為圓心排順路動線）</label>
-<input type="text" id="p-hotels" value="Day 1-2 Thong Lo design hotel; Day 3-4 Chao Phraya riverside hotel" placeholder="e.g. Day 1-4 Prague Old Town hotel" oninput="refreshPromptPreview()">
+<input type="text" id="p-hotels" value="Day 1-2 Thong Lo design hotel; Day 3-4 Chao Phraya riverside hotel" placeholder="例：Day 1-3 新宿飯店；Day 4-5 上野飯店" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
 </div>
 <div class="field full">
 <label for="p-must" id="lbl-p-must">0–3 個一定要去或想吃的口袋點（選填，可留空）</label>
-<input type="text" id="p-must" value="" placeholder="e.g. Weekend market, booked dinner (leave blank to let AI pick from DNA)" oninput="refreshPromptPreview()">
+<input type="text" id="p-must" value="" placeholder="例：週末市集、已預約餐廳（可留空由 AI 依畫像推薦）" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
 </div>
 </div>
 </div>
 <div id="pane-mode-j" style="display:none;">
 <p class="muted" id="g-j-intro">無論你的行程目前在 <strong>Excel、Google 試算表、Notion 或備忘錄</strong>，直接把原稿貼在下方指令最後面送給 ChatGPT／Gemini 即可一鍵轉成標準 JSON：</p>
+<div id="j-carried-note" class="callout" style="display:none; margin-bottom:10px; font-size:0.78rem;"></div>
 <div class="field-grid">
 <div class="field">
 <label for="j-cur" id="lbl-j-cur">目的地主要幣別</label>
-<select id="j-cur" onchange="refreshPromptPreview()">
+<select id="j-cur" onchange="syncGuideCurrency('j')">
 <option value="jpy">🇯🇵 JPY (jpy)</option>
 <option value="eur">🇪🇺 EUR (eur)</option>
 <option value="usd">🇺🇸 USD (usd)</option>
@@ -534,7 +581,7 @@ letter-spacing: -0.02em;
 </div>
 <div class="field">
 <label for="j-extra" id="lbl-j-extra">補充要求（選填）</label>
-<input type="text" id="j-extra" placeholder="e.g. Keep photo tips and closed days" oninput="refreshPromptPreview()">
+<input type="text" id="j-extra" placeholder="例：保留拍攝建議與公休日，並補齊每日雨備" oninput="refreshPromptPreview()">
 </div>
 </div>
 <div class="btn-row" style="margin-bottom:12px;">
@@ -873,7 +920,10 @@ document.title = cp.docTitle;
 document.documentElement.setAttribute('lang', lang);
 const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
 const setHtml = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h; };
-setText('g-brand', cp.brand);
+setHtml('g-brand', lang === 'en'
+? '🧭 <span class="brand-main">Travel Compass</span><span class="brand-extra"> · Setup &amp; JSON Builder</span>'
+: '🧭 <span class="brand-main">隨身旅圖</span><span class="brand-extra"> · 新手與行程產生器</span>');
+renderGuidePwaTip();
 setText('g-lang-btn', cp.langBtn);
 setText('g-open-app', cp.openApp);
 setText('g-hero-kicker', cp.heroKicker);
@@ -903,6 +953,16 @@ setText('lbl-p-must', cp.lblPMust);
 setHtml('g-j-intro', cp.jIntro);
 setText('lbl-j-cur', cp.lblJCur);
 setText('lbl-j-extra', cp.lblJExtra);
+const isEnPh = lang === 'en';
+const phMap = {
+'p-dest': isEnPh ? 'e.g. Lisbon, Bangkok, London, Tokyo' : '例：東京、仙台、布拉格、曼谷',
+'p-dates': isEnPh ? 'e.g. 2026-10-10 ~ 2026-10-14' : '例：2026-12-20 ~ 2026-12-25 (6天5夜)',
+'p-flights': isEnPh ? 'e.g. JX820 08:30-12:15' : '例：JX802 去程 08:30、回程 19:20',
+'p-hotels': isEnPh ? 'e.g. Day 1-4 Prague Old Town hotel' : '例：Day 1-3 新宿飯店；Day 4-5 上野飯店',
+'p-must': isEnPh ? 'e.g. Weekend market, booked dinner (leave blank to let AI pick from DNA)' : '例：週末市集、已預約餐廳（可留空由 AI 依畫像推薦）',
+'j-extra': isEnPh ? 'e.g. Keep photo tips and closed days' : '例：保留拍攝建議與公休日，並補齊每日雨備'
+};
+Object.keys(phMap).forEach(pid => { const el = document.getElementById(pid); if (el) el.placeholder = phMap[pid]; });
 setText('g-dl-csv-btn', cp.dlCsv);
 setText('g-dl-json-btn', cp.dlJson);
 setText('g-prompt-label', cp.promptLabel);
@@ -1021,12 +1081,15 @@ document.getElementById('dna-form-root').innerHTML = `
 </div>
 <div class="q-block">
 <div class="q-label">${esc(cp.q4a)}</div>
-<div class="grid-3">${opts.discoveryStyles.map(o => mkChip(d.discoveryStyle === o.id, `pickDna('discoveryStyle','${o.id}')`, o.label, o.sub)).join('')}</div>
+<div class="grid-3 grid-stack-xs">${opts.discoveryStyles.map(o => mkChip(d.discoveryStyle === o.id, `pickDna('discoveryStyle','${o.id}')`, o.label, o.sub)).join('')}</div>
 </div>
 <div class="q-block">
 <div class="q-label">${esc(cp.q4b)}</div>
+<div class="q4b-sublabel">${lang === 'en' ? 'Budget' : '消費預算'}</div>
 <div class="grid-3" style="margin-bottom:6px;">${opts.budgets.map(o => mkChip(d.budgetStyle === o.id, `pickDna('budgetStyle','${o.id}')`, o.label)).join('')}</div>
+<div class="q4b-sublabel">${lang === 'en' ? 'Queue Tolerance' : '排隊上限'}</div>
 <div class="grid-3" style="margin-bottom:6px;">${opts.queues.map(o => mkChip(d.queueTolerance === o.id, `pickDna('queueTolerance','${o.id}')`, o.label)).join('')}</div>
+<div class="q4b-sublabel">${lang === 'en' ? 'Walking Pace' : '步行移動'}</div>
 <div class="grid-3">${opts.walks.map(o => mkChip(d.walkStyle === o.id, `pickDna('walkStyle','${o.id}')`, o.label)).join('')}</div>
 </div>
 <div class="q-block">
@@ -1063,12 +1126,38 @@ loadProfileState();
 renderDnaConsole();
 showToast(getGuideLang() === 'en' ? 'Reset Traveler DNA' : '已重置旅人 DNA');
 }
+function syncGuideCurrency(from) {
+const pEl = document.getElementById('p-cur');
+const jEl = document.getElementById('j-cur');
+if (from === 'p' && pEl && jEl) { jEl.value = pEl.value; window._guideCurSynced = true; }
+if (from === 'j' && pEl && jEl) { pEl.value = jEl.value; window._guideCurSynced = true; }
+refreshPromptPreview();
+}
 function setGuideMode(mode) {
 guideMode = mode === 'j' ? 'j' : 'p';
 document.getElementById('mode-btn-p').classList.toggle('active', guideMode === 'p');
 document.getElementById('mode-btn-j').classList.toggle('active', guideMode === 'j');
 document.getElementById('pane-mode-p').style.display = guideMode === 'p' ? 'block' : 'none';
 document.getElementById('pane-mode-j').style.display = guideMode === 'j' ? 'block' : 'none';
+if (guideMode === 'j' && window._guideSkelDirty) {
+const pCur = document.getElementById('p-cur');
+const jCur = document.getElementById('j-cur');
+if (pCur && jCur) jCur.value = pCur.value;
+}
+const carriedEl = document.getElementById('j-carried-note');
+if (carriedEl) {
+if (guideMode === 'j' && window._guideSkelDirty) {
+const isEn = getGuideLang() === 'en';
+const dVal = (document.getElementById('p-dest').value || '').trim();
+const dtVal = (document.getElementById('p-dates').value || '').trim();
+carriedEl.style.display = 'block';
+carriedEl.innerText = isEn
+? `✓ Keeping your trip context: ${dVal}${dtVal ? ` (${dtVal})` : ''}`
+: `✓ 已延用你在 P 模式填寫的目的地／日期／航班／飯店骨架：${dVal}${dtVal ? `（${dtVal}）` : ''}`;
+} else {
+carriedEl.style.display = 'none';
+}
+}
 refreshPromptPreview();
 }
 const AVOID_EN_PROMPT_MAP = {
@@ -1220,10 +1309,17 @@ ${buildJsonSchemaSkeleton(cur)}`;
 }
 const cur = document.getElementById('j-cur').value || 'jpy';
 const extra = (document.getElementById('j-extra').value || '').trim();
+const carriedLines = window._guideSkelDirty ? [
+(document.getElementById('p-dest').value || '').trim() ? `- ${isEn ? 'Destination' : '目的地'}：${document.getElementById('p-dest').value.trim()}` : '',
+(document.getElementById('p-dates').value || '').trim() ? `- ${isEn ? 'Dates' : '日期天數'}：${document.getElementById('p-dates').value.trim()}` : '',
+(document.getElementById('p-flights').value || '').trim() ? `- ${isEn ? 'Flights' : '航班資訊'}：${document.getElementById('p-flights').value.trim()}` : '',
+(document.getElementById('p-hotels').value || '').trim() ? `- ${isEn ? 'Hotels' : '下榻飯店'}：${document.getElementById('p-hotels').value.trim()}` : ''
+].filter(Boolean).join('\n') : '';
 if (isEn) {
 return `Convert my raw travel itinerary (spreadsheet/notes) into a pure valid JSON object for Travel Compass (no intro or extra commentary).
 [TRAVELER DNA]
 ${dnaText}
+${carriedLines ? `\n[TRIP SKELETON CONTEXT]\n${carriedLines}` : ''}
 ${extra ? `\n[EXTRA NOTES] ${extra}` : ''}
 [RULES]
 1. Preserve all days, dates (YYYY-MM-DD), flights, hotels, and schedule items.
@@ -1239,6 +1335,7 @@ Paste raw itinerary below:
 return `請將我提供的原始旅遊行程（Excel／表格／文字筆記），完整轉換為「隨身旅圖」專用的純合法 JSON 格式（直接輸出 JSON 物件，不要前言與多餘解說）。
 【我的 30 秒旅人畫像（請依此補齊貼士、雨天備案與 poi_database 口袋建議）】
 ${dnaText}
+${carriedLines ? `\n【本趟行程骨架背景】\n${carriedLines}` : ''}
 ${extra ? `\n【額外要求】${extra}` : ''}
 【轉換規則】
 1. 完整保留我原本的每日天數、日期 (YYYY-MM-DD)、航班、飯店與時間軸節點，不可擅自刪減。
@@ -1363,6 +1460,33 @@ setJsonStatus(true, isEn
 } catch (err) {
 setJsonStatus(false, (isEn ? '⚠️ Validation failed: ' : '⚠️ 驗證失敗：') + (err.message || err));
 }
+}
+const PWA_TIP_DISMISSED_KEY = 'trip_pwa_tip_dismissed_v1';
+function isRunningStandalonePwa() {
+return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function renderGuidePwaTip() {
+const box = document.getElementById('guide-pwa-tip');
+const body = document.getElementById('guide-pwa-tip-body');
+const closeBtn = document.getElementById('guide-pwa-tip-close');
+if (!box || !body) return;
+let dismissed = false;
+try { dismissed = localStorage.getItem(PWA_TIP_DISMISSED_KEY) === '1'; } catch (e) {}
+if (isRunningStandalonePwa() || dismissed) {
+box.style.display = 'none';
+return;
+}
+const isEn = getGuideLang() === 'en';
+body.innerHTML = isEn
+? '<strong>📱 Best in PWA Home Screen Mode (iPhone / Android)</strong>In Safari, tap <strong>Share ⎙ ➔ Add to Home Screen</strong> to hide the browser bar so cards, radar swipe &amp; QR scanner render cleaner.'
+: '<strong>📱 iPhone 推薦「加到主畫面」用 PWA 全螢幕，畫面更乾淨！</strong>在 Safari 點底部 <strong>「分享」圖示 ⎙ ➔「加入主畫面」</strong>，可隱藏網址列，滑卡、掃碼與編輯體驗最完整、離線也能用。';
+if (closeBtn) closeBtn.innerText = isEn ? 'Got it ✕' : '知道了 ✕';
+box.style.display = 'flex';
+}
+function dismissGuidePwaTip() {
+try { localStorage.setItem(PWA_TIP_DISMISSED_KEY, '1'); } catch (e) {}
+const box = document.getElementById('guide-pwa-tip');
+if (box) box.style.display = 'none';
 }
 applyGuideLocaleUI();
 loadProfileState();
