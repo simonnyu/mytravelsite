@@ -773,9 +773,9 @@ callout2: `<strong>Lv.2 免綁卡推薦：2 分鐘開通免費 AI ＋ 商業實�
 <div class="api-mini-card">
 <strong>🗺️ 免費 TomTom 實店圖資（免綁卡）</strong>
 <ol class="api-step-list">
-<li>點下方按鈕免費註冊（<strong>免信用卡</strong>）</li>
-<li>建立 App ➔ 勾選 <strong>Search API</strong> ➔ 複製 Key</li>
-<li>貼入主 App「圖資」分頁並按實測</li>
+<li>點下方按鈕點 <strong>Sign Up</strong> 註冊（免信用卡）並<strong>完成信箱驗證</strong></li>
+<li>進後台 <strong>Keys ➔ API &amp; SDK Keys</strong>，直接複製預設 <strong>My first API key</strong></li>
+<li>貼入主 App「圖資」分頁並按實測（選配：點金鑰 <code>...</code> ➔ Edit ➔ Domain Whitelist 貼純網域）</li>
 </ol>
 <div class="api-link-row">
 <a href="https://developer.tomtom.com/" target="_blank" rel="noopener" class="api-link-btn primary">🚀 前往 TomTom 申請 ↗</a>
@@ -878,9 +878,9 @@ callout2: `<strong>Lv.2 Free &amp; No Credit Card: 2-Min AI + Commercial POI Set
 <div class="api-mini-card">
 <strong>🗺️ Free TomTom POIs (No Card)</strong>
 <ol class="api-step-list">
-<li>Tap below to sign up free (<strong>no credit card</strong>)</li>
-<li>Create an App ➔ check <strong>Search API</strong> ➔ copy Key</li>
-<li>Paste in the App <strong>Maps</strong> tab &amp; test</li>
+<li>Tap below ➔ <strong>Sign Up</strong> free (no card) &amp; <strong>verify email</strong></li>
+<li>Go to <strong>Keys ➔ API &amp; SDK Keys</strong> &amp; copy default <strong>My first API key</strong></li>
+<li>Paste in App <strong>Maps</strong> tab &amp; test (optional: <code>...</code> ➔ Edit ➔ Domain Whitelist hostname)</li>
 </ol>
 <div class="api-link-row">
 <a href="https://developer.tomtom.com/" target="_blank" rel="noopener" class="api-link-btn primary">🚀 Open TomTom Portal ↗</a>
@@ -1677,10 +1677,14 @@ try { document.execCommand('copy'); showToast(doneMsg); } catch (e) {}
 document.body.removeChild(ta);
 }
 function copyOriginForApi(withWildcard) {
-const origin = window.location.origin;
-const val = withWildcard ? (origin + '/*') : origin;
 const isEn = getGuideLang() === 'en';
-copyGuideText(val, (isEn ? '✓ Copied domain: ' : '✓ 已複製白名單網址：') + val);
+if (withWildcard) {
+const val = window.location.origin + '/*';
+copyGuideText(val, (isEn ? '✓ Copied domain rule: ' : '✓ 已複製網域規則：') + val);
+return;
+}
+const host = window.location.hostname || 'localhost';
+copyGuideText(host, (isEn ? '✓ Copied TomTom hostname (no https://): ' : '✓ 已複製 TomTom 純網域（不含 https://）：') + host);
 }
 function copyConversionPrompt() {
 const text = buildConversionPrompt();
