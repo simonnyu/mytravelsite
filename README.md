@@ -18,13 +18,13 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 * **Data stays on your device:** No backend server or database. Itineraries, packing checklists, favorites, and preferences are stored locally in the browser's `localStorage` (with LZ-UTF16 compression).
 * **Bring Your Own Key (BYOK):** AI and place-search features are optional. Add your own API keys only if needed; browsing itineraries and using basic tools works without any keys.
-* **Real places first, AI curation second:** Nearby discovery prioritizes fetching real venues via **Google Places API (New)**, sorting them locally by distance and operating status before asking AI to summarize key details—helping reduce the risk of closed or hallucinated places.
+* **Real places first, AI curation second (Dual-Track BYOK Maps):** Nearby discovery fetches real commercial venues via either **TomTom Search API v2** (free developer tier, no credit card, with Domain Whitelist support) or **Google Places API (New)** (optional Pro track with ratings and live open status), keeping each provider's results and branding cleanly separated before asking AI to curate highlights.
 
 ### Key Features
 
-* **Portable Itinerary & Travel Wallet:** Countdown dashboard, daily timeline, flight cards (with public route lookup), hotel stays with local-language taxi show cards, weather, currency converter, budget overview, and packing checklist.
-* **Traveler Preferences & Trip Generator (`guide.html`):** Bilingual tap-based setup to capture travel pace and preferences, helping turn either an existing draft (J-type planners) or a flights-and-hotels outline (P-type flexible travelers) into compatible trip JSON.
-* **Nearby Radar & Swipe Picking:** Caches scanned nearby spots locally (400m spatial reuse, strictly capped at ≤30 days per Google Maps Platform terms), estimates distance and detour effort, and lets you review candidates in a swipe deck or grouped list; place drawers also support quick on-demand summaries.
+* **Portable Itinerary, Smart Insertion & Live Tools:** Countdown dashboard, daily timeline with anchor-aware smart spot insertion (suggests the best day and preceding stop, with inline reorder/relocate/delete and editable day notes behind a collapsible edit toggle), flight cards (public route lookup), hotel local-language taxi show cards, weather, live currency converter, **categorized expense ledger** (1-tap log from FX converter), editable packing checklist, trip notes, emergency SOS cards, and a unified **Settings** tab.
+* **Traveler Preferences & Trip Generator (`guide.html`):** Bilingual tap-based setup to capture travel pace, optional per-trip conditions/loyalty overrides, and a screenshot-friendly prompt mode—turning either an existing draft (J-type planners) or a flights-and-hotels outline (P-type flexible travelers) into ` ```json ` fenced trip JSON with a 1-step API setup guide.
+* **Nearby Radar & Swipe Picking:** Temporarily caches scanned nearby spots locally on the device (400m spatial reuse with automatic expiration and 1-tap clear), estimates distance and detour effort, and lets you review candidates in a scenario-anchored swipe deck or grouped list; place drawers also support quick on-demand summaries.
 * **Device-to-Device Sync & Companion Matching:** Supports in-app QR codes (multi-frame cycling for larger trips) and plain-text shortcodes so syncing and smart merging can stay inside a home-screen web app while preserving each user's personal checklist, favorites, and settings. Also includes lightweight J/P role separation, daytime gap sync reminders, and companion swipe matching.
 * **Bilingual UI & Translation:** Built-in Traditional Chinese and English interfaces, with optional AI translation between Chinese and English before sharing while keeping coordinates, map links, and local taxi cards intact.
 
@@ -37,23 +37,24 @@ Planning an independent trip often means bouncing between spreadsheets, map book
   * `crypto-vault.js` — Trip schema normalizer and local multi-trip library (`TripVault`).
   * `tc-storage.js` — LZ-UTF16 localStorage wrapper, URL deflate codec, and HTML/URL sanitizers.
   * `tc-i18n.js` — Traditional Chinese / English UI dictionary and AI output language directive.
-  * `tc-views.js` — Dashboard, daily itinerary, flights/hotels, explore lists, budget, and tools views.
-  * `tc-sheet.js` — Native-style bottom sheet, timezone/operating checks, smart lookup, and 3-second spot briefs.
-  * `tc-ai-engine.js` — Dual-engine AI router (Gemini / OpenAI) and Google Places API (New) BYOK client.
-  * `tc-radar-dna.js` — Traveler DNA profile, 6-category swipe deck, Explore AI concierge, and trip workspace.
+  * `tc-views.js` — Dashboard, daily itinerary, flights/hotels, explore lists, budget, categorized expense ledger, tools, and unified settings views.
+  * `tc-sheet.js` — Native-style bottom sheet, timezone/operating checks, smart schedule insertion/reordering, smart lookup, and 3-second spot briefs.
+  * `tc-ai-engine.js` — Dual-engine AI router (Gemini / OpenAI) and dual-track map BYOK client (TomTom Search API v2 & Google Places API (New)).
+  * `tc-settings.js` — Unified AI/map key setup drawer and local multi-trip workspace / export manager.
+  * `tc-radar-dna.js` — Traveler DNA profile, 6-category context-anchored swipe deck, and Explore AI concierge.
   * `tc-qr.js` — Pure-JS offline QR encoder, multi-frame QR player, and in-app camera scanner.
   * `tc-companion.js` & `tc-share-translate.js` — J/P companion matching, smart sync nudges, and AI translation.
 
-### Data, Privacy & Google Places API Policy Notes
+### Data, Privacy & Map API Policy Notes
 
-* Trip data, personal settings, and API keys are stored strictly locally in the browser. Sharing or exporting for companions removes API keys and common booking notes by default.
-* Outbound requests are restricted by HTML Content Security Policy (CSP) to user-configured AI / Google Places services and public utility APIs for weather, exchange rates, and flight routes.
-* **Google Places API (New) Compliance:** When users supply their own Google Places API (New) key, all non-map place lists, swipe cards, and curated results display **Powered by Google** attribution and direct Google Maps links (`googleMapsUri`). Local cache expiration is capped at **30 days maximum** and stored solely for personal offline trip reference, not for redistribution or resale.
+* Trip data, personal settings, and API keys are stored strictly locally in the browser. Companion share exports automatically remove API keys, common booking notes, and personal **expense logs** (`expenses`), while full personal backups keep expenses intact.
+* Outbound requests are restricted by HTML Content Security Policy (CSP) to user-configured AI / TomTom / Google Places services and public utility APIs for weather, exchange rates, and flight routes.
+* **Google Places API (New) & TomTom Compliance:** Results from each provider remain strictly separated and display proper attribution (**Powered by Google** or **© TomTom**) alongside external navigation links. Temporary local caching is stored solely on the user's personal device to reduce redundant queries, includes automatic expiration and a 1-tap clear option, and never builds a shared database or redistributes third-party map data.
 * AI-generated summaries, translations, and time estimates are for reference only. Please confirm live opening hours, prices, and transit updates on-site or via Google Maps.
 
 ### Acknowledgements & Data Sources
 
-* Place search & venue details (BYOK): [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview) — *Powered by Google*
+* Place search & venue details (Dual-Track BYOK): [TomTom Search API v2](https://developer.tomtom.com/) — *© TomTom* & [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview) — *Powered by Google*
 * Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
 * In-app camera QR decoding fallback: [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0)
 * Currency exchange rates: [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api) (CC0-1.0)
@@ -75,13 +76,13 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 * **資料留在各自裝置**：不架設後端伺服器與資料庫，行程、行李勾選、收藏與個人偏好皆存在瀏覽器本機的 `localStorage`（內建 LZ-UTF16 無損壓縮）。
 * **自帶金鑰（BYOK）**：AI 與地點檢索為選配功能，有需要再填入自己的 API Key；未設定金鑰也能正常瀏覽行程與使用基本工具。
-* **先查實店、再由 AI 整理**：探索周邊時優先透過 **Google Places API (New)** 取得實際店家，在前端依距離與營業狀態排序後再請 AI 整理重點，減少直接問 AI 容易遇到已歇業或虛構店家的狀況。
+* **先查實店、再由 AI 整理（雙軌 BYOK 圖資）**：探索周邊時可自由切換 **TomTom Search API v2**（免費免綁信用卡，支援 Domain Whitelist）或 **Google Places API (New)**（選配解鎖星等與即時營業狀態），雙方資料與來源標示完全隔離，取得實店並在前端依距離與營業條件排序後再由 AI 策展重點，大幅降低虛構或已歇業店家的風險。
 
 ### 主要功能
 
-* **隨身行程與票宿整理**：包含看板倒數、每日時間軸、航班資訊（搭配公開航線查詢）、住宿與當地語言司機出示卡、天氣、匯率換算、預算與行李清單。
-* **旅人偏好與行程產生（`guide.html`）**：中英雙語點擊式介面記錄旅遊節奏與偏好，輔助將既有行程草稿（J 人）或僅有機酒的骨架（P 人）整理成對應的行程 JSON。
-* **周邊雷達與滑卡挑選**：本機快取掃描過的周邊店家（400m 商圈復用，依 Google Maps Platform 規範嚴格上限 30 天），在前端估算距離與順路程度後，以滑卡或清單方式挑選口袋名單；單點抽屜內也提供快速重點整理。
+* **隨身行程、智慧插隊與即時工具**：包含看板倒數、每日時間軸（支援依前情提要自動推薦天數與接續節點插隊，並以鉛筆按鈕收合上／下移、改天、兩段式刪除與每日筆記編輯）、航班資訊（搭配公開航線查詢）、住宿與當地語言司機出示卡、天氣、匯率換算、**分類記帳本**（算完匯率一鍵入帳）、可編輯的行李清單／行前筆記／應變聯絡，以及統一的 **⚙️ 設定** 分頁。
+* **旅人偏好與行程產生（`guide.html`）**：中英雙語點擊式介面記錄旅遊節奏，支援**單趟限定條件／會員權益覆寫**與**截圖免打字模式**，輔助將既有草稿（J 人）或僅有機酒的骨架（P 人）產出 ` ```json ` 程式碼區塊格式 JSON，並內附免綁卡 API 一鍵設定指引。
+* **周邊雷達與滑卡挑選**：本機暫存掃描過的周邊店家（400m 商圈復用，附自動到期與一鍵清除），在前端估算距離與順路程度後，以帶前情提要的滑卡或清單挑選口袋名單；單點抽屜內也提供即時重點整理。
 * **裝置間同步與同行配對**：支援 App 內建 QR Code（長行程採多幀輪播）與純文字短碼傳遞，盡量在主畫面網頁 App 內就能完成同步與智慧合併（保留各自的個人紀錄與設定）；亦提供簡單的 J/P 分工、日間空檔同步提醒與旅伴滑卡共識比對。
 * **中英雙語介面與翻譯**：內建繁中與英文介面，分享前可選擇透過 AI 在中英文間翻譯行程文字，同時保留原本的座標、連結與司機字卡。
 
@@ -94,23 +95,24 @@ Planning an independent trip often means bouncing between spreadsheets, map book
   * `crypto-vault.js`：行程資料正規化與本機多行程管理（`TripVault`）。
   * `tc-storage.js`：LZ-UTF16 壓縮儲存、URL 壓縮編解碼與 XSS／URL 淨化工具。
   * `tc-i18n.js`：繁體中文／英文介面辭典與 AI 輸出語言指令。
-  * `tc-views.js`：看板、每日行程、票宿憑證、探索清單、預算與工具視圖。
-  * `tc-sheet.js`：原生感底部抽屜、目的地時區與營業檢查、智慧快查與 3 秒快篩卡。
-  * `tc-ai-engine.js`：雙引擎 AI 路由（Gemini / OpenAI）與 Google Places API (New) BYOK 客戶端。
-  * `tc-radar-dna.js`：旅人畫像、6 大類滑卡引擎、探索 AI 顧問與行程切換工作區。
+  * `tc-views.js`：看板、每日行程、票宿憑證、探索清單、預算、分類記帳、工具與統一設定視圖。
+  * `tc-sheet.js`：原生感底部抽屜、目的地時區與營業檢查、智慧排程插隊／管理、智慧快查與 3 秒快篩卡。
+  * `tc-ai-engine.js`：雙引擎 AI 路由（Gemini / OpenAI）與雙軌圖資 BYOK 客戶端（TomTom Search API v2 與 Google Places API (New)）。
+  * `tc-settings.js`：AI／圖資金鑰設定抽屜與本機多行程工作區／匯出入管理模組。
+  * `tc-radar-dna.js`：旅人畫像、6 大類情境錨點滑卡引擎與探索 AI 顧問。
   * `tc-qr.js`：純 JS 離線 QR 產生器、多幀輪播播放器與 App 內建相機掃碼器。
   * `tc-companion.js`、`tc-share-translate.js`：J/P 旅伴共識配對、空檔同步提醒與 AI 行程翻譯。
 
-### 資料、隱私與 Google Places API 規範提醒
+### 資料、隱私與圖資 API 規範提醒
 
-* 行程資料、個人設定與 API Key 僅保存於使用者瀏覽器本機；匯出或分享給旅伴時會預設移除 API Key 與常見訂位備註。
-* 透過 HTML Content Security Policy（CSP）限制外部連線，僅允許使用者自行設定的 AI / Google Places 服務，以及天氣、匯率、航線等公開查詢介面。
-* **Google Places API (New) 規範標示**：當使用者自帶 Google Places API (New) Key 檢索實店時，所有非地圖檢視之推薦卡片、滑卡與清單皆依法顯示 **Powered by Google** 來源標示並保留 Google Maps 直連連結（`googleMapsUri`）；本機快取效期嚴格上限 **30 天**，且僅供個人行旅離線參考，不作公開散布或轉售用途。
+* 行程資料、個人設定與 API Key 僅保存於使用者瀏覽器本機；匯出「分享版」給旅伴時會預設移除 API Key、常見訂位備註與個人**記帳明細（`expenses`）**，選擇「個人完整備份」則會完整保留。
+* 透過 HTML Content Security Policy（CSP）限制外部連線，僅允許使用者自行設定的 AI／TomTom／Google Places 服務，以及天氣、匯率、航線等公開查詢介面。
+* **Google Places API (New) 與 TomTom 規範遵循**：雙軌圖資結果互不混用，各依來源顯示 **Powered by Google** 或 **© TomTom** 歸屬標示並搭配外部地圖導航連結；本機暫存僅留存於各自裝置以減少重複查詢（附自動過期與一鍵清除功能），絕不建構共用圖資資料庫、公開散布或轉售。
 * AI 整理的重點、翻譯與時間估算僅供參考，實際營業狀態、票價與交通變動仍以現場或 Google Maps 公告為準。
 
 ### 開源工具與資料來源致謝
 
-* 地點檢索與商家資料（BYOK）：[Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview) — *Powered by Google*
+* 地點檢索與商家資料（雙軌 BYOK）：[TomTom Search API v2](https://developer.tomtom.com/)（*© TomTom*）＆ [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview)（*Powered by Google*）
 * 氣象資料：[Open-Meteo](https://open-meteo.com/)（CC BY 4.0）
 * 內建相機 QR 解碼備援：[jsQR](https://github.com/cozmo/jsQR)（Apache-2.0）
 * 匯率資料：[fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api)（CC0-1.0）
