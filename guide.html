@@ -1583,7 +1583,7 @@ const must = rawMust || (screenshotMode
 ? (isEn ? 'Extract from attached spot/note screenshots if any, otherwise curate from Traveler DNA' : '若有附美食或景點截圖請優先納入；否則依我的畫像自由嚴選')
 : (isEn ? 'None, curate from my Traveler DNA' : '無，請依我的畫像自由嚴選'));
 if (isEn) {
-return `You are a seasoned independent travel planner. I only have flights/hotels (or booking screenshots) so far. Build a tailored, non-touristy itinerary strictly matching my Traveler DNA and output ONLY valid JSON matching the Travel Compass schema (no intro or extra commentary).
+return `You are a seasoned independent travel planner. I only have flights/hotels (or booking screenshots) so far. Build a tailored, non-touristy itinerary strictly matching my Traveler DNA and output valid JSON inside a single \`\`\`json ... \`\`\` Markdown code block (for 1-tap Copy button; NO extra prose outside the code block).
 [TRAVELER DNA]
 ${dnaText}
 ${overrideBlockEn}${screenshotRulesEn}[TRIP SKELETON]
@@ -1596,11 +1596,11 @@ ${overrideBlockEn}${screenshotRulesEn}[TRIP SKELETON]
 1. Group stops geographically around each night's hotel coordinates; do not jump across distant districts on the same day.
 2. Respect my pace and J/P style; leave open exploration windows if flexible/P-style, with accurate lat/lon and coords.
 3. Use real places only and pre-populate 12–20 nearby backup spots across poi_database & theme_guide (with lat, lon, hours, closed, signature) around each night's hotel so travelers can browse offline without any API key.
-4. Write all text in natural, concise English with lat/lon, area, and map_url.
+4. Write all text in natural, concise English with lat/lon, area, and map_url. Output inside one \`\`\`json code block only (never raw inline prose).
 [JSON SCHEMA]
 ${buildJsonSchemaSkeleton(cur)}`;
 }
-return `你是資深自由行規劃總監。我目前只有機票與飯店${screenshotMode ? '（與訂位／參考截圖）' : '骨架'}，尚未排詳細行程。請嚴格依據我的【30 秒旅人畫像】為我規劃一版「去觀光團公版、真正貼合我個性」的初版行程，並直接輸出符合「隨身旅圖」格式的純合法 JSON（不要任何前言、解釋或 Markdown 圍欄之外的多餘說明）。
+return `你是資深自由行規劃總監。我目前只有機票與飯店${screenshotMode ? '（與訂位／參考截圖）' : '骨架'}，尚未排詳細行程。請嚴格依據我的【30 秒旅人畫像】為我規劃一版「去觀光團公版、真正貼合我個性」的初版行程，並務必將最終合法 JSON 包在單一個 \`\`\`json ... \`\`\` 程式碼區塊內輸出（方便手機一鍵複製，不要輸出成一般內文，程式碼區塊外也不要任何前言或解說）。
 【我的 30 秒旅人畫像（最高指導原則）】
 ${dnaText}
 ${overrideBlockZh}${screenshotRulesZh}【本趟行程骨架】
@@ -1613,7 +1613,7 @@ ${overrideBlockZh}${screenshotRulesZh}【本趟行程骨架】
 1. 以每日下榻飯店座標為圓心安排順路分區，絕不把不同區域的熱門打卡點硬塞同一天。
 2. 嚴格遵守我的「行程緊湊度」與「J/P 規劃習慣」：若偏 P 或彈性版，每天刻意保留 1–2 段「自由探索／現地雷達挖寶」彈性時段，並預填精準經緯度 lat/lon 與 coords，方便我到當地直接用 App 滑卡補點。
 3. 嚴格遵守「探店傾向」與「排隊／禁忌底線」，所有地點皆須為真實存在的店家或景點，並於 poi_database 與 theme_guide 預先收錄 12–20 間飯店／動線周邊順路備案（含 lat、lon、hours、closed、signature），讓旅人無須綁定任何 API Key 也能直接在 App 內離線滑卡探店！
-4. 全部使用台灣繁體中文（zh-TW），每一天與每個站點務必填寫正確經緯度 coords / lat / lon 與 Google Maps 搜尋連結 map_url。
+4. 全部使用台灣繁體中文（zh-TW），每一天與每個站點務必填寫正確經緯度 coords / lat / lon 與 Google Maps 搜尋連結 map_url；務必整段包在 \`\`\`json ... \`\`\` 程式碼框內回覆。
 【嚴格輸出 JSON 結構範本】
 ${buildJsonSchemaSkeleton(cur)}`;
 }
@@ -1625,7 +1625,7 @@ const carriedLines = window._guideSkelDirty ? [
 (document.getElementById('p-hotels').value || '').trim() ? `- ${isEn ? 'Hotels' : '下榻飯店'}：${document.getElementById('p-hotels').value.trim()}` : ''
 ].filter(Boolean).join('\n') : '';
 if (isEn) {
-return `Convert my raw travel itinerary (${screenshotMode ? 'uploaded screenshots and/or notes' : 'spreadsheet/notes'}) into a pure valid JSON object for Travel Compass (no intro or extra commentary).
+return `Convert my raw travel itinerary (${screenshotMode ? 'uploaded screenshots and/or notes' : 'spreadsheet/notes'}) into a valid JSON object for Travel Compass, wrapped inside a single \`\`\`json ... \`\`\` Markdown code block (for 1-tap Copy; NO raw inline prose or extra commentary outside the code block).
 [TRAVELER DNA]
 ${dnaText}
 ${overrideBlockEn}${screenshotRulesEn}${carriedLines ? `\n[TRIP SKELETON CONTEXT]\n${carriedLines}` : ''}
@@ -1633,14 +1633,14 @@ ${overrideBlockEn}${screenshotRulesEn}${carriedLines ? `\n[TRIP SKELETON CONTEXT
 1. Preserve all days, dates (YYYY-MM-DD), flights, hotels, and schedule items.
 2. Add accurate "coords" ("lat,lon"), "lat", "lon", "area", and "map_url".
 3. Organize dining/cafes/spots into "poi_database" and "theme_guide" with opening/closure notes.
-4. Write all output in clear, natural English with currency "${cur}".
+4. Write all output in clear, natural English with currency "${cur}", wrapped inside one \`\`\`json code block only.
 [JSON SCHEMA]
 ${buildJsonSchemaSkeleton(cur)}
 ${screenshotMode ? 'Read the itinerary / booking screenshots attached in this chat (plus any extra text below):' : 'Paste raw itinerary below:'}
 ---
 ${screenshotMode ? '[Optional extra notes if any — otherwise read directly from attached images]' : '[Paste your spreadsheet or notes here]'}`;
 }
-return `請將我提供的原始旅遊行程（${screenshotMode ? '對話中上傳的行程表／訂房／機票截圖與補充筆記' : 'Excel／表格／文字筆記'}），完整轉換為「隨身旅圖」專用的純合法 JSON 格式（直接輸出 JSON 物件，不要前言與多餘解說）。
+return `請將我提供的原始旅遊行程（${screenshotMode ? '對話中上傳的行程表／訂房／機票截圖與補充筆記' : 'Excel／表格／文字筆記'}），完整轉換為「隨身旅圖」專用的合法 JSON 格式，務必包在單一個 \`\`\`json ... \`\`\` 程式碼區塊內輸出（方便手機一鍵複製，不要輸出成一般內文，區塊外不要前言與解說）。
 【我的 30 秒旅人畫像（請依此補齊貼士、雨天備案與 poi_database 口袋建議）】
 ${dnaText}
 ${overrideBlockZh}${screenshotRulesZh}${carriedLines ? `\n【本趟行程骨架背景】\n${carriedLines}` : ''}
@@ -1648,7 +1648,7 @@ ${overrideBlockZh}${screenshotRulesZh}${carriedLines ? `\n【本趟行程骨架�
 1. 完整保留我原本的每日天數、日期 (YYYY-MM-DD)、航班、飯店與時間軸節點，不可擅自刪減。
 2. 自動為每一天補上正確的 "coords": "緯度,經度"、為每個景點與店家補上精準 "lat"、"lon"、"area" 與 "map_url"。
 3. 將原稿中的口袋美食、咖啡與備案整理進 "poi_database" 與 "theme_guide"，並檢查是否標註公休日。
-4. 全程使用台灣繁體中文（zh-TW），主要幣別設為 "${cur}"。
+4. 全程使用台灣繁體中文（zh-TW），主要幣別設為 "${cur}"；務必整段包在 \`\`\`json ... \`\`\` 程式碼框內回覆。
 【嚴格輸出 JSON 結構範本】
 ${buildJsonSchemaSkeleton(cur)}
 ${screenshotMode ? '以下是我在對話中隨附的行程／訂房／機票截圖（若有補充文字也寫在下方，沒有文字也沒關係，請直接看圖轉換）：' : '以下是我的原始行程內容（請直接開始轉換）：'}
