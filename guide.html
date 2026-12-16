@@ -565,7 +565,7 @@ letter-spacing: -0.02em;
 <section class="card" id="step-1">
 <span class="step-tag" id="g-s1-tag">STEP 01 · 30 SECOND TRAVELER DNA</span>
 <h2 id="g-s1-title">30 秒認識我（全點擊・跨頁自動同步主 App）</h2>
-<p class="muted" id="g-s1-sub">這份設定會直接寫入你手機的本機畫像，同時決定<strong>初版行程生成風格</strong>、<strong>Google Places 發查排序（名店 vs 潛力股）</strong>與<strong>滑卡順路門檻</strong>。</p>
+<p class="muted" id="g-s1-sub">這份設定會直接寫入你的本機偏好，同時決定<strong>初版行程生成風格</strong>、<strong>找店排序偏好（名店 vs 潛力股）</strong>與<strong>滑卡順路門檻</strong>。</p>
 <div class="dna-passport">
 <div class="dna-k" id="g-dna-k">LIVE TRAVELER PASSPORT · 即時同步至主 APP</div>
 <div id="dna-title" class="dna-title">載入中...</div>
@@ -581,7 +581,7 @@ letter-spacing: -0.02em;
 <h2 id="g-s2-title">選擇你的出發狀態，一鍵複製專屬 AI 指令</h2>
 <div class="mode-tabs">
 <button type="button" id="mode-btn-p" class="mode-tab active" onclick="setGuideMode('p')">🎲 我只有機票與飯店（P 人初版生成）</button>
-<button type="button" id="mode-btn-j" class="mode-tab" onclick="setGuideMode('j')">📋 我有行程草稿（J 人轉 JSON）</button>
+<button type="button" id="mode-btn-j" class="mode-tab" onclick="setGuideMode('j')">📋 我有行程草稿（整理匯入）</button>
 </div>
 <div style="margin-bottom:12px;">
 <label id="btn-screenshot-mode" class="chip" style="width:100%; flex-direction:row; justify-content:space-between; align-items:center; padding:10px 12px; gap:10px; cursor:pointer;">
@@ -710,27 +710,27 @@ langBtn: '🌐 EN',
 openApp: '開啟主 App ›',
 themePaper: '☀️ 米色',
 themeDark: '🌙 暗黑',
-heroKicker: 'LOCAL-FIRST · ZERO SERVER · FOR J & P TRAVELERS',
+heroKicker: '免註冊・資料存本機・J／P 人適用',
 heroTitle: '3 分鐘把 AI 變成你的專屬旅遊助理',
-heroSub: '先花 30 秒設定旅人 DNA（自動與主 App 共享並 LZ 壓縮存於本機），不管你是已經排好 Excel 的 <strong>J 人</strong>，還是只訂了機酒還沒排行程的 <strong>P 人</strong>，都能立刻產出專屬自己的行程 JSON。',
-nav1: '<span>STEP 01</span>🧬 30 秒認識我',
-nav2: '<span>STEP 02</span>✨ J／P 人生成指令',
+heroSub: '先點選你的旅遊口味（自動同步主 App），不管你是已經排好行程的 <strong>J 人</strong>，還是只訂了機酒的 <strong>P 人</strong>，都能立刻產出專屬行程帶著走。',
+nav1: '<span>STEP 01</span>✨ 口味偏好',
+nav2: '<span>STEP 02</span>✨ 建立行程指令',
 nav3: '<span>STEP 03</span>🚀 貼上驗收開玩',
 nav4: '<span>STEP 04</span>🧭 免 Key＋選配 AI',
-s1Tag: 'STEP 01 · 30 SECOND TRAVELER DNA',
+s1Tag: 'STEP 01 · 旅遊口味偏好',
 s1Title: '30 秒認識我（全點擊・跨頁自動同步主 App）',
-s1Sub: '這份設定會直接寫入你手機的本機畫像，同時決定<strong>初版行程生成風格</strong>、<strong>Google Places 發查排序（名店 vs 潛力股）</strong>與<strong>滑卡順路門檻</strong>。',
-dnaK: 'LIVE TRAVELER PASSPORT · 即時同步至主 APP',
-saveDna: '✓ 立即同步並儲存畫像',
+s1Sub: '這份設定會直接寫入你的本機偏好，同時決定<strong>初版行程生成風格</strong>、<strong>找店排序偏好（名店 vs 潛力股）</strong>與<strong>滑卡順路門檻</strong>。',
+dnaK: '目前口味設定 · 點選即自動同步',
+saveDna: '✓ 立即同步',
 resetDna: '↺ 重置預設',
-s2Tag: 'STEP 02 · J / P DUAL MODE PROMPT',
+s2Tag: 'STEP 02 · 建立專屬行程',
 s2Title: '選擇你的出發狀態，一鍵複製專屬 AI 指令',
-modeP: '🎲 我只有機票與飯店（P 人初版生成）',
-modeJ: '📋 我有行程草稿（J 人轉 JSON）',
-screenshotOff: '📸 我要附截圖給 AI 讀取（機票／訂房／筆記截圖，欄位可留白免打字）',
+modeP: '🎲 我只有機票與飯店（從零建立）',
+modeJ: '📋 我有行程草稿（整理匯入）',
+screenshotOff: '📸 我要附截圖給 AI 讀取（免打字，直接讀機票／訂房截圖）',
 screenshotOn: '✓ 已開啟截圖讀取模式：可直接貼圖給 AI（下方欄位空白也沒關係）',
 screenshotTip: '✨ <strong>免打字用法</strong>：點擊下方「一鍵複製完整指令」後，去 ChatGPT 或 Gemini 對話框按下「＋」上傳你的<strong>機票確認單、Agoda／Booking 訂房截圖、IG 美食或別人排的行程截圖</strong>一起送出即可，下方文字框留白也沒問題！',
-pIntro: '不用開 Excel！只要填下面 4 格骨架，AI 就會結合你的 <strong>30 秒旅人 DNA</strong>，以飯店為圓心幫你排出「反公版觀光團、預留現地挖寶空檔」的第一版行程：',
+pIntro: '不用開 Excel！只要填下面骨架（或開啟上方截圖模式直接留空），AI 就會依你的口味排出「預留自由探索空檔」的第一版行程：',
 lblPDest: '目的地城市／國家',
 lblPCur: '主要幣別',
 lblPDates: '出發 ～ 回程日期',
@@ -1354,15 +1354,15 @@ TCStorage.setJson(USER_TASTE_PROFILE_KEY, profileState);
 }
 function getRecipePreview(p) {
 const isEn = getGuideLang() === 'en';
-let rank = 'POPULARITY', label = isEn ? 'Classic Favorites (POPULARITY)' : '經典名店派（POPULARITY）';
+let rank = 'POPULARITY', label = isEn ? 'Classic Favorites' : '經典名店派';
 if (p.discoveryStyle === 'gems') {
 rank = 'DISTANCE';
-label = isEn ? 'Hidden Gems (DISTANCE)' : '探店挖潛力股（DISTANCE）';
+label = isEn ? 'Hidden Gems' : '探店挖潛力股';
 } else if (p.discoveryStyle === 'balanced') {
 rank = (p.walkStyle === 'save_energy' || p.tripPace === 'packed') ? 'DISTANCE' : 'POPULARITY';
 label = isEn
-? (rank === 'DISTANCE' ? 'Balanced Route (DISTANCE)' : 'Balanced Mix (POPULARITY)')
-: (rank === 'DISTANCE' ? '均衡順路（DISTANCE）' : '均衡混搭（POPULARITY）');
+? (rank === 'DISTANCE' ? 'Balanced Route' : 'Balanced Mix')
+: (rank === 'DISTANCE' ? '均衡順路' : '均衡混搭');
 }
 let radius = 900;
 if (p.walkStyle === 'save_energy' || p.tripPace === 'packed') radius = 550;
