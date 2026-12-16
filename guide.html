@@ -551,14 +551,10 @@ letter-spacing: -0.02em;
 </div>
 </header>
 <main class="wrap">
-<div id="guide-pwa-tip" class="pwa-tip-card" role="note">
-<div id="guide-pwa-tip-body"></div>
-<button type="button" id="guide-pwa-tip-close" class="pwa-tip-close" onclick="dismissGuidePwaTip()">知道了 ✕</button>
-</div>
 <section class="hero">
-<span class="hero-kicker" id="g-hero-kicker">LOCAL-FIRST · ZERO SERVER · FOR J &amp; P TRAVELERS</span>
+<span class="hero-kicker" id="g-hero-kicker">免註冊 · 資料只存這支手機 · J／P 人皆適用</span>
 <h1 id="g-hero-title">3 分鐘把 AI 變成你的專屬旅遊助理</h1>
-<p class="muted" id="g-hero-sub">先花 30 秒設定旅人 DNA（自動與主 App 共享並 LZ 壓縮存於本機），不管你是已經排好 Excel 的 <strong>J 人</strong>，還是只訂了機酒還沒排行程的 <strong>P 人</strong>，都能立刻產出專屬自己的行程 JSON。</p>
+<p class="muted" id="g-hero-sub">先點選你的旅遊口味（自動同步主 App），不管你是已經排好行程的 <strong>J 人</strong>，還是只訂了機酒的 <strong>P 人</strong>，都能立刻產出專屬行程帶著走。</p>
 <div class="nav-steps">
 <a href="#step-1" class="nav-step" id="g-nav-1"><span>STEP 01</span>🧬 30 秒認識我</a>
 <a href="#step-2" class="nav-step" id="g-nav-2"><span>STEP 02</span>✨ J／P 人生成指令</a>
@@ -577,7 +573,6 @@ letter-spacing: -0.02em;
 </div>
 <div id="dna-form-root"></div>
 <div class="btn-row" style="margin-top:8px;">
-<button type="button" class="btn emerald" id="g-save-dna-btn" onclick="saveProfileManual()">✓ 立即同步並儲存畫像</button>
 <button type="button" class="btn" id="g-reset-dna-btn" onclick="resetProfileGuide()">↺ 重置預設</button>
 </div>
 </section>
@@ -589,17 +584,18 @@ letter-spacing: -0.02em;
 <button type="button" id="mode-btn-j" class="mode-tab" onclick="setGuideMode('j')">📋 我有行程草稿（J 人轉 JSON）</button>
 </div>
 <div style="margin-bottom:12px;">
-<button type="button" id="btn-screenshot-mode" class="chip" onclick="toggleScreenshotMode()" style="width:100%; flex-direction:row; justify-content:center; padding:9px 12px; gap:6px;">
-📸 我要附截圖給 AI 讀取（機票／訂房／筆記截圖，欄位可留白免打字）
-</button>
+<label id="btn-screenshot-mode" class="chip" style="width:100%; flex-direction:row; justify-content:space-between; align-items:center; padding:10px 12px; gap:10px; cursor:pointer;">
+<span id="btn-screenshot-lbl" style="font-weight:700;">📸 我要附截圖給 AI 讀取（免打字，直接讀機票／訂房截圖）</span>
+<input type="checkbox" id="chk-screenshot-mode" onchange="toggleScreenshotMode()" style="width:18px; height:18px; accent-color:var(--accent); flex-shrink:0;">
+</label>
 <div id="screenshot-tip-box" class="callout" style="display:none; margin-top:8px; font-size:0.78rem;"></div>
 </div>
 <div id="pane-mode-p">
-<p class="muted" id="g-p-intro">不用開 Excel！只要填下面 4 格骨架，AI 就會結合你的 <strong>30 秒旅人 DNA</strong>，以飯店為圓心幫你排出「反公版觀光團、預留現地挖寶空檔」的第一版行程：</p>
-<div class="field-grid">
+<p class="muted" id="g-p-intro">不用開 Excel！只要填下面骨架（或開啟上方截圖模式直接留空），AI 就會依你的口味排出「預留自由探索空檔」的第一版行程：</p>
+<div id="p-fields-grid" class="field-grid">
 <div class="field">
 <label for="p-dest" id="lbl-p-dest">目的地城市／國家</label>
-<input type="text" id="p-dest" value="Bangkok, Thailand" placeholder="例：東京、仙台、布拉格、曼谷" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
+<input type="text" id="p-dest" value="" placeholder="例：東京、仙台、布拉格、曼谷" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
 </div>
 <div class="field">
 <label for="p-cur" id="lbl-p-cur">主要幣別</label>
@@ -616,15 +612,15 @@ letter-spacing: -0.02em;
 </div>
 <div class="field">
 <label for="p-dates" id="lbl-p-dates">出發 ～ 回程日期</label>
-<input type="text" id="p-dates" value="2026-11-06 ~ 2026-11-10 (5 days 4 nights)" placeholder="例：2026-12-20 ~ 2026-12-25 (6天5夜)" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
+<input type="text" id="p-dates" value="" placeholder="例：2026-12-20 ~ 2026-12-25 (6天5夜)" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
 </div>
 <div class="field">
 <label for="p-flights" id="lbl-p-flights">航班去回時間（選填）</label>
-<input type="text" id="p-flights" value="Arrive BKK 09:00; Depart 17:30" placeholder="例：JX802 去程 08:30、回程 19:20" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
+<input type="text" id="p-flights" value="" placeholder="例：JX802 去程 08:30、回程 19:20" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
 </div>
 <div class="field full">
 <label for="p-hotels" id="lbl-p-hotels">下榻飯店與住宿晚數（以飯店為圓心排順路動線）</label>
-<input type="text" id="p-hotels" value="Day 1-2 Thong Lo design hotel; Day 3-4 Chao Phraya riverside hotel" placeholder="例：Day 1-3 新宿飯店；Day 4-5 上野飯店" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
+<input type="text" id="p-hotels" value="" placeholder="例：Day 1-3 新宿飯店；Day 4-5 上野飯店" oninput="window._guideSkelDirty=true; refreshPromptPreview()">
 </div>
 <div class="field full">
 <label for="p-must" id="lbl-p-must">0–3 個一定要去或想吃的口袋點（選填，可留空）</label>
@@ -817,16 +813,16 @@ callout2: `<strong>Lv.2 免綁卡推薦：2 分鐘開通免費 AI ＋ 商業實�
 callout3: '🔒 <strong>隱私與風險透明度</strong>：本站無後端、無資料庫、無廣告追蹤碼，並於 HTML 層級啟用嚴格 <strong>Content Security Policy (CSP)</strong> 連線白名單。請勿在公用電腦綁定個人 API Key；AI 產出之攻略文字僅供決策參考，現場營業與排隊狀況請以 Google Maps 最新公告為準。',
 q1: '1. 這趟的身分與同行者',
 q2a: '2A. 規劃習慣（J / P 風格）',
-q2b: '2B. 行程緊湊度（獨立維度）',
-q3: '3. 全球通用興趣（可複選 2–4 項，直接收斂發查類別）',
-q4a: '4A. 探店風格（鎖定 Google Places 名店或潛力股排序）',
+q2b: '2B. 每天想排多滿？',
+q3: '3. 最想逛／想吃的類型（可複選，決定優先推薦的類型）',
+q4a: '4A. 找店偏好（人氣名店 ／ 在地小店）',
 q4b: '4B. 三條現場底線（消費 ／ 排隊 ／ 體力）',
 q5: '5. 地雷避開與飲食禁忌（可複選）＋ 一句話補充',
 notePh: '選填：例「不吃香菜、喜歡老建築與獨立書店、晚上想找安靜酒吧」',
 planMap: { j_plan: '精密策劃型', balanced: '骨幹留白型', p_free: '隨興探索型' },
 paceMap: { packed: '高效率行軍', moderate: '順遊平衡', flexible: '彈性機動', slow: '慢活細品' },
 discMap: { popular: '名店派', balanced: '混搭派', gems: '潛力探店派' },
-recipeTpl: (label, radius, count) => `<span>📡 Places 發查配方：<strong>${esc(label)}</strong></span><span>📏 預設半徑：<strong>${radius}m</strong></span><span>🎯 鎖定興趣：<strong>${count} 項</strong></span>`,
+recipeTpl: (label, _radius, count) => `<span>✨ 找店偏好：<strong>${esc(label)}</strong></span><span>🎯 已選興趣：<strong>${count} 項</strong></span>`,
 aiLangRule: '全部使用台灣繁體中文（zh-TW）'
 },
 en: {
@@ -939,16 +935,16 @@ callout2: `<strong>Lv.2 Free &amp; No Credit Card: 2-Min AI + Commercial POI Set
 callout3: '🔒 <strong>Privacy & Transparency</strong>: Zero backend servers, zero databases, zero ad trackers, and strict HTML <strong>Content Security Policy (CSP)</strong>. Never enter personal API keys on shared computers; AI travel tips are for reference—check Google Maps for live hours and closures.',
 q1: '1. Travel Role & Companions',
 q2a: '2A. Planning Style (J / P)',
-q2b: '2B. Daily Pace',
-q3: '3. Core Interests (Pick 2–4 to focus discovery)',
-q4a: '4A. Discovery Style (Places Popularity vs. Distance)',
+q2b: '2B. How Packed Each Day?',
+q3: '3. Core Interests (Pick 2–4 to shape recommendations)',
+q4a: '4A. Discovery Style (Classic vs. Local Gems)',
 q4b: '4B. Three Field Thresholds (Spend / Queue / Walking)',
 q5: '5. Avoidances & Dietary Notes + Custom Note',
 notePh: 'Optional: e.g. No cilantro, love historic architecture & indie bookstores, quiet evening bars',
 planMap: { j_plan: 'Structured Planner', balanced: 'Anchor + Flex', p_free: 'Spontaneous Explorer' },
 paceMap: { packed: 'High-Pace Packed', moderate: 'Balanced Flow', flexible: 'Flexible Open', slow: 'Slow & Unhurried' },
 discMap: { popular: 'Classic Favorites', balanced: 'Balanced Mix', gems: 'Hidden Gems' },
-recipeTpl: (label, radius, count) => `<span>📡 Places Recipe: <strong>${esc(label)}</strong></span><span>📏 Default Radius: <strong>${radius}m</strong></span><span>🎯 Interests: <strong>${count}</strong></span>`,
+recipeTpl: (label, _radius, count) => `<span>✨ Style: <strong>${esc(label)}</strong></span><span>🎯 Interests: <strong>${count}</strong></span>`,
 aiLangRule: 'Write all JSON titles, descriptions, and tips in clear, natural English'
 }
 };
@@ -1165,18 +1161,22 @@ function updateScreenshotUiState() {
 const lang = getGuideLang();
 const cp = GUIDE_COPY[lang] || GUIDE_COPY['zh-TW'];
 const btn = document.getElementById('btn-screenshot-mode');
+const lbl = document.getElementById('btn-screenshot-lbl');
+const chk = document.getElementById('chk-screenshot-mode');
 const tip = document.getElementById('screenshot-tip-box');
-if (btn) {
-btn.classList.toggle('active', screenshotMode);
-btn.textContent = screenshotMode ? cp.screenshotOn : cp.screenshotOff;
-}
+const grid = document.getElementById('p-fields-grid');
+if (btn) btn.classList.toggle('active', screenshotMode);
+if (lbl) lbl.textContent = screenshotMode ? cp.screenshotOn : cp.screenshotOff;
+if (chk) chk.checked = Boolean(screenshotMode);
+if (grid) grid.style.display = screenshotMode ? 'none' : '';
 if (tip) {
 tip.style.display = screenshotMode ? 'block' : 'none';
 if (screenshotMode) tip.innerHTML = cp.screenshotTip;
 }
 }
 function toggleScreenshotMode() {
-screenshotMode = !screenshotMode;
+const chk = document.getElementById('chk-screenshot-mode');
+screenshotMode = chk ? Boolean(chk.checked) : !screenshotMode;
 if (screenshotMode) {
 Object.entries(GUIDE_SAMPLE_DEFAULTS).forEach(([id, sampleVal]) => {
 const el = document.getElementById(id);
@@ -1397,7 +1397,9 @@ document.getElementById('dna-form-root').innerHTML = `
 <div class="q-label">${esc(cp.q3)}</div>
 <div class="chip-wrap">${opts.interests.map(o => mkChip(d.interests.includes(o.id), `toggleDna('interests','${esc(o.id)}')`, o.label)).join('')}</div>
 </div>
-<div class="q-block">
+<details style="margin-top:10px; border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:var(--bg-card-alt);">
+<summary style="cursor:pointer; font-size:0.84rem; font-weight:800; color:var(--text-main);">${lang === 'en' ? '⚙️ More Preferences (Optional: Budget, Queues, Walking & Dietary)' : '⚙️ 更多細節偏好（選填：預算、排隊、步數與飲食禁忌）'}</summary>
+<div class="q-block" style="margin-top:10px;">
 <div class="q-label">${esc(cp.q4a)}</div>
 <div class="grid-3 grid-stack-xs">${opts.discoveryStyles.map(o => mkChip(d.discoveryStyle === o.id, `pickDna('discoveryStyle','${o.id}')`, o.label, o.sub)).join('')}</div>
 </div>
@@ -1410,11 +1412,12 @@ document.getElementById('dna-form-root').innerHTML = `
 <div class="q4b-sublabel">${lang === 'en' ? 'Walking Pace' : '步行移動'}</div>
 <div class="grid-3">${opts.walks.map(o => mkChip(d.walkStyle === o.id, `pickDna('walkStyle','${o.id}')`, o.label)).join('')}</div>
 </div>
-<div class="q-block">
+<div class="q-block" style="margin-bottom:0;">
 <div class="q-label">${esc(cp.q5)}</div>
 <div class="chip-wrap" style="margin-bottom:8px;">${opts.avoids.map(a => { const enMap = { '避開觀光團打卡店': 'Skip tourist traps', '避開連鎖速食': 'No fast-food chains', '不排 10:00 前早鳥': 'No early <10:00 rush', '下雨室內優先': 'Indoor rain backup', '不愛預約綁死': 'Avoid rigid bookings', '不吃牛': 'No beef', '不吃豬': 'No pork', '不吃海鮮／生食': 'No raw seafood', '蔬食／素食': 'Vegetarian', '不吃辣': 'No spicy food', '推車／無障礙優先': 'Stroller / step-free priority' }; const disp = lang === 'en' ? (enMap[a] || a) : a; return mkChip(d.customAvoids.includes(a), `toggleDna('customAvoids','${esc(a)}')`, disp); }).join('')}</div>
 <div class="field"><input type="text" id="dna-note-inp" placeholder="${esc(cp.notePh)}" value="${esc(d.customNote)}" oninput="updateDnaNote(this.value)"></div>
 </div>
+</details>
 `;
 refreshPromptPreview();
 }
