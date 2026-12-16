@@ -18,7 +18,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 * **Data stays on your device:** No backend server or database. Itineraries, packing checklists, favorites, and preferences are stored locally in the browser's `localStorage` (with LZ-UTF16 compression).
 * **Bring Your Own Key (BYOK):** AI and place-search features are optional. Add your own API keys only if needed; browsing itineraries and using basic tools works without any keys.
-* **Real places first, AI curation second (Dual-Track BYOK Maps):** Nearby discovery fetches real commercial venues via either **TomTom Search API v2** (free developer tier, no credit card, with Domain Whitelist support) or **Google Places API (New)** (optional Pro track with ratings and live open status), keeping each provider's results and branding cleanly separated before asking AI to curate highlights.
+* **Real places first, AI curation second (Tri-Track BYOK Maps + 0-Key Pocket):** Nearby discovery works with **0 API keys** (swiping unscheduled backup spots from your trip JSON plus a context-aware Google Maps rescue loop) or via your own **Geoapify** (3,000 req/day free, no credit card), **TomTom Search API v2** (free developer tier, no credit card), or **Google Places API (New)** (optional Pro track with ratings and live open status). When using Gemini without a map key, strict anti-hallucination guardrails forbid guessing live "Open Now" status and mark hours as unverified.
 
 ### Key Features
 
@@ -39,7 +39,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
   * `tc-i18n.js` — Traditional Chinese / English UI dictionary and AI output language directive.
   * `tc-views.js` — Dashboard, daily itinerary, flights/hotels, explore lists, budget, categorized expense ledger, tools, and unified settings views.
   * `tc-sheet.js` — Native-style bottom sheet, timezone/operating checks, smart schedule insertion/reordering, smart lookup, and 3-second spot briefs.
-  * `tc-ai-engine.js` — Dual-engine AI router (Gemini / OpenAI) and dual-track map BYOK client (TomTom Search API v2 & Google Places API (New)).
+  * `tc-ai-engine.js` — Dual-engine AI router (Gemini / OpenAI) and tri-track map BYOK client (Geoapify Places, TomTom Search API v2 & Google Places API (New)).
   * `tc-settings.js` — Unified AI/map key setup drawer and local multi-trip workspace / export manager.
   * `tc-radar-dna.js` — Traveler DNA profile, 6-category context-anchored swipe deck, and Explore AI concierge.
   * `tc-qr.js` — Pure-JS offline QR encoder, multi-frame QR player, and in-app camera scanner.
@@ -48,13 +48,13 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 ### Data, Privacy & Map API Policy Notes
 
 * Trip data, personal settings, and API keys are stored strictly locally in the browser. Companion share exports automatically remove API keys, common booking notes, and personal **expense logs** (`expenses`), while full personal backups keep expenses intact.
-* Outbound requests are restricted by HTML Content Security Policy (CSP) to user-configured AI / TomTom / Google Places services and public utility APIs for weather, exchange rates, and flight routes.
-* **Google Places API (New) & TomTom Compliance:** Results from each provider remain strictly separated and display proper attribution (**Powered by Google** or **© TomTom**) alongside external navigation links. Temporary local caching is stored solely on the user's personal device to reduce redundant queries, includes automatic expiration and a 1-tap clear option, and never builds a shared database or redistributes third-party map data.
+* Outbound requests are restricted by HTML Content Security Policy (CSP) to user-configured AI / Geoapify / TomTom / Google Places services and public utility APIs for weather, exchange rates, and flight routes.
+* **Google Places API (New), Geoapify & TomTom Compliance:** Results from each provider remain strictly separated and display proper attribution (**Powered by Google**, **Powered by Geoapify**, or **© TomTom**) alongside external navigation links. Temporary local caching is stored solely on the user's personal device to reduce redundant queries, includes automatic expiration and a 1-tap clear option, and never builds a shared database or redistributes third-party map data.
 * AI-generated summaries, translations, and time estimates are for reference only. Please confirm live opening hours, prices, and transit updates on-site or via Google Maps.
 
 ### Acknowledgements & Data Sources
 
-* Place search & venue details (Dual-Track BYOK): [TomTom Search API v2](https://developer.tomtom.com/) — *© TomTom* & [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview) — *Powered by Google*
+* Place search & venue details (Tri-Track BYOK): [Geoapify Places](https://www.geoapify.com/) — *Powered by Geoapify*, [TomTom Search API v2](https://developer.tomtom.com/) — *© TomTom* & [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview) — *Powered by Google*
 * Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
 * In-app camera QR decoding fallback: [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0)
 * Currency exchange rates: [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api) (CC0-1.0)
@@ -76,7 +76,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 * **資料留在各自裝置**：不架設後端伺服器與資料庫，行程、行李勾選、收藏與個人偏好皆存在瀏覽器本機的 `localStorage`（內建 LZ-UTF16 無損壓縮）。
 * **自帶金鑰（BYOK）**：AI 與地點檢索為選配功能，有需要再填入自己的 API Key；未設定金鑰也能正常瀏覽行程與使用基本工具。
-* **先查實店、再由 AI 整理（雙軌 BYOK 圖資）**：探索周邊時可自由切換 **TomTom Search API v2**（免費免綁信用卡，支援 Domain Whitelist）或 **Google Places API (New)**（選配解鎖星等與即時營業狀態），雙方資料與來源標示完全隔離，取得實店並在前端依距離與營業條件排序後再由 AI 策展重點，大幅降低虛構或已歇業店家的風險。
+* **先查實店、再由 AI 整理（三軌 BYOK 圖資＋0 Key 離線備案）**：探索周邊即使 **0 金鑰** 也能直接滑行程內建備案點並透過「情境補位卡」一鍵跳原生 Google Maps 確認實況；若想在 App 內直接掃實店，可自由切換 **Geoapify**（每日 3,000 次免費、免綁信用卡）、**TomTom Search API v2**（免費免綁信用卡）或 **Google Places API (New)**（選配解鎖星等與即時營業狀態）。只有 Gemini 而無圖資 Key 時，系統會強制鎖定防幻覺護欄，禁止猜測「今日營業中」並清楚標示公休待確認。
 
 ### 主要功能
 
@@ -97,7 +97,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
   * `tc-i18n.js`：繁體中文／英文介面辭典與 AI 輸出語言指令。
   * `tc-views.js`：看板、每日行程、票宿憑證、探索清單、預算、分類記帳、工具與統一設定視圖。
   * `tc-sheet.js`：原生感底部抽屜、目的地時區與營業檢查、智慧排程插隊／管理、智慧快查與 3 秒快篩卡。
-  * `tc-ai-engine.js`：雙引擎 AI 路由（Gemini / OpenAI）與雙軌圖資 BYOK 客戶端（TomTom Search API v2 與 Google Places API (New)）。
+  * `tc-ai-engine.js`：雙引擎 AI 路由（Gemini / OpenAI）與三軌圖資 BYOK 客戶端（Geoapify、TomTom Search API v2 與 Google Places API (New)）。
   * `tc-settings.js`：AI／圖資金鑰設定抽屜與本機多行程工作區／匯出入管理模組。
   * `tc-radar-dna.js`：旅人畫像、6 大類情境錨點滑卡引擎與探索 AI 顧問。
   * `tc-qr.js`：純 JS 離線 QR 產生器、多幀輪播播放器與 App 內建相機掃碼器。
@@ -106,13 +106,13 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 ### 資料、隱私與圖資 API 規範提醒
 
 * 行程資料、個人設定與 API Key 僅保存於使用者瀏覽器本機；匯出「分享版」給旅伴時會預設移除 API Key、常見訂位備註與個人**記帳明細（`expenses`）**，選擇「個人完整備份」則會完整保留。
-* 透過 HTML Content Security Policy（CSP）限制外部連線，僅允許使用者自行設定的 AI／TomTom／Google Places 服務，以及天氣、匯率、航線等公開查詢介面。
-* **Google Places API (New) 與 TomTom 規範遵循**：雙軌圖資結果互不混用，各依來源顯示 **Powered by Google** 或 **© TomTom** 歸屬標示並搭配外部地圖導航連結；本機暫存僅留存於各自裝置以減少重複查詢（附自動過期與一鍵清除功能），絕不建構共用圖資資料庫、公開散布或轉售。
+* 透過 HTML Content Security Policy（CSP）限制外部連線，僅允許使用者自行設定的 AI／Geoapify／TomTom／Google Places 服務，以及天氣、匯率、航線等公開查詢介面。
+* **Google Places API (New)、Geoapify 與 TomTom 規範遵循**：三軌圖資結果互不混用，各依來源顯示 **Powered by Google**、**Powered by Geoapify** 或 **© TomTom** 歸屬標示並搭配外部地圖導航連結；本機暫存僅留存於各自裝置以減少重複查詢（附自動過期與一鍵清除功能），絕不建構共用圖資資料庫、公開散布或轉售。
 * AI 整理的重點、翻譯與時間估算僅供參考，實際營業狀態、票價與交通變動仍以現場或 Google Maps 公告為準。
 
 ### 開源工具與資料來源致謝
 
-* 地點檢索與商家資料（雙軌 BYOK）：[TomTom Search API v2](https://developer.tomtom.com/)（*© TomTom*）＆ [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview)（*Powered by Google*）
+* 地點檢索與商家資料（三軌 BYOK）：[Geoapify Places](https://www.geoapify.com/)（*Powered by Geoapify*）、[TomTom Search API v2](https://developer.tomtom.com/)（*© TomTom*）＆ [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview)（*Powered by Google*）
 * 氣象資料：[Open-Meteo](https://open-meteo.com/)（CC BY 4.0）
 * 內建相機 QR 解碼備援：[jsQR](https://github.com/cozmo/jsQR)（Apache-2.0）
 * 匯率資料：[fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api)（CC0-1.0）
