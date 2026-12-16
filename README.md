@@ -49,6 +49,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 * Trip data, personal settings, and API keys are stored strictly locally in the browser. Companion share exports automatically remove API keys, common booking notes, and personal **expense logs** (`expenses`), while full personal backups keep expenses intact.
 * Outbound requests are restricted by HTML Content Security Policy (CSP) to user-configured AI / Geoapify / TomTom / Google Places services and public utility APIs for weather, exchange rates, and flight routes.
+* **Privacy-First Analytics:** Uses cookie-free **Cloudflare Web Analytics** solely for anonymous aggregate pageview counts; no trip JSON, locations, personal notes, or API keys are ever collected or transmitted.
 * **Google Places API (New), Geoapify & TomTom Compliance:** Results from each provider remain strictly separated and display proper attribution (**Powered by Google**, **Powered by Geoapify**, or **© TomTom**) alongside external navigation links. Temporary local caching is stored solely on the user's personal device to reduce redundant queries, includes automatic expiration and a 1-tap clear option, and never builds a shared database or redistributes third-party map data.
 * AI-generated summaries, translations, and time estimates are for reference only. Please confirm live opening hours, prices, and transit updates on-site or via Google Maps.
 
@@ -107,6 +108,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 * 行程資料、個人設定與 API Key 僅保存於使用者瀏覽器本機；匯出「分享版」給旅伴時會預設移除 API Key、常見訂位備註與個人**記帳明細（`expenses`）**，選擇「個人完整備份」則會完整保留。
 * 透過 HTML Content Security Policy（CSP）限制外部連線，僅允許使用者自行設定的 AI／Geoapify／TomTom／Google Places 服務，以及天氣、匯率、航線等公開查詢介面。
+* **無 Cookie 匿名瀏覽計數**：僅使用 **Cloudflare Web Analytics** 統計整體頁面瀏覽人次，不使用任何 Cookie，也絕不收集或回傳您的行程 JSON、定位、個人筆記或 API 金鑰。
 * **Google Places API (New)、Geoapify 與 TomTom 規範遵循**：三軌圖資結果互不混用，各依來源顯示 **Powered by Google**、**Powered by Geoapify** 或 **© TomTom** 歸屬標示並搭配外部地圖導航連結；本機暫存僅留存於各自裝置以減少重複查詢（附自動過期與一鍵清除功能），絕不建構共用圖資資料庫、公開散布或轉售。
 * AI 整理的重點、翻譯與時間估算僅供參考，實際營業狀態、票價與交通變動仍以現場或 Google Maps 公告為準。
 
