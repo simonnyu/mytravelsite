@@ -1,0 +1,19 @@
+{
+  "name": "隨身旅圖 Travel Compass",
+  "short_name": "隨身旅圖",
+  "description": "免註冊、資料存本機的隨行旅遊助理 PWA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0d10",
+  "theme_color": "#0c0d10",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230c0d10'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='%23f59e0b' stroke-width='26'/%3E%3Cpolygon points='256,116 306,256 256,396 206,256' fill='%23f59e0b'/%3E%3Ccircle cx='256' cy='256' r='26' fill='%230c0d10'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self' blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="theme-color" content="#0c0d10" id="meta-theme-color">
-<title>隨身旅圖 Travel Compass — 30 秒旅人調音與 J／P 人行程產生器</title>
+<title>隨身旅圖 Travel Compass — 旅遊口味設定與行程建立頁</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<script src="core/crypto-vault.js?v=21"></script>
+<script src="core/crypto-vault.js?v=23"></script>
 <script src="core/tc-storage.js?v=18"></script>
-<script src="core/tc-i18n.js?v=18"></script>
+<script src="core/tc-i18n.js?v=21"></script>
 <style>
 :root, [data-theme="dark"] {
 --bg-app: #0b0d11;
@@ -579,6 +579,23 @@ letter-spacing: -0.02em;
 <section class="card" id="step-2">
 <span class="step-tag" id="g-s2-tag">STEP 02 · J / P DUAL MODE PROMPT</span>
 <h2 id="g-s2-title">選擇你的出發狀態，一鍵複製專屬 AI 指令</h2>
+<details id="guide-blank-details" style="margin-bottom:12px; border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:var(--bg-card-alt);">
+<summary id="guide-blank-summary" style="cursor:pointer; font-size:0.84rem; font-weight:800; color:var(--accent);">⚡ 不想先跑 AI？點此 2 欄直接開空白行程進主 App</summary>
+<div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+<div class="field">
+<label for="guide-blank-dest" id="lbl-g-blank-dest">目的地城市／國家</label>
+<input type="text" id="guide-blank-dest" placeholder="例：東京、曼谷、倫敦" style="width:100%; min-width:0; box-sizing:border-box;">
+</div>
+<div class="field">
+<label id="lbl-g-blank-dates">出發 ～ 回程日期</label>
+<div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px;">
+<input type="date" id="guide-blank-start" style="width:100%; min-width:0; box-sizing:border-box; appearance:none; -webkit-appearance:none;">
+<input type="date" id="guide-blank-end" style="width:100%; min-width:0; box-sizing:border-box; appearance:none; -webkit-appearance:none;">
+</div>
+</div>
+<button type="button" class="btn primary" id="btn-g-blank-start" style="width:100%; justify-content:center;" onclick="createBlankTripFromGuide()">🚀 立即建立並開啟主 App</button>
+</div>
+</details>
 <div class="mode-tabs">
 <button type="button" id="mode-btn-p" class="mode-tab active" onclick="setGuideMode('p')">🎲 我只有機票與飯店（P 人初版生成）</button>
 <button type="button" id="mode-btn-j" class="mode-tab" onclick="setGuideMode('j')">📋 我有行程草稿（整理匯入）</button>
@@ -688,7 +705,7 @@ letter-spacing: -0.02em;
 <div class="callout" id="g-callout-2">
 <strong>2. Google Places API (New) 鎖死 $0 防呆與規範必知</strong><br>
 • <strong>啟用正確服務</strong>：在 Google Cloud Library 啟用 <code>Places API (New)</code>（不是舊版 Places API）。<br>
-• <strong>鎖定每日配額防扣款</strong>：在 Quotas 將每日上限設為 <code>30–50 次</code>（遠低於每月免費門檻），搭配主 App 400m 空間快取（依 Google Maps Platform 規範嚴格上限 30 天）與 LZ 壓縮，正常旅遊完全 $0。<br>
+• <strong>鎖定每日配額防扣款</strong>：在 Quotas 將每日上限設為 <code>30–50 次</code>（遠低於每月免費門檻），搭配主 App 400m 空間快取（依 Google Maps Platform 規範嚴格上限 30 天），正常旅遊完全 $0。<br>
 • <strong>來源標示與條款合規</strong>：主 App 所有 Google Places 實店檢索結果均自動顯示 <strong>Powered by Google</strong> 歸屬標示並保留 Google Maps 直連連結；本機暫存僅供個人行旅參考，請勿另行轉售或公開散布。<br>
 • <strong>手機開 GitHub Pages 避免 403</strong>：在 Credentials ➔ Website restrictions 同時填入以下規則（涵蓋 iOS Safari 跨站 Referer 特性）：<br>
 <code>https://your-username.github.io/*</code><br>
@@ -704,7 +721,7 @@ letter-spacing: -0.02em;
 <script>const USER_TASTE_PROFILE_KEY = 'trip_user_taste_profile_v1';
 const GUIDE_COPY = {
 'zh-TW': {
-docTitle: '隨身旅圖 Travel Compass — 30 秒旅人調音與 J／P 人行程產生器',
+docTitle: '隨身旅圖 Travel Compass — 旅遊口味設定與行程建立頁',
 brand: '🧭 隨身旅圖 · 新手與行程產生器',
 langBtn: '🌐 EN',
 openApp: '開啟主 App ›',
@@ -832,7 +849,7 @@ langBtn: '🌐 繁中',
 openApp: 'Open App ›',
 themePaper: '☀️ Paper',
 themeDark: '🌙 Dark',
-heroKicker: 'LOCAL-FIRST · ZERO SERVER · FOR J & P TRAVELERS',
+heroKicker: 'NO SIGN-UP · STORED ON YOUR PHONE · FOR ALL TRAVELERS',
 heroTitle: 'Turn AI into Your Personal Trip Copilot in 3 Minutes',
 heroSub: 'Spend 30 seconds setting your Traveler DNA (synced with the main app and LZ-compressed locally). Whether you are a <strong>J planner</strong> with a spreadsheet or a <strong>P traveler</strong> with only flights and hotels, generate your trip JSON right away.',
 nav1: '<span>STEP 01</span>🧬 30s Traveler DNA',
@@ -1223,6 +1240,20 @@ if (meta) meta.setAttribute('content', saved === 'dark' ? '#0c0d10' : '#f4f3ef')
 const btn = document.getElementById('theme-btn');
 if (btn) btn.innerText = saved === 'dark' ? cp.themePaper : cp.themeDark;
 }
+function createBlankTripFromGuide() {
+const dest = (document.getElementById('guide-blank-dest') || {}).value || '';
+const sEl = document.getElementById('guide-blank-start');
+const eEl = document.getElementById('guide-blank-end');
+const isEn = getGuideLang() === 'en';
+if (typeof TripVault === 'undefined' || !TripVault.buildBlankTripTemplate) {
+showToast('TripVault 尚未就緒');
+return;
+}
+const blankObj = TripVault.buildBlankTripTemplate(dest, sEl ? sEl.value : '', eEl ? eEl.value : '', isEn);
+const entry = TripVault.saveLocalTrip(blankObj, `${blankObj.trip_meta.trip_id}.json`);
+if (TripVault.setActiveGuestTripId) TripVault.setActiveGuestTripId(entry.id);
+window.location.href = 'index.html';
+}
 function applyGuideLocaleUI() {
 const lang = getGuideLang();
 const cp = GUIDE_COPY[lang] || GUIDE_COPY['zh-TW'];
@@ -1233,6 +1264,12 @@ const setHtml = (id, h) => { const el = document.getElementById(id); if (el) el.
 setHtml('g-brand', lang === 'en'
 ? '🧭 <span class="brand-main">Travel Compass</span><span class="brand-extra"> · Setup &amp; JSON Builder</span>'
 : '🧭 <span class="brand-main">隨身旅圖</span><span class="brand-extra"> · 新手與行程產生器</span>');
+setText('guide-blank-summary', lang === 'en' ? '⚡ Skip AI? Start a 2-Field Blank Trip Now' : '⚡ 不想先跑 AI？點此 2 欄直接開空白行程進主 App');
+setText('lbl-g-blank-dest', lang === 'en' ? 'Destination City / Country' : '目的地城市／國家');
+setText('lbl-g-blank-dates', lang === 'en' ? 'Start – End Dates' : '出發 ～ 回程日期');
+setText('btn-g-blank-start', lang === 'en' ? '🚀 Create & Open App' : '🚀 立即建立並開啟主 App');
+const gBlankDest = document.getElementById('guide-blank-dest');
+if (gBlankDest) gBlankDest.placeholder = lang === 'en' ? 'e.g. Tokyo, Bangkok, London' : '例：東京、曼谷、倫敦';
 renderGuidePwaTip();
 setText('g-lang-btn', cp.langBtn);
 setText('g-open-app', cp.openApp);
@@ -1852,5 +1889,8 @@ applyGuideLocaleUI();
 loadProfileState();
 renderDnaConsole();</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ba9ee0c4423420d9839e7da64e3fe6b"}'></script>
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}</script>
 </body>
 </html>
