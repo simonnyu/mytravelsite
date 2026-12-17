@@ -584,7 +584,8 @@ letter-spacing: -0.02em;
 <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
 <div class="field">
 <label for="guide-blank-dest" id="lbl-g-blank-dest">目的地城市／國家</label>
-<input type="text" id="guide-blank-dest" placeholder="例：東京、曼谷、倫敦" style="width:100%; min-width:0; box-sizing:border-box;">
+<input type="text" id="guide-blank-dest" list="tc-curated-cities" placeholder="例：東京、曼谷、倫敦" style="width:100%; min-width:0; box-sizing:border-box;">
+<datalist id="tc-curated-cities"></datalist>
 </div>
 <div class="field">
 <label id="lbl-g-blank-dates">出發 ～ 回程日期</label>
@@ -1201,6 +1202,12 @@ if (el && String(el.value || '').trim() === sampleVal) el.value = '';
 });
 }
 applyGuideLocaleUI();
+(function populateGuideCityDatalist() {
+const dl = document.getElementById('tc-curated-cities');
+if (dl && typeof TripVault !== 'undefined' && Array.isArray(TripVault.CURATED_CITIES)) {
+dl.innerHTML = TripVault.CURATED_CITIES.map(c => `<option value="${c[0]} (${c[1]})"></option>`).join('');
+}
+})();
 refreshPromptPreview();
 const isEn = getGuideLang() === 'en';
 showToast(screenshotMode
@@ -1343,6 +1350,12 @@ window.TCI18n.setAppLang(next);
 localStorage.setItem('trip_ui_lang_v1', next);
 }
 applyGuideLocaleUI();
+(function populateGuideCityDatalist() {
+const dl = document.getElementById('tc-curated-cities');
+if (dl && typeof TripVault !== 'undefined' && Array.isArray(TripVault.CURATED_CITIES)) {
+dl.innerHTML = TripVault.CURATED_CITIES.map(c => `<option value="${c[0]} (${c[1]})"></option>`).join('');
+}
+})();
 renderDnaConsole();
 showToast(next === 'en' ? '✓ Switched to English' : '✓ 已切換為繁體中文');
 }
@@ -1886,6 +1899,12 @@ const box = document.getElementById('guide-pwa-tip');
 if (box) box.style.display = 'none';
 }
 applyGuideLocaleUI();
+(function populateGuideCityDatalist() {
+const dl = document.getElementById('tc-curated-cities');
+if (dl && typeof TripVault !== 'undefined' && Array.isArray(TripVault.CURATED_CITIES)) {
+dl.innerHTML = TripVault.CURATED_CITIES.map(c => `<option value="${c[0]} (${c[1]})"></option>`).join('');
+}
+})();
 loadProfileState();
 renderDnaConsole();</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ba9ee0c4423420d9839e7da64e3fe6b"}'></script>
