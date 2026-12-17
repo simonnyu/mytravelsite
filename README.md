@@ -25,25 +25,27 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 * **Portable Itinerary, Smart Insertion & Live Tools:** Countdown dashboard, daily timeline with anchor-aware smart spot insertion (suggests the best day and preceding stop, with inline reorder/relocate/delete and editable day notes behind a collapsible edit toggle), flight cards (public route lookup), hotel local-language taxi show cards, weather, live currency converter, **categorized expense ledger** (1-tap log from FX converter), editable packing checklist, trip notes, emergency SOS cards, and a unified **Settings** tab.
 * **Traveler Preferences & Trip Generator (`guide.html`):** Bilingual tap-based setup to capture travel pace, optional per-trip conditions/loyalty overrides, and a screenshot-friendly prompt mode—turning either an existing draft (J-type planners) or a flights-and-hotels outline (P-type flexible travelers) into ` ```json ` fenced trip JSON with a 1-step API setup guide.
 * **Nearby Radar & Swipe Picking:** Temporarily caches scanned nearby spots locally on the device (400m spatial reuse with automatic expiration and 1-tap clear), estimates distance and detour effort, and lets you review candidates in a scenario-anchored swipe deck or grouped list; place drawers also support quick on-demand summaries.
-* **Device-to-Device Sync & Companion Matching:** Supports in-app QR codes (multi-frame cycling for larger trips) and plain-text shortcodes so syncing and smart merging can stay inside a home-screen web app while preserving each user's personal checklist, favorites, and settings. Also includes lightweight J/P role separation, daytime gap sync reminders, and companion swipe matching.
+* **2-Field Blank Trip & Offline PWA Shell:** Start a blank trip in 2 fields (destination + dates, no AI prompt needed) and reload saved trips offline via the same-origin Service Worker (`sw.js`) and `manifest.webmanifest`.
+* **Device-to-Device Sync & Canvas Share Cards:** Supports in-app QR codes (multi-frame cycling for larger trips), plain-text shortcodes, and pure-Canvas PNG share cards (Daily Boarding Pass / Top Picks) via Web Share API for LINE groups. Also includes lightweight J/P role separation, daytime gap sync reminders, and companion swipe matching.
 * **Bilingual UI & Translation:** Built-in Traditional Chinese and English interfaces, with optional AI translation between Chinese and English before sharing while keeping coordinates, map links, and local taxi cards intact.
 
 ### Project Structure
 
 * `index.html` — Main PWA shell & local-first entry screen.
-* `guide.html` — Bilingual 30-second Traveler DNA setup, J/P prompt builder, JSON validator, and API setup guide.
+* `guide.html` — Bilingual travel preferences setup, 2-field blank starter, J/P prompt builder, JSON validator, and API setup guide.
+* `sw.js` & `manifest.webmanifest` — Same-origin offline shell Service Worker (bypasses all external APIs) and static Web App Manifest.
 * `core/` — Decoupled client-side modules:
   * `travel-core.css` — Dual-theme (Dark / Paper) responsive stylesheet.
-  * `crypto-vault.js` — Trip schema normalizer and local multi-trip library (`TripVault`).
+  * `crypto-vault.js` — Trip schema normalizer, 2-field blank trip builder, and local multi-trip library (`TripVault`).
   * `tc-storage.js` — LZ-UTF16 localStorage wrapper, URL deflate codec, and HTML/URL sanitizers.
   * `tc-i18n.js` — Traditional Chinese / English UI dictionary and AI output language directive.
   * `tc-views.js` — Dashboard, daily itinerary, flights/hotels, explore lists, budget, categorized expense ledger, tools, and unified settings views.
   * `tc-sheet.js` — Native-style bottom sheet, timezone/operating checks, smart schedule insertion/reordering, smart lookup, and 3-second spot briefs.
-  * `tc-ai-engine.js` — Dual-engine AI router (Gemini / OpenAI) and tri-track map BYOK client (Geoapify Places, TomTom Search API v2 & Google Places API (New)).
+  * `tc-ai-engine.js` & `tc-places.js` — Dual-engine AI router (Gemini / OpenAI) and tri-track map BYOK client (Geoapify Places, TomTom Search API v2 & Google Places API (New)).
   * `tc-settings.js` — Unified AI/map key setup drawer and local multi-trip workspace / export manager.
-  * `tc-radar-dna.js` — Traveler DNA profile, 6-category context-anchored swipe deck, and Explore AI concierge.
+  * `tc-radar-dna.js` & `tc-explore-ai.js` — Preference profile, 6-category context-anchored swipe deck, and Explore AI concierge.
   * `tc-qr.js` — Pure-JS offline QR encoder, multi-frame QR player, and in-app camera scanner.
-  * `tc-companion.js` & `tc-share-translate.js` — J/P companion matching, smart sync nudges, and AI translation.
+  * `tc-companion.js`, `tc-share-translate.js` & `tc-share-card.js` — J/P companion matching, smart sync nudges, AI translation, and pure-Canvas PNG group share cards.
 
 ### Data, Privacy & Map API Policy Notes
 
@@ -84,25 +86,27 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 * **隨身行程、智慧插隊與即時工具**：包含看板倒數、每日時間軸（支援依前情提要自動推薦天數與接續節點插隊，並以鉛筆按鈕收合上／下移、改天、兩段式刪除與每日筆記編輯）、航班資訊（搭配公開航線查詢）、住宿與當地語言司機出示卡、天氣、匯率換算、**分類記帳本**（算完匯率一鍵入帳）、可編輯的行李清單／行前筆記／應變聯絡，以及統一的 **⚙️ 設定** 分頁。
 * **旅人偏好與行程產生（`guide.html`）**：中英雙語點擊式介面記錄旅遊節奏，支援**單趟限定條件／會員權益覆寫**與**截圖免打字模式**，輔助將既有草稿（J 人）或僅有機酒的骨架（P 人）產出 ` ```json ` 程式碼區塊格式 JSON，並內附免綁卡 API 一鍵設定指引。
 * **周邊雷達與滑卡挑選**：本機暫存掃描過的周邊店家（400m 商圈復用，附自動到期與一鍵清除），在前端估算距離與順路程度後，以帶前情提要的滑卡或清單挑選口袋名單；單點抽屜內也提供即時重點整理。
-* **裝置間同步與同行配對**：支援 App 內建 QR Code（長行程採多幀輪播）與純文字短碼傳遞，盡量在主畫面網頁 App 內就能完成同步與智慧合併（保留各自的個人紀錄與設定）；亦提供簡單的 J/P 分工、日間空檔同步提醒與旅伴滑卡共識比對。
+* **2 欄空白開局與真離線 PWA 外殼**：新增「目的地＋日期」2 欄空白行程起手式（免跑 AI 5 秒進主 App），並透過同源 Service Worker（`sw.js`）與 `manifest.webmanifest` 讓斷網重開主畫面 PWA 仍可正常載入。
+* **裝置間同步與群組分享圖卡**：支援 App 內建 QR Code（長行程採多幀輪播）、純文字短碼傳遞，以及純 Canvas PNG 群組分享圖卡（今日行程登機證／共識榜）一鍵分享至 LINE；亦提供 J/P 分工、空檔同步提醒與旅伴滑卡共識比對。
 * **中英雙語介面與翻譯**：內建繁中與英文介面，分享前可選擇透過 AI 在中英文間翻譯行程文字，同時保留原本的座標、連結與司機字卡。
 
 ### 檔案與模組結構
 
 * `index.html`：主 PWA 殼層與本機優先歡迎入口。
-* `guide.html`：雙語 30 秒旅人 DNA 調音、J/P 指令產生器、JSON 驗證與 API 教學頁。
+* `guide.html`：雙語口味設定、2 欄空白起手式、J/P 指令產生器、JSON 驗證與 API 教學頁。
+* `sw.js`、`manifest.webmanifest`：同源離線外殼 Service Worker（嚴格繞過外部 API）與靜態 Web App Manifest。
 * `core/`：解耦後的前端模組：
   * `travel-core.css`：暗黑／米色雙主題響應式樣式。
-  * `crypto-vault.js`：行程資料正規化與本機多行程管理（`TripVault`）。
+  * `crypto-vault.js`：行程資料正規化、2 欄空白行程產生器與本機多行程管理（`TripVault`）。
   * `tc-storage.js`：LZ-UTF16 壓縮儲存、URL 壓縮編解碼與 XSS／URL 淨化工具。
   * `tc-i18n.js`：繁體中文／英文介面辭典與 AI 輸出語言指令。
   * `tc-views.js`：看板、每日行程、票宿憑證、探索清單、預算、分類記帳、工具與統一設定視圖。
   * `tc-sheet.js`：原生感底部抽屜、目的地時區與營業檢查、智慧排程插隊／管理、智慧快查與 3 秒快篩卡。
-  * `tc-ai-engine.js`：雙引擎 AI 路由（Gemini / OpenAI）與三軌圖資 BYOK 客戶端（Geoapify、TomTom Search API v2 與 Google Places API (New)）。
+  * `tc-ai-engine.js`、`tc-places.js`：雙引擎 AI 路由（Gemini / OpenAI）與三軌圖資 BYOK 客戶端（Geoapify、TomTom Search API v2 與 Google Places API (New)）。
   * `tc-settings.js`：AI／圖資金鑰設定抽屜與本機多行程工作區／匯出入管理模組。
-  * `tc-radar-dna.js`：旅人畫像、6 大類情境錨點滑卡引擎與探索 AI 顧問。
+  * `tc-radar-dna.js`、`tc-explore-ai.js`：口味偏好、6 大類情境錨點滑卡引擎與探索 AI 顧問。
   * `tc-qr.js`：純 JS 離線 QR 產生器、多幀輪播播放器與 App 內建相機掃碼器。
-  * `tc-companion.js`、`tc-share-translate.js`：J/P 旅伴共識配對、空檔同步提醒與 AI 行程翻譯。
+  * `tc-companion.js`、`tc-share-translate.js`、`tc-share-card.js`：J/P 旅伴共識配對、空檔同步提醒、AI 行程翻譯與純 Canvas PNG 群組分享圖卡。
 
 ### 資料、隱私與圖資 API 規範提醒
 
