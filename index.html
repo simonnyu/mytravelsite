@@ -75,7 +75,8 @@
 <div class="topbar-heading" id="topbar-title">隨身旅圖</div>
 </div>
 <div class="topbar-actions">
-<button type="button" class="icon-pill-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="切換深淺主題">☀️ 米色</button>
+<button type="button" class="icon-pill-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="切換深淺主題" title="切換深淺主題">☀️</button>
+<button type="button" class="icon-pill-btn" id="topbar-lang-btn" onclick="cycleAppLang()" aria-label="切換語言" title="切換語言">EN</button>
 <button type="button" class="icon-pill-btn" id="topbar-action-btn" onclick="handleTopAction()">📂 行程</button>
 </div>
 </header>
@@ -215,19 +216,19 @@
 </div>
 <script>window.APP_MODE = 'production';</script>
 <script src="core/tc-storage.js?v=18"></script>
-<script src="core/tc-i18n.js?v=21"></script>
-<script src="core/tc-views.js?v=35"></script>
+<script src="core/tc-i18n.js?v=22"></script>
+<script src="core/tc-views.js?v=36"></script>
 <script src="core/tc-sheet.js?v=40"></script>
 <script src="core/tc-ai-engine.js?v=30"></script>
 <script src="core/tc-places.js?v=4"></script>
-<script src="core/tc-settings.js?v=8"></script>
-<script src="core/tc-radar-dna.js?v=57"></script>
+<script src="core/tc-settings.js?v=9"></script>
+<script src="core/tc-radar-dna.js?v=58"></script>
 <script src="core/tc-explore-ai.js?v=5"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script src="core/tc-qr.js?v=21"></script>
 <script src="core/tc-companion.js?v=20"></script>
-<script src="core/tc-share-translate.js?v=26"></script>
-<script src="core/tc-share-card.js?v=4"></script>
+<script src="core/tc-share-translate.js?v=27"></script>
+<script src="core/tc-share-card.js?v=5"></script>
 <script>function toggleWelcomeBlankTrip() {
 const box = document.getElementById('welcome-blank-box');
 if (!box) return;
