@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self' blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://places.googleapis.com https://api.tomtom.com https://api.geoapify.com https://api.open-meteo.com https://cdn.jsdelivr.net https://api.adsbdb.com https://airlabs.co https://api.aviationstack.com https://aerodatabox.p.rapidapi.com https://*.wikipedia.org https://commons.wikimedia.org https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self' blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://places.googleapis.com https://api.tomtom.com https://api.geoapify.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://cdn.jsdelivr.net https://api.adsbdb.com https://airlabs.co https://api.aviationstack.com https://aerodatabox.p.rapidapi.com https://*.wikipedia.org https://commons.wikimedia.org https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="core/travel-core.css?v=35">
+<link rel="stylesheet" href="core/travel-core.css?v=36">
 <script src="core/crypto-vault.js?v=23"></script>
 </head>
 <body>
@@ -215,18 +215,18 @@
 <script>window.APP_MODE = 'production';</script>
 <script src="core/tc-storage.js?v=18"></script>
 <script src="core/tc-i18n.js?v=21"></script>
-<script src="core/tc-views.js?v=31"></script>
-<script src="core/tc-sheet.js?v=37"></script>
+<script src="core/tc-views.js?v=33"></script>
+<script src="core/tc-sheet.js?v=38"></script>
 <script src="core/tc-ai-engine.js?v=30"></script>
 <script src="core/tc-places.js?v=4"></script>
-<script src="core/tc-settings.js?v=6"></script>
-<script src="core/tc-radar-dna.js?v=54"></script>
-<script src="core/tc-explore-ai.js?v=4"></script>
+<script src="core/tc-settings.js?v=7"></script>
+<script src="core/tc-radar-dna.js?v=56"></script>
+<script src="core/tc-explore-ai.js?v=5"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script src="core/tc-qr.js?v=21"></script>
 <script src="core/tc-companion.js?v=20"></script>
-<script src="core/tc-share-translate.js?v=24"></script>
-<script src="core/tc-share-card.js?v=1"></script>
+<script src="core/tc-share-translate.js?v=25"></script>
+<script src="core/tc-share-card.js?v=2"></script>
 <script>function toggleWelcomeBlankTrip() {
 const box = document.getElementById('welcome-blank-box');
 if (!box) return;
@@ -243,6 +243,29 @@ const dEl = document.getElementById('welcome-blank-dest');
 if (dEl) setTimeout(() => dEl.focus(), 40);
 }
 }
+async function enrichBlankTripCoordsAsync(destName, entry) {
+if (!destName || !entry || !entry.data || !Array.isArray(entry.data.itinerary)) return;
+if (entry.data.itinerary[0] && entry.data.itinerary[0].coords) return;
+try {
+const ctrl = new AbortController();
+const timer = setTimeout(() => ctrl.abort(), 3500);
+const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(destName)}&count=1&language=en&format=json`;
+const res = await fetch(url, { signal: ctrl.signal });
+clearTimeout(timer);
+if (!res.ok) return;
+const json = await res.json();
+const hit = json && Array.isArray(json.results) && json.results[0];
+if (!hit || typeof hit.latitude !== 'number' || typeof hit.longitude !== 'number') return;
+const coordStr = `${hit.latitude.toFixed(4)},${hit.longitude.toFixed(4)}`;
+entry.data.itinerary.forEach(d => { if (!d.coords) d.coords = coordStr; });
+if (hit.timezone && entry.data.trip_meta) entry.data.trip_meta.timezone = hit.timezone;
+if (typeof TripVault !== 'undefined' && TripVault.saveLocalTrip) {
+TripVault.saveLocalTrip(entry.data, entry.fileName || `${entry.id}.json`);
+}
+if (typeof window.renderDashboard === 'function') window.renderDashboard();
+if (typeof window.fetchWeatherForTrip === 'function') window.fetchWeatherForTrip();
+} catch (e) {}
+}
 function createAndOpenBlankTrip() {
 const dest = (document.getElementById('welcome-blank-dest') || {}).value || '';
 const start = (document.getElementById('welcome-blank-start') || {}).value || '';
@@ -255,6 +278,7 @@ const entry = TripVault.saveLocalTrip(blankObj, safeName);
 if (typeof window.activateGuestTripEntry === 'function') {
 window.activateGuestTripEntry(entry);
 }
+enrichBlankTripCoordsAsync(dest.trim(), entry);
 if (typeof showNativeToast === 'function') {
 showNativeToast(isEn ? '✓ Blank trip ready — start exploring!' : '✓ 空白行程已建立，隨時可記帳與滑卡加點！');
 }

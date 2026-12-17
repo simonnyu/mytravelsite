@@ -59,6 +59,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 * Place search & venue details (Tri-Track BYOK): [Geoapify Places](https://www.geoapify.com/) — *Powered by Geoapify*, [TomTom Search API v2](https://developer.tomtom.com/) — *© TomTom* & [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview) — *Powered by Google*
 * Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
+* Live GPS city/district reverse geocoding (on-demand only): [BigDataCloud Client-Side Reverse Geocoding](https://www.bigdatacloud.com/)
 * In-app camera QR decoding fallback: [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0)
 * Currency exchange rates: [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api) (CC0-1.0)
 * Flight route & aircraft data: [ADSBdb](https://github.com/mrjackwills/adsbdb) (MIT)
@@ -120,6 +121,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 * 地點檢索與商家資料（三軌 BYOK）：[Geoapify Places](https://www.geoapify.com/)（*Powered by Geoapify*）、[TomTom Search API v2](https://developer.tomtom.com/)（*© TomTom*）＆ [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview)（*Powered by Google*）
 * 氣象資料：[Open-Meteo](https://open-meteo.com/)（CC BY 4.0）
+* 即時 GPS 城市與行政區反查（僅於使用者主動觸發定位時呼叫）：[BigDataCloud](https://www.bigdatacloud.com/)
 * 內建相機 QR 解碼備援：[jsQR](https://github.com/cozmo/jsQR)（Apache-2.0）
 * 匯率資料：[fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api)（CC0-1.0）
 * 航班航線與機型資料：[ADSBdb](https://github.com/mrjackwills/adsbdb)（MIT）
