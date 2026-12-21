@@ -3,83 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self' blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#0c0d10" id="meta-theme-color">
 <title>隨身旅圖 Travel Compass — 旅遊口味設定與行程建立頁</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<script src="core/crypto-vault.js?v=25"></script>
-<script src="core/tc-storage.js?v=18"></script>
-<script src="core/tc-i18n.js?v=21"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="core/tc-storage.js?v=19"></script>
+<script src="core/tc-i18n.js?v=23"></script>
+<script src="core/crypto-vault.js?v=26"></script>
 <style>
 :root, [data-theme="dark"] {
---bg-app: #0b0d11;
---bg-card: #151922;
---bg-card-alt: #1d222e;
---bg-glass: rgba(14, 17, 23, 0.9);
---border: rgba(255, 255, 255, 0.09);
---border-strong: rgba(255, 255, 255, 0.17);
---text-primary: #f3f4f6;
---text-secondary: #b4bccb;
---text-muted: #7f8799;
---accent: #f59e0b;
---on-accent: #14110b;
---accent-soft: rgba(245, 158, 11, 0.14);
+--bg-app: #0b0e14;
+--bg-card: #151b26;
+--bg-card-alt: #1e2636;
+--bg-glass: rgba(11, 14, 20, 0.92);
+--border: #263042;
+--border-strong: #263042;
+--text-primary: #f3f6fa;
+--text-secondary: #c6d0df;
+--text-muted: #93a0b4;
+--accent: #e59a5c;
+--on-accent: #0b0e14;
+--accent-soft: rgba(229, 154, 92, 0.14);
 --sky: #38bdf8;
 --sky-soft: rgba(56, 189, 248, 0.13);
---emerald: #34d399;
---on-emerald: #041d13;
---emerald-soft: rgba(52, 211, 153, 0.14);
---violet: #a78bfa;
---violet-soft: rgba(167, 139, 250, 0.14);
---danger: #f87171;
---danger-soft: rgba(248, 113, 113, 0.14);
---cta-bg: #f3f4f6;
---cta-text: #0e1014;
---passport-bg: linear-gradient(150deg, #1f2534 0%, #151923 68%, #211a14 100%);
---passport-border: rgba(245, 185, 95, 0.36);
---passport-text: #f8fafc;
---passport-sub: #cbd5e1;
---passport-accent: #f5c06b;
+--emerald: #6ee7b7;
+--on-emerald: #0b0e14;
+--emerald-soft: #133124;
+--danger: #fda4af;
+--danger-soft: #3a1920;
+--cta-bg: #e59a5c;
+--cta-text: #0b0e14;
+--passport-bg: linear-gradient(150deg, #1c2638 0%, #111723 100%);
+--passport-border: rgba(229, 154, 92, 0.34);
+--passport-text: #f3f6fa;
+--passport-sub: #c6d0df;
+--passport-accent: #e59a5c;
 }
 [data-theme="paper"] {
---bg-app: #f4f3ef;
+--bg-app: #f7f2e9;
 --bg-card: #ffffff;
---bg-card-alt: #efede6;
---bg-glass: rgba(244, 243, 239, 0.94);
---border: rgba(17, 24, 39, 0.1);
---border-strong: rgba(17, 24, 39, 0.18);
---text-primary: #14171f;
---text-secondary: #3f4552;
---text-muted: #646b78;
---accent: #c2410c;
+--bg-card-alt: #efe8dc;
+--bg-glass: rgba(247, 242, 233, 0.94);
+--border: #e2d8c7;
+--border-strong: #e2d8c7;
+--text-primary: #241e19;
+--text-secondary: #4d433b;
+--text-muted: #6e6357;
+--accent: #9a4a24;
 --on-accent: #ffffff;
---accent-soft: #fff7ed;
+--accent-soft: #f5ebe0;
 --sky: #0369a1;
 --sky-soft: #f0f9ff;
---emerald: #047857;
+--emerald: #166534;
 --on-emerald: #ffffff;
---emerald-soft: #ecfdf5;
---violet: #4338ca;
---violet-soft: #eef2ff;
---danger: #b91c1c;
---danger-soft: #fef2f2;
---cta-bg: #1e1a16;
+--emerald-soft: #e5f2ea;
+--danger: #991b1b;
+--danger-soft: #fde4e4;
+--cta-bg: #9a4a24;
 --cta-text: #ffffff;
---passport-bg: linear-gradient(150deg, #27211b 0%, #1b1713 72%, #2c2118 100%);
---passport-border: rgba(194, 118, 56, 0.44);
---passport-text: #faf8f5;
---passport-sub: #d6cfc6;
---passport-accent: #f5b96b;
+--passport-bg: linear-gradient(145deg, #352b24 0%, #221b17 100%);
+--passport-border: rgba(154, 74, 36, 0.44);
+--passport-text: #fbf6ee;
+--passport-sub: #d6c8b9;
+--passport-accent: #e59a5c;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
 margin: 0;
 background: var(--bg-app);
 color: var(--text-primary);
-font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
-line-height: 1.62;
+font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Noto Sans JP', 'Inter', sans-serif;
+line-height: 1.55;
 padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 .topbar {
@@ -101,8 +98,7 @@ justify-content: space-between;
 gap: 10px;
 }
 .brand {
-font-family: 'Noto Serif TC', serif;
-font-weight: 900;
+font-weight: 800;
 font-size: 1.02rem;
 color: var(--text-primary);
 text-decoration: none;
@@ -199,32 +195,94 @@ margin-bottom: 8px;
 }
 .hero h1 {
 margin: 0 0 8px;
-font-family: 'Noto Serif TC', serif;
-font-size: 1.44rem;
+font-size: 1.35rem;
 line-height: 1.32;
+letter-spacing: -0.015em;
 }
-.muted { color: var(--text-secondary); font-size: 0.86rem; margin: 0 0 12px; }
+.muted { color: var(--text-secondary); font-size: 0.875rem; margin: 0 0 12px; }
 .nav-steps {
 display: grid;
-grid-template-columns: repeat(4, minmax(0, 1fr));
-gap: 7px;
-margin-top: 10px;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 8px;
+margin-top: 12px;
 }
-@media (max-width: 560px) { .nav-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.value-strip {
+display: flex;
+flex-direction: column;
+gap: 6px;
+background: var(--bg-card-alt);
+border-radius: 12px;
+padding: 10px 12px;
+margin: 10px 0 0;
+font-size: 0.82rem;
+color: var(--text-secondary);
+}
+.value-strip div { display: flex; align-items: baseline; gap: 6px; }
+.value-strip strong { color: var(--text-primary); }
+.step1-collapsed-bar {
+display: none;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+background: var(--bg-card-alt);
+border-radius: 12px;
+padding: 12px 14px;
+margin-top: 6px;
+}
+.mode-tabs-3 {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 6px;
+background: var(--bg-card-alt);
+border-radius: 12px;
+padding: 4px;
+margin-bottom: 14px;
+}
+.faq-section {
+margin-top: 8px;
+padding-top: 12px;
+border-top: 1px dashed var(--border);
+}
+.faq-group {
+background: var(--bg-card);
+border-radius: 14px;
+margin-bottom: 10px;
+overflow: hidden;
+}
+.faq-group > summary {
+cursor: pointer;
+padding: 14px 16px;
+font-weight: 800;
+font-size: 0.92rem;
+min-height: 44px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+color: var(--text-primary);
+list-style: none;
+}
+.faq-list { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.faq-item { border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.85rem; }
+.faq-item strong { display: block; color: var(--text-primary); margin-bottom: 3px; }
+.faq-item p { margin: 0; color: var(--text-secondary); line-height: 1.5; }
+.ai-open-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.btn { min-height: 44px; }
+.field input, .field select, .field textarea { font-size: 16px; border-radius: 10px; }
 .nav-step {
 text-decoration: none;
 background: var(--bg-card-alt);
-border: 1px solid var(--border);
 border-radius: 12px;
-padding: 9px 10px;
+padding: 10px;
+min-height: 44px;
 color: var(--text-primary);
-font-size: 0.77rem;
-font-weight: 800;
+font-size: 0.78rem;
+font-weight: 700;
 display: flex;
 flex-direction: column;
 gap: 2px;
+border: none;
 }
-.nav-step span { font-size: 0.65rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+.nav-step span { font-size: 0.7rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
 .card {
 background: var(--bg-card);
 border: 1px solid var(--border);
@@ -244,9 +302,9 @@ margin-bottom: 6px;
 }
 .card h2 {
 margin: 0 0 8px;
-font-family: 'Noto Serif TC', serif;
-font-size: 1.18rem;
+font-size: 1.15rem;
 line-height: 1.35;
+letter-spacing: -0.01em;
 }
 .dna-passport {
 background: var(--passport-bg);
@@ -555,57 +613,73 @@ letter-spacing: -0.02em;
 <span class="hero-kicker" id="g-hero-kicker">免註冊 · 資料只存這支手機 · J／P 人皆適用</span>
 <h1 id="g-hero-title">3 分鐘把 AI 變成你的專屬旅遊助理</h1>
 <p class="muted" id="g-hero-sub">先點選你的旅遊口味（自動同步主 App），不管你是已經排好行程的 <strong>J 人</strong>，還是只訂了機酒的 <strong>P 人</strong>，都能立刻產出專屬行程帶著走。</p>
-<div class="nav-steps">
-<a href="#step-1" class="nav-step" id="g-nav-1"><span>STEP 01</span>🧬 30 秒認識我</a>
-<a href="#step-2" class="nav-step" id="g-nav-2"><span>STEP 02</span>✨ J／P 人生成指令</a>
-<a href="#step-3" class="nav-step" id="g-nav-3"><span>STEP 03</span>🚀 貼上驗收開玩</a>
-<a href="#step-5" class="nav-step" id="g-nav-4"><span>STEP 04</span>🔑 免費 AI 與 Places $0</a>
+<div class="value-strip" id="g-value-strip">
+<div><span aria-hidden="true">•</span><span id="g-val-1"><strong>免註冊、資料留手機</strong>：行程與設定只留在你的裝置</span></div>
+<div><span aria-hidden="true">•</span><span id="g-val-2"><strong>實店優先防瞎編</strong>：不確定營業狀態時提醒你現場確認</span></div>
+<div><span aria-hidden="true">•</span><span id="g-val-3"><strong>J／P 同步零覆蓋</strong>：合併更新時保留你的行李與收藏</span></div>
+</div>
+<div class="nav-steps" role="navigation" aria-label="設定步驟">
+<a href="#step-1" class="nav-step" id="g-nav-1" onclick="jumpToGuideStep(1, event)"><span>STEP 01</span>1. 旅遊偏好</a>
+<a href="#step-2" class="nav-step" id="g-nav-2" onclick="jumpToGuideStep(2, event)"><span>STEP 02</span>2. 載入行程</a>
+<a href="#step-3" class="nav-step" id="g-nav-3" onclick="jumpToGuideStep(3, event)"><span>STEP 03</span>3. 確認出發</a>
 </div>
 </section>
 <section class="card" id="step-1">
-<span class="step-tag" id="g-s1-tag">STEP 01 · 30 SECOND TRAVELER DNA</span>
-<h2 id="g-s1-title">30 秒認識我（全點擊・跨頁自動同步主 App）</h2>
-<p class="muted" id="g-s1-sub">這份設定會直接寫入你的本機偏好，同時決定<strong>初版行程生成風格</strong>、<strong>找店排序偏好（名店 vs 潛力股）</strong>與<strong>滑卡順路門檻</strong>。</p>
+<span class="step-tag" id="g-s1-tag">STEP 01 · 長期旅遊偏好</span>
+<h2 id="g-s1-title">長期旅遊偏好（跨行程自動同步）</h2>
+<div id="step1-collapsed-bar" class="step1-collapsed-bar">
+<div style="min-width:0; flex:1;">
+<div style="font-size:0.75rem; color:var(--text-muted);" id="g-s1-sum-k">已儲存你的長期旅遊偏好</div>
+<div id="step1-collapsed-summary" style="font-size:0.88rem; font-weight:800; color:var(--text-primary); overflow-wrap:anywhere;"></div>
+</div>
+<button type="button" class="btn" id="g-s1-edit-btn" onclick="expandStep1Panel()">編輯</button>
+</div>
+<div id="step1-body">
+<p class="muted" id="g-s1-sub">這份偏好會保存在本機並同步至主 App，決定<strong>初版行程節奏</strong>、<strong>找店風格</strong>與<strong>步行距離偏好</strong>。</p>
 <div class="dna-passport">
-<div class="dna-k" id="g-dna-k">LIVE TRAVELER PASSPORT · 即時同步至主 APP</div>
+<div class="dna-k" id="g-dna-k">目前長期旅遊偏好 · 即時同步</div>
 <div id="dna-title" class="dna-title">載入中...</div>
 <div id="dna-recipe" class="dna-recipe"></div>
 </div>
 <div id="dna-form-root"></div>
 <div class="btn-row" style="margin-top:8px;">
 <button type="button" class="btn" id="g-reset-dna-btn" onclick="resetProfileGuide()">↺ 重置預設</button>
+<button type="button" class="btn primary" id="g-s1-done-btn" onclick="collapseStep1Panel()">收合摘要 ✓</button>
+</div>
 </div>
 </section>
 <section class="card" id="step-2">
-<span class="step-tag" id="g-s2-tag">STEP 02 · J / P DUAL MODE PROMPT</span>
-<h2 id="g-s2-title">選擇你的出發狀態，一鍵複製專屬 AI 指令</h2>
-<details id="guide-blank-details" style="margin-bottom:12px; border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:var(--bg-card-alt);">
-<summary id="guide-blank-summary" style="cursor:pointer; font-size:0.84rem; font-weight:800; color:var(--accent);">⚡ 不想先跑 AI？點此 2 欄直接開空白行程進主 App</summary>
-<div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+<span class="step-tag" id="g-s2-tag">STEP 02 · 選擇載入行程方式</span>
+<h2 id="g-s2-title">三選一：從空白開始、P 人起步或 J 人匯入</h2>
+<div class="mode-tabs-3" role="tablist" aria-label="行程起點">
+<button type="button" id="mode-btn-blank" class="mode-tab" role="tab" onclick="setGuideMode('blank')">A. 空白開始</button>
+<button type="button" id="mode-btn-p" class="mode-tab active" role="tab" onclick="setGuideMode('p')">B. P 人起步</button>
+<button type="button" id="mode-btn-j" class="mode-tab" role="tab" onclick="setGuideMode('j')">C. J 人匯入</button>
+</div>
+<div id="pane-mode-blank" style="display:none;">
+<p class="muted" id="g-blank-intro">只需填目的地與日期，立刻建立空白行程並進入主 App，旅途中再隨時加點或記帳。</p>
+<div style="display:flex; flex-direction:column; gap:10px;">
 <div class="field">
 <label for="guide-blank-dest" id="lbl-g-blank-dest">目的地城市／國家</label>
-<input type="text" id="guide-blank-dest" list="tc-curated-cities" placeholder="例：東京、曼谷、倫敦" style="width:100%; min-width:0; box-sizing:border-box;">
+<input type="text" id="guide-blank-dest" list="tc-curated-cities" placeholder="例：東京、曼谷、倫敦" style="width:100%; min-width:0;">
 <datalist id="tc-curated-cities"></datalist>
 </div>
 <div class="field">
 <label id="lbl-g-blank-dates">出發 ～ 回程日期</label>
 <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px;">
-<input type="date" id="guide-blank-start" style="width:100%; min-width:0; box-sizing:border-box; appearance:none; -webkit-appearance:none;">
-<input type="date" id="guide-blank-end" style="width:100%; min-width:0; box-sizing:border-box; appearance:none; -webkit-appearance:none;">
+<input type="date" id="guide-blank-start" style="width:100%; min-width:0; appearance:none; -webkit-appearance:none;">
+<input type="date" id="guide-blank-end" style="width:100%; min-width:0; appearance:none; -webkit-appearance:none;">
 </div>
 </div>
-<button type="button" class="btn primary" id="btn-g-blank-start" style="width:100%; justify-content:center;" onclick="createBlankTripFromGuide()">🚀 立即建立並開啟主 App</button>
+<button type="button" class="btn primary" id="btn-g-blank-start" style="width:100%; justify-content:center;" onclick="createBlankTripFromGuide()">建立空白行程並進入主 App →</button>
 </div>
-</details>
-<div class="mode-tabs">
-<button type="button" id="mode-btn-p" class="mode-tab active" onclick="setGuideMode('p')">🎲 我只有機票與飯店（P 人初版生成）</button>
-<button type="button" id="mode-btn-j" class="mode-tab" onclick="setGuideMode('j')">📋 我有行程草稿（整理匯入）</button>
 </div>
-<div style="margin-bottom:12px;">
+<div id="guide-screenshot-wrap" style="margin-bottom:12px;">
 <label id="btn-screenshot-mode" class="chip" style="width:100%; flex-direction:row; justify-content:space-between; align-items:center; padding:10px 12px; gap:10px; cursor:pointer;">
-<span id="btn-screenshot-lbl" style="font-weight:700;">📸 我要附截圖給 AI 讀取（免打字，直接讀機票／訂房截圖）</span>
+<span id="btn-screenshot-lbl" style="font-weight:700; text-align:left;">截圖辨識指引</span>
 <input type="checkbox" id="chk-screenshot-mode" onchange="toggleScreenshotMode()" style="width:18px; height:18px; accent-color:var(--accent); flex-shrink:0;">
 </label>
+<div id="screenshot-note-static" style="font-size:0.78rem; color:var(--text-secondary); margin-top:6px; line-height:1.45;">開啟後，複製的指令會提醒外部 AI 讀取你另外附上的機票／訂房截圖。<strong>圖片不會由此功能自動上傳。</strong></div>
 <div id="screenshot-tip-box" class="callout" style="display:none; margin-top:8px; font-size:0.78rem;"></div>
 </div>
 <div id="pane-mode-p">
@@ -669,53 +743,59 @@ letter-spacing: -0.02em;
 <button type="button" class="btn" id="g-dl-json-btn" onclick="downloadSampleJson()">📄 下載完成品 JSON 範例</button>
 </div>
 </div>
+<div id="guide-prompt-area">
 <div class="q-block" style="margin-top:4px; margin-bottom:14px;">
-<div class="q-label" id="lbl-trip-extra">🎯 這趟特別條件／會員偏好（選填・只在這一趟生效，不改「30 秒認識我」）</div>
+<div class="q-label" id="lbl-trip-extra">這趟特別條件／會員偏好（選填・只在這一趟生效，不改長期偏好）</div>
 <div class="chip-wrap" id="trip-extra-chips" style="margin-bottom:8px;"></div>
 <div class="field full">
-<textarea id="trip-extra-rules" rows="2" placeholder="點上方標籤快速帶入，或手寫這趟才有的調整（例：長距離不便處改叫 Uber／包車、星盟／萬豪會員優先、Day 2 想吃燒肉、保留拍攝與雨備...）" oninput="refreshPromptPreview()"></textarea>
+<textarea id="trip-extra-rules" rows="2" placeholder="點上方標籤快速帶入，或手寫這趟才有的調整（例：長距離改叫車、保留雨天備案...）" oninput="refreshPromptPreview()"></textarea>
 </div>
 </div>
-<div class="q-label" id="g-prompt-label">📋 即時組裝好的專屬 Prompt（已嵌入你的 30 秒旅人 DNA）：</div>
+<div class="q-label" id="g-prompt-label">即時組裝好的專屬指令（已納入長期旅遊偏好）：</div>
 <div id="prompt-preview" class="prompt-box"></div>
 <div class="btn-row">
-<button type="button" class="btn primary" id="g-copy-prompt-btn" onclick="copyConversionPrompt()">📋 一鍵複製完整指令（貼給 ChatGPT / Gemini）</button>
+<button type="button" class="btn primary" id="g-copy-prompt-btn" onclick="copyConversionPrompt()" style="width:100%; justify-content:center;">① 複製專屬指令</button>
+</div>
+<div class="ai-open-row" id="g-open-ai-row">
+<span style="font-size:0.8rem; color:var(--text-secondary); width:100%;" id="g-open-ai-lbl">② 開啟外部 AI（貼上剛複製的指令，若有需要再自行附上截圖）</span>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="btn" id="g-open-chatgpt-btn" style="text-decoration:none;">開啟 ChatGPT ↗</a>
+<a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="btn" id="g-open-gemini-btn" style="text-decoration:none;">開啟 Gemini ↗</a>
+</div>
 </div>
 </section>
 <section class="card" id="step-3">
-<span class="step-tag" id="g-s3-tag">STEP 03 · VALIDATE &amp; LAUNCH</span>
-<h2 id="g-s3-title">貼上 AI 回傳的 JSON，一鍵存入手機開玩</h2>
-<p class="muted" id="g-s3-sub">把 ChatGPT 或 Gemini 產出的整段 JSON 貼進下方，系統會自動檢查格式並直接存入你這支手機的 <code>localStorage</code>（100% 本機不經任何伺服器）：</p>
+<span class="step-tag" id="g-s3-tag">STEP 03 · 確認出發</span>
+<h2 id="g-s3-title">貼上行程資料，確認後進入主 App</h2>
+<p class="muted" id="g-s3-sub">把 ChatGPT 或 Gemini 產出的整段 JSON 貼進下方，系統會自動清理格式並直接存入你這支手機。</p>
 <div class="field full" style="margin-bottom:10px;">
-<textarea id="json-paste-area" rows="8" placeholder='Paste AI output { "trip_meta": ... } here...'></textarea>
+<textarea id="json-paste-area" rows="7" placeholder='Paste AI output { "trip_meta": ... } here...'></textarea>
 </div>
+<div id="json-status" class="status-msg" style="margin-bottom:10px;"></div>
+<div id="json-continue-wrap" style="display:none; margin-bottom:12px;">
+<button type="button" class="btn" id="g-copy-continue-btn" style="width:100%; justify-content:center;" onclick="copyGuideContinuationPrompt()">內容似乎被截斷，點此複製續寫指令</button>
+</div>
+<details id="guide-opt-connect" style="margin:12px 0; background:var(--bg-card-alt); border-radius:12px; padding:12px 14px;">
+<summary id="g-opt-connect-summary" style="cursor:pointer; font-weight:800; font-size:0.9rem; color:var(--text-primary); min-height:32px; display:flex; align-items:center; justify-content:space-between;">選配：進階連線功能（免金鑰也能直接出發）</summary>
+<div style="margin-top:10px; display:flex; flex-direction:column; gap:8px; font-size:0.84rem; color:var(--text-secondary); line-height:1.5;">
+<div id="g-opt-lv1"><strong>Lv.1 免費跳外部 Google Maps（預設啟用・免金鑰）</strong>：所有景點與美食都能直接開啟外部地圖確認最新營業狀態與導航。</div>
+<div id="g-opt-lv2"><strong>Lv.2 選配 AI 翻譯與推薦（可跳過）</strong>：可於主 App 設定頁填入自己的 Gemini 金鑰，本引導頁不讀取也不儲存任何金鑰。</div>
+<div id="g-opt-lv3"><strong>Lv.3 選配 App 內查周邊店家（可跳過）</strong>：若想在 App 內即時搜尋周邊店家，可前往設定頁填寫地圖服務金鑰，並建議在後台設定每日上限。</div>
+<div class="btn-row" style="margin-top:4px;">
+<a href="index.html#tools/settings" class="btn" id="g-goto-settings-btn" style="text-decoration:none;">前往設定頁（#tools/settings）↗</a>
+<button type="button" class="btn" id="g-copy-origin-btn" onclick="copyOriginForApi(true)">複製網域限制規則</button>
+</div>
+</div>
+</details>
 <div class="btn-row">
-<button type="button" class="btn emerald" id="g-validate-open-btn" onclick="validateAndOpenInApp()">🚀 驗收並直接開啟隨身旅圖</button>
-<button type="button" class="btn" id="g-validate-dl-btn" onclick="validateAndDownloadJson()">💾 驗收並下載 .json 備份</button>
+<button type="button" class="btn primary" id="g-validate-open-btn" style="width:100%; justify-content:center;" onclick="validateAndOpenInApp()">完成設定並進入主 App →</button>
 </div>
-<div id="json-status" class="status-msg"></div>
+<div style="text-align:center; margin-top:8px;">
+<button type="button" id="g-validate-dl-btn" onclick="validateAndDownloadJson()" style="background:none; border:none; color:var(--text-muted); font-size:0.82rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:44px;">下載 .json 備份檔</button>
+</div>
 </section>
-<section class="card" id="step-5">
-<span class="step-tag" id="g-s4-tag">STEP 04 · FREE AI &amp; PLACES $0 SETUP</span>
-<h2 id="g-s4-title">綁定自己的免費 AI 與 Google Places 實店雷達（各用各的免費額度）</h2>
-<p class="muted" id="g-s4-sub">打開主 App ➔ <strong>工具 ➔ 筆記設定 ➔ AI 隨行顧問設定</strong>，所有金鑰僅存於你自己的手機瀏覽器：</p>
-<div class="callout emerald" id="g-callout-1">
-<strong>1. 免費 AI 引擎（Gemini / ChatGPT 二選一）</strong><br>
-前往 Google AI Studio 免費申請一組 Gemini API Key 貼上即可啟用「3 秒快篩、6 大類滑卡 AI 情報補齊、微時刻 Top 3 策展」。即使不綁 AI Key，本工具內建的<strong>純 JS 本機演算法（貝氏評分、潛力股偵測、打烊預警、順路走廊、多樣性重排）</strong>依然可獨立運作！
-</div>
-<div class="callout" id="g-callout-2">
-<strong>2. Google Places API (New) 鎖死 $0 防呆與規範必知</strong><br>
-• <strong>啟用正確服務</strong>：在 Google Cloud Library 啟用 <code>Places API (New)</code>（不是舊版 Places API）。<br>
-• <strong>鎖定每日配額防扣款</strong>：在 Quotas 將每日上限設為 <code>30–50 次</code>（遠低於每月免費門檻），搭配主 App 400m 空間快取（依 Google Maps Platform 規範嚴格上限 30 天），正常旅遊完全 $0。<br>
-• <strong>來源標示與條款合規</strong>：主 App 所有 Google Places 實店檢索結果均自動顯示 <strong>Powered by Google</strong> 歸屬標示並保留 Google Maps 直連連結；本機暫存僅供個人行旅參考，請勿另行轉售或公開散布。<br>
-• <strong>手機開 GitHub Pages 避免 403</strong>：在 Credentials ➔ Website restrictions 同時填入以下規則（涵蓋 iOS Safari 跨站 Referer 特性）：<br>
-<code>https://your-username.github.io/*</code><br>
-<code>https://your-username.github.io/repo-name/*</code><br>
-<code>https://your-username.github.io/repo-name</code>
-</div>
-<div class="callout emerald" id="g-callout-3">
-🔒 <strong>隱私與風險透明度</strong>：本站無後端、無資料庫、無廣告追蹤碼，並於 HTML 層級啟用嚴格 <strong>Content Security Policy (CSP)</strong> 連線白名單。請勿在公用電腦綁定個人 API Key；AI 產出之攻略文字僅供決策參考，現場營業與排隊狀況請以 Google Maps 最新公告為準。
-</div>
+<section class="faq-section" id="faq" aria-label="常見問題">
+<h2 style="font-size:1.15rem; margin:0 0 10px;" id="g-faq-heading">常見問題 FAQ（5 組 · 17 題）</h2>
+<div id="guide-faq-root"></div>
 </section>
 </main>
 <div id="toast" class="toast"></div>
@@ -730,25 +810,24 @@ themePaper: '☀️ 米色',
 themeDark: '🌙 暗黑',
 heroKicker: '免註冊・資料存本機・J／P 人適用',
 heroTitle: '3 分鐘把 AI 變成你的專屬旅遊助理',
-heroSub: '先點選你的旅遊口味（自動同步主 App），不管你是已經排好行程的 <strong>J 人</strong>，還是只訂了機酒的 <strong>P 人</strong>，都能立刻產出專屬行程帶著走。',
-nav1: '<span>STEP 01</span>✨ 口味偏好',
-nav2: '<span>STEP 02</span>✨ 建立行程指令',
-nav3: '<span>STEP 03</span>🚀 貼上驗收開玩',
-nav4: '<span>STEP 04</span>🧭 免 Key＋選配 AI',
-s1Tag: 'STEP 01 · 旅遊口味偏好',
-s1Title: '30 秒認識我（全點擊・跨頁自動同步主 App）',
-s1Sub: '這份設定會直接寫入你的本機偏好，同時決定<strong>初版行程生成風格</strong>、<strong>找店排序偏好（名店 vs 潛力股）</strong>與<strong>滑卡順路門檻</strong>。',
-dnaK: '目前口味設定 · 點選即自動同步',
+heroSub: '先設定你的長期旅遊偏好（自動同步主 App），再選擇從空白開始、P 人起步或 J 人匯入。',
+nav1: '<span>STEP 01</span>1. 旅遊偏好',
+nav2: '<span>STEP 02</span>2. 載入行程',
+nav3: '<span>STEP 03</span>3. 確認出發',
+s1Tag: 'STEP 01 · 長期旅遊偏好',
+s1Title: '長期旅遊偏好（跨行程自動同步）',
+s1Sub: '這份偏好會保存在本機並同步至主 App，決定<strong>初版行程節奏</strong>、<strong>找店風格</strong>與<strong>步行距離偏好</strong>。',
+dnaK: '目前長期旅遊偏好 · 即時同步',
 saveDna: '✓ 立即同步',
 resetDna: '↺ 重置預設',
-s2Tag: 'STEP 02 · 建立專屬行程',
-s2Title: '選擇你的出發狀態，一鍵複製專屬 AI 指令',
-modeP: '🎲 我只有機票與飯店（從零建立）',
-modeJ: '📋 我有行程草稿（整理匯入）',
-screenshotOff: '📸 我要附截圖給 AI 讀取（免打字，直接讀機票／訂房截圖）',
-screenshotOn: '✓ 已開啟截圖讀取模式：可直接貼圖給 AI（下方欄位空白也沒關係）',
-screenshotTip: '✨ <strong>免打字用法</strong>：點擊下方「一鍵複製完整指令」後，去 ChatGPT 或 Gemini 對話框按下「＋」上傳你的<strong>機票確認單、Agoda／Booking 訂房截圖、IG 美食或別人排的行程截圖</strong>一起送出即可，下方文字框留白也沒問題！',
-pIntro: '不用開 Excel！只要填下面骨架（或開啟上方截圖模式直接留空），AI 就會依你的口味排出「預留自由探索空檔」的第一版行程：',
+s2Tag: 'STEP 02 · 選擇載入行程方式',
+s2Title: '三選一：從空白開始、P 人起步或 J 人匯入',
+modeP: 'B. P 人起步',
+modeJ: 'C. J 人匯入',
+screenshotOff: '截圖辨識指引',
+screenshotOn: '截圖辨識指引（已開啟）',
+screenshotTip: '開啟後，複製的指令會提醒外部 AI 讀取你另外附上的機票／訂房截圖。圖片不會由此功能自動上傳。',
+pIntro: '不用開 Excel！只要填下面骨架（或開啟截圖辨識指引直接留空），AI 就會依你的偏好排出「預留自由探索空檔」的第一版行程：',
 lblPDest: '目的地城市／國家',
 lblPCur: '主要幣別',
 lblPDates: '出發 ～ 回程日期',
@@ -767,7 +846,7 @@ s3Title: '貼上 AI 回傳的 JSON，一鍵存入手機開玩',
 s3Sub: '把 ChatGPT 或 Gemini 產出的整段 JSON 貼進下方，系統會自動檢查格式並直接存入你這支手機的 <code>localStorage</code>（100% 本機不經任何伺服器）：',
 validateOpen: '🚀 驗收並直接開啟隨身旅圖',
 validateDl: '💾 驗收並下載 .json 備份',
-s4Tag: 'STEP 04 · ZERO-KEY FIRST + OPTIONAL AI / PLACES',
+s4Tag: 'OPTIONAL · ZERO-KEY FIRST + AI / PLACES',
 s4Title: '免綁任何 Key 就能出發（進階再選配免費 AI／Places）',
 s4Sub: '普通使用者只要在上方 <strong>STEP 02</strong> 複製指令給網頁版 ChatGPT／Gemini 產出 JSON 就能開玩！想進一步在旅途中即時策展再依需求選配（<strong>工具 ➔ 筆記設定 ➔ AI 隨行顧問設定</strong>）：',
 callout1: '<strong>Lv.1 免 Key 立即用（100% 免費、免申請帳號）</strong><br>• <strong>預載備案＋離線雷達</strong>：匯入 JSON 後，本機演算法直接計算順路距離、打烊預警與天氣穿搭。<br>• <strong>Google Maps 找附近＋一鍵跳轉</strong>：不需任何 API Key，在「探索」分頁與每張行程卡都能一鍵帶入座標與關鍵字開啟 Google Maps 找真實店家。',
@@ -796,14 +875,13 @@ callout2: `<strong>Lv.2 免綁卡推薦：2 分鐘開通免費 AI ＋ 商業實�
 </div>
 </div>
 <div class="api-mini-card">
-<strong>🗺️ 免費 TomTom 實店圖資（免綁卡備援）</strong>
+<strong>🗺️ 免費圖資備援（免綁卡）</strong>
 <ol class="api-step-list">
-<li>點下方按鈕點 <strong>Sign Up</strong> 註冊（免信用卡）並<strong>完成信箱驗證</strong></li>
-<li>進後台 <strong>Keys ➔ API &amp; SDK Keys</strong>，直接複製預設 <strong>My first API key</strong></li>
-<li>貼入主 App「圖資」分頁並按實測（選配：點金鑰 <code>...</code> ➔ Edit ➔ Domain Whitelist 貼純網域）</li>
+<li>前往主 App 的「工具 → 設定」查看當前可用之免卡圖資選項</li>
+<li>貼入個人金鑰後按「測試連線」確認可用</li>
+<li>（選配）在服務後台的網域白名單填入下方純網域</li>
 </ol>
 <div class="api-link-row">
-<a href="https://developer.tomtom.com/" target="_blank" rel="noopener" class="api-link-btn primary">🚀 前往 TomTom 申請 ↗</a>
 <button type="button" class="api-link-btn" onclick="copyOriginForApi(false)">📋 複製白名單網域</button>
 </div>
 </div>
@@ -826,7 +904,7 @@ callout2: `<strong>Lv.2 免綁卡推薦：2 分鐘開通免費 AI ＋ 商業實�
 🛡️ <strong>使用前預防針（誠實邊界說明）</strong>：<br>
 • <strong>0 Key 也能用</strong>：不綁任何 Key 仍可滑行程內建備案點，並透過「情境補位卡」一鍵跳原生 Google Maps 看實況；但 0 Key 無法自動判斷今日是否公休。<br>
 • <strong>只綁 Gemini Key（無圖資 Key）</strong>：為避免 AI 猜錯「店公休卻說有營業」，系統會強制標示 <code>⚠️ 未驗證今日公休</code>，出發前請點卡片上的地圖按鈕確認。<br>
-• <strong>免卡圖資（Geoapify / TomTom）</strong>：免綁信用卡、各用各的免費額度，但<strong>不含 Google 星等／評論數</strong>，亞洲巷弄小店亦可能缺即時營業時間，請搭配地圖按鈕複查。
+• <strong>免卡圖資（Geoapify）</strong>：免綁信用卡、各用各的免費額度，但<strong>不含 Google 星等／評論數</strong>，亞洲巷弄小店亦可能缺即時營業時間，請搭配地圖按鈕複查。
 </div>`,
 callout3: '🔒 <strong>隱私與風險透明度</strong>：本站無後端、無資料庫、無廣告追蹤碼，並於 HTML 層級啟用嚴格 <strong>Content Security Policy (CSP)</strong> 連線白名單。請勿在公用電腦綁定個人 API Key；AI 產出之攻略文字僅供決策參考，現場營業與排隊狀況請以 Google Maps 最新公告為準。',
 q1: '1. 這趟的身分與同行者',
@@ -852,25 +930,24 @@ themePaper: '☀️ Paper',
 themeDark: '🌙 Dark',
 heroKicker: 'NO SIGN-UP · STORED ON YOUR PHONE · FOR ALL TRAVELERS',
 heroTitle: 'Turn AI into Your Personal Trip Copilot in 3 Minutes',
-heroSub: 'Spend 30 seconds setting your Traveler DNA (synced with the main app and LZ-compressed locally). Whether you are a <strong>J planner</strong> with a spreadsheet or a <strong>P traveler</strong> with only flights and hotels, generate your trip JSON right away.',
-nav1: '<span>STEP 01</span>🧬 30s Traveler DNA',
-nav2: '<span>STEP 02</span>✨ J/P AI Prompt',
-nav3: '<span>STEP 03</span>🚀 Paste & Launch',
-nav4: '<span>STEP 04</span>🧭 Zero-Key + Optional AI',
-s1Tag: 'STEP 01 · 30 SECOND TRAVELER DNA',
-s1Title: '30-Second Traveler DNA (Tap-Only · Auto-Syncs with App)',
-s1Sub: 'Saved locally on your device. Shapes <strong>initial itinerary style</strong>, <strong>Google Places ranking (popular vs. hidden gems)</strong>, and <strong>nearby walk radius</strong>.',
-dnaK: 'LIVE TRAVELER PASSPORT · AUTO-SYNCS WITH MAIN APP',
-saveDna: '✓ Save & Sync DNA Now',
+heroSub: 'Set your Travel Preferences once (synced across trips), then choose Blank Start, P-Type Starter, or J-Type Draft Import.',
+nav1: '<span>STEP 01</span>1. Preferences',
+nav2: '<span>STEP 02</span>2. Load Trip',
+nav3: '<span>STEP 03</span>3. Ready to Go',
+s1Tag: 'STEP 01 · Travel Preferences',
+s1Title: 'Travel Preferences (Auto-Syncs Across Trips)',
+s1Sub: 'Saved locally on your device. Shapes <strong>initial itinerary rhythm</strong>, <strong>place discovery style</strong>, and <strong>walking comfort</strong>.',
+dnaK: 'CURRENT TRAVEL PREFERENCES · SYNCED',
+saveDna: '✓ Save & Sync Now',
 resetDna: '↺ Reset Defaults',
-s2Tag: 'STEP 02 · J / P DUAL MODE PROMPT',
-s2Title: 'Pick Your Starting Point & Copy Your Custom AI Prompt',
-modeP: '🎲 Flights & Hotel Only (P-Type Starter)',
-modeJ: '📋 Have Draft / Sheet (J-Type to JSON)',
-screenshotOff: '📸 Attach Screenshots for AI (Skip Typing Flight / Hotel Details)',
-screenshotOn: '✓ Screenshot Mode On: AI Will Read Your Uploaded Booking / Note Images',
-screenshotTip: '✨ <strong>Skip typing</strong>: Copy the prompt below, then attach your <strong>flight confirmation, hotel booking, Instagram spots, or itinerary screenshots</strong> directly in ChatGPT or Gemini—any blank fields above will be read straight from your images!',
-pIntro: 'No spreadsheet needed. Fill in the 4 core fields below and AI will use your <strong>Traveler DNA</strong> around your hotel to draft a non-touristy itinerary with room for spontaneous discovery:',
+s2Tag: 'STEP 02 · Choose Trip Start',
+s2Title: 'Pick One: Blank Start, P-Type, or J-Type Import',
+modeP: 'B. P-Type Starter',
+modeJ: 'C. J-Type Import',
+screenshotOff: 'Screenshot Reading Guide',
+screenshotOn: 'Screenshot Reading Guide (On)',
+screenshotTip: 'When enabled, the copied prompt reminds your external AI to read screenshots you attach separately. Images are never uploaded automatically by this app.',
+pIntro: 'No spreadsheet needed. Fill in the core fields below (or turn on Screenshot Reading Guide) to draft a tailored itinerary:',
 lblPDest: 'Destination City / Country',
 lblPCur: 'Primary Currency',
 lblPDates: 'Trip Dates (Start ~ End)',
@@ -889,7 +966,7 @@ s3Title: 'Paste AI JSON & Save Directly to Your Device',
 s3Sub: 'Paste the full JSON from ChatGPT or Gemini below. It validates structure and saves straight into your device <code>localStorage</code> (100% client-side, zero backend):',
 validateOpen: '🚀 Validate & Open Travel Compass',
 validateDl: '💾 Validate & Download .json Backup',
-s4Tag: 'STEP 04 · ZERO-KEY FIRST + OPTIONAL AI / PLACES',
+s4Tag: 'OPTIONAL · ZERO-KEY FIRST + AI / PLACES',
 s4Title: 'Works With Zero API Keys (Optional Upgrades Later)',
 s4Sub: 'Regular travelers only need <strong>STEP 02</strong> to generate a rich JSON and go! Optional keys can be added anytime in <strong>Tools ➔ Notes & Settings ➔ AI Companion Settings</strong>:',
 callout1: '<strong>Lv.1 Zero-Key Mode (100% Free, No Sign-up)</strong><br>• <strong>Pre-loaded Backup Pool & Offline Engine</strong>: Bayesian score, closing alerts, detour math & weather tips run locally.<br>• <strong>Google Maps Search Handoff</strong>: Every card and the Explore tab can open nearby real spots directly in Google Maps with pre-filled area keywords—no API key required.',
@@ -918,14 +995,13 @@ callout2: `<strong>Lv.2 Free &amp; No Credit Card: 2-Min AI + Commercial POI Set
 </div>
 </div>
 <div class="api-mini-card">
-<strong>🗺️ Free TomTom POIs (No Card Backup)</strong>
+<strong>🗺️ Free Map Backup (No Card)</strong>
 <ol class="api-step-list">
-<li>Tap below ➔ <strong>Sign Up</strong> free (no card) &amp; <strong>verify email</strong></li>
-<li>Go to <strong>Keys ➔ API &amp; SDK Keys</strong> &amp; copy default <strong>My first API key</strong></li>
-<li>Paste in App <strong>Maps</strong> tab &amp; test (optional: <code>...</code> ➔ Edit ➔ Domain Whitelist hostname)</li>
+<li>Open <strong>Tools → Settings</strong> in the main app to view supported no-card map providers</li>
+<li>Paste your personal key and tap Test Connection</li>
+<li>(Optional) Add the plain hostname below to the provider's domain whitelist</li>
 </ol>
 <div class="api-link-row">
-<a href="https://developer.tomtom.com/" target="_blank" rel="noopener" class="api-link-btn primary">🚀 Open TomTom Portal ↗</a>
 <button type="button" class="api-link-btn" onclick="copyOriginForApi(false)">📋 Copy Whitelist Domain</button>
 </div>
 </div>
@@ -948,7 +1024,7 @@ callout2: `<strong>Lv.2 Free &amp; No Credit Card: 2-Min AI + Commercial POI Set
 🛡️ <strong>Expectation &amp; Honesty Notes</strong>:<br>
 • <strong>0 Keys Needed to Start</strong>: Without any API keys, you can still swipe unscheduled backup spots in your trip JSON and use the Context Rescue card to check live status in Google Maps.<br>
 • <strong>Gemini-Only (No Map Key)</strong>: To prevent AI from guessing a closed shop is open, hours are locked as <code>⚠️ Hours Unverified</code>—tap the Maps button before heading out.<br>
-• <strong>No-Card Map APIs (Geoapify / TomTom)</strong>: Free per-user quotas with zero credit card, but <strong>no Google star ratings</strong> and occasional missing hours for small local shops—confirm via Maps.
+• <strong>No-Card Map APIs (Geoapify)</strong>: Free per-user quotas with zero credit card, but <strong>no Google star ratings</strong> and occasional missing hours for small local shops—confirm via Maps.
 </div>`,
 callout3: '🔒 <strong>Privacy & Transparency</strong>: Zero backend servers, zero databases, zero ad trackers, and strict HTML <strong>Content Security Policy (CSP)</strong>. Never enter personal API keys on shared computers; AI travel tips are for reference—check Google Maps for live hours and closures.',
 q1: '1. Travel Role & Companions',
@@ -1286,7 +1362,6 @@ setHtml('g-hero-sub', cp.heroSub);
 setHtml('g-nav-1', cp.nav1);
 setHtml('g-nav-2', cp.nav2);
 setHtml('g-nav-3', cp.nav3);
-setHtml('g-nav-4', cp.nav4);
 setText('g-s1-tag', cp.s1Tag);
 setText('g-s1-title', cp.s1Title);
 setHtml('g-s1-sub', cp.s1Sub);
@@ -1332,14 +1407,25 @@ setText('g-copy-prompt-btn', cp.copyPrompt);
 setText('g-s3-tag', cp.s3Tag);
 setText('g-s3-title', cp.s3Title);
 setHtml('g-s3-sub', cp.s3Sub);
-setText('g-validate-open-btn', cp.validateOpen);
-setText('g-validate-dl-btn', cp.validateDl);
-setText('g-s4-tag', cp.s4Tag);
-setText('g-s4-title', cp.s4Title);
-setHtml('g-s4-sub', cp.s4Sub);
-setHtml('g-callout-1', cp.callout1);
-setHtml('g-callout-2', cp.callout2);
-setHtml('g-callout-3', cp.callout3);
+setText('g-validate-open-btn', lang === 'en' ? 'Finish Setup & Open App →' : '完成設定並進入主 App →');
+setText('g-validate-dl-btn', lang === 'en' ? 'Download .json backup' : '下載 .json 備份檔');
+setText('g-copy-prompt-btn', lang === 'en' ? '① Copy Custom Prompt' : '① 複製專屬指令');
+setText('g-open-ai-lbl', lang === 'en' ? '② Open external AI (paste your copied prompt, and attach screenshots yourself if needed)' : '② 開啟外部 AI（貼上剛複製的指令，若有需要再自行附上截圖）');
+setText('g-open-chatgpt-btn', lang === 'en' ? 'Open ChatGPT ↗' : '開啟 ChatGPT ↗');
+setText('g-open-gemini-btn', lang === 'en' ? 'Open Gemini ↗' : '開啟 Gemini ↗');
+setText('mode-btn-blank', lang === 'en' ? 'A. Blank Start' : 'A. 空白開始');
+setText('g-blank-intro', lang === 'en' ? 'Just enter destination and dates to create a blank trip right away.' : '只需填目的地與日期，立刻建立空白行程並進入主 App，旅途中再隨時加點或記帳。');
+setText('g-opt-connect-summary', lang === 'en' ? 'Optional: Advanced Connections (Free Maps Works Now)' : '選配：進階連線功能（免金鑰也能直接出發）');
+setText('g-goto-settings-btn', lang === 'en' ? 'Open Settings (#tools/settings) ↗' : '前往設定頁（#tools/settings）↗');
+setText('g-copy-origin-btn', lang === 'en' ? 'Copy Website Restriction Rule' : '複製網域限制規則');
+setText('g-s1-edit-btn', lang === 'en' ? 'Edit' : '編輯');
+setText('g-s1-done-btn', lang === 'en' ? 'Collapse Summary ✓' : '收合摘要 ✓');
+setText('g-s1-sum-k', lang === 'en' ? 'Saved Travel Preferences' : '已儲存你的長期旅遊偏好');
+setHtml('g-val-1', lang === 'en' ? '<strong>No Sign-Up, Kept on Device</strong>: Your trips stay on your phone.' : '<strong>免註冊、資料留手機</strong>：行程與設定只留在你的裝置');
+setHtml('g-val-2', lang === 'en' ? '<strong>Real Spots First</strong>: Prompts you to verify uncertain hours on-site.' : '<strong>實店優先防瞎編</strong>：不確定營業狀態時提醒你現場確認');
+setHtml('g-val-3', lang === 'en' ? '<strong>Safe Companion Sync</strong>: Merging keeps your packing and favorites.' : '<strong>J／P 同步零覆蓋</strong>：合併更新時保留你的行李與收藏');
+setText('g-faq-heading', lang === 'en' ? 'Frequently Asked Questions (5 Groups · 17 Items)' : '常見問題 FAQ（5 組 · 17 題）');
+renderGuideFaq();
 applyGuideTheme();
 }
 function cycleGuideLang() {
@@ -1504,12 +1590,48 @@ if (from === 'p' && pEl && jEl) { jEl.value = pEl.value; window._guideCurSynced 
 if (from === 'j' && pEl && jEl) { pEl.value = jEl.value; window._guideCurSynced = true; }
 refreshPromptPreview();
 }
+function jumpToGuideStep(stepNum, ev) {
+if (ev) ev.preventDefault();
+if (stepNum === 1) expandStep1Panel();
+const el = document.getElementById(`step-${stepNum}`);
+if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function expandStep1Panel() {
+const body = document.getElementById('step1-body');
+const bar = document.getElementById('step1-collapsed-bar');
+if (body) body.style.display = 'block';
+if (bar) bar.style.display = 'none';
+}
+function collapseStep1Panel() {
+const body = document.getElementById('step1-body');
+const bar = document.getElementById('step1-collapsed-bar');
+const sum = document.getElementById('step1-collapsed-summary');
+const lang = getGuideLang();
+const cp = GUIDE_COPY[lang] || GUIDE_COPY['zh-TW'];
+if (sum && profileState) {
+sum.innerText = `${cp.planMap[profileState.planningStyle] || ''} · ${cp.paceMap[profileState.tripPace] || ''} · ${cp.discMap[profileState.discoveryStyle] || ''}`;
+}
+if (body) body.style.display = 'none';
+if (bar) bar.style.display = 'flex';
+}
 function setGuideMode(mode) {
-guideMode = mode === 'j' ? 'j' : 'p';
-document.getElementById('mode-btn-p').classList.toggle('active', guideMode === 'p');
-document.getElementById('mode-btn-j').classList.toggle('active', guideMode === 'j');
-document.getElementById('pane-mode-p').style.display = guideMode === 'p' ? 'block' : 'none';
-document.getElementById('pane-mode-j').style.display = guideMode === 'j' ? 'block' : 'none';
+guideMode = (mode === 'j' || mode === 'blank') ? mode : 'p';
+const btnBlank = document.getElementById('mode-btn-blank');
+const btnP = document.getElementById('mode-btn-p');
+const btnJ = document.getElementById('mode-btn-j');
+if (btnBlank) btnBlank.classList.toggle('active', guideMode === 'blank');
+if (btnP) btnP.classList.toggle('active', guideMode === 'p');
+if (btnJ) btnJ.classList.toggle('active', guideMode === 'j');
+const pBlank = document.getElementById('pane-mode-blank');
+const pP = document.getElementById('pane-mode-p');
+const pJ = document.getElementById('pane-mode-j');
+const shotWrap = document.getElementById('guide-screenshot-wrap');
+const promptArea = document.getElementById('guide-prompt-area');
+if (pBlank) pBlank.style.display = guideMode === 'blank' ? 'block' : 'none';
+if (pP) pP.style.display = guideMode === 'p' ? 'block' : 'none';
+if (pJ) pJ.style.display = guideMode === 'j' ? 'block' : 'none';
+if (shotWrap) shotWrap.style.display = guideMode === 'blank' ? 'none' : 'block';
+if (promptArea) promptArea.style.display = guideMode === 'blank' ? 'none' : 'block';
 if (guideMode === 'j' && window._guideSkelDirty) {
 const pCur = document.getElementById('p-cur');
 const jCur = document.getElementById('j-cur');
@@ -1529,7 +1651,7 @@ carriedEl.innerText = isEn
 carriedEl.style.display = 'none';
 }
 }
-refreshPromptPreview();
+if (guideMode !== 'blank') refreshPromptPreview();
 }
 const AVOID_EN_PROMPT_MAP = {
 '避開觀光團打卡店': 'Skip tourist traps',
@@ -1647,7 +1769,7 @@ const screenshotRulesZh = screenshotMode ? `
 - 若截圖內包含想吃的店、景點或地圖清單：全部萃取出真實店名與座標，依順路邏輯排入行程或收進 poi_database / theme_guide。
 ` : '';
 const screenshotRulesEn = screenshotMode ? `
-[SCREENSHOT OCR & EXTRACTION RULES — READ UPLOADED IMAGES CAREFULLY]
+[SCREENSHOT READING GUIDE — READ UPLOADED IMAGES CAREFULLY]
 - I am attaching screenshots (flight confirmations, hotel bookings, Instagram/Maps spots, or itinerary notes) alongside this prompt. For any field below marked "Read from my attached screenshots" or left blank, extract real facts directly from the images—never fabricate flight numbers or confirmation details not shown.
 - From flight screenshots: extract airline, flight code, departure/arrival airports & terminals (from/to), times, and align Day 1 / final day dates (YYYY-MM-DD).
 - From hotel booking screenshots: extract hotel name, official local-language name (local_name for taxi drivers), full local address (local_address), phone, check-in/out date_str, and lat/lon coordinates as each day's route anchor.
@@ -1771,7 +1893,7 @@ copyGuideText(val, (isEn ? '✓ Copied domain rule: ' : '✓ 已複製網域規�
 return;
 }
 const host = window.location.hostname || 'localhost';
-copyGuideText(host, (isEn ? '✓ Copied TomTom hostname (no https://): ' : '✓ 已複製 TomTom 純網域（不含 https://）：') + host);
+copyGuideText(host, (isEn ? '✓ Copied whitelist hostname (no https://): ' : '✓ 已複製純網域（不含 https://）：') + host);
 }
 function copyConversionPrompt() {
 const text = buildConversionPrompt();
@@ -1814,21 +1936,128 @@ const obj = (typeof TripVault !== 'undefined' && TripVault.getSampleTemplate)
 downloadBlob(JSON.stringify(obj, null, 2), 'sample_trip.json', 'application/json;charset=utf-8');
 showToast(getGuideLang() === 'en' ? '✓ Downloaded sample JSON' : '✓ 已下載範例 JSON');
 }
+function cleanDirtyJsonText(raw) {
+return String(raw || '')
+.replace(/```json\s*/gi, '')
+.replace(/```\s*/g, '')
+.replace(/^\s*\/\/.*$/gm, '')
+.replace(/,\s*([}\]])/g, '$1')
+.trim();
+}
+function copyGuideContinuationPrompt() {
+const raw = (document.getElementById('json-paste-area').value || '').trim();
+const isEn = getGuideLang() === 'en';
+let prompt = isEn
+? 'Your previous JSON was cut off. Please continue from the last completed day with 1 overlapping day and output ONLY valid JSON.'
+: '上一則輸出的 JSON 被截斷了，請從最後完成的那一天起（保留 1 天銜接）接續補完，只輸出合法 JSON。';
+if (window.TCPrompts && typeof window.TCPrompts.buildGuideContinuationPrompt === 'function') {
+const built = window.TCPrompts.buildGuideContinuationPrompt({ baseTripOrRaw: raw, lang: isEn ? 'en' : 'zh-TW' });
+prompt = `${built.systemPrompt}\n\n${built.userPrompt}`;
+}
+copyGuideText(prompt, isEn ? '✓ Continuation prompt copied' : '✓ 已複製續寫指令');
+}
 function parsePastedTripJson() {
 const isEn = getGuideLang() === 'en';
+const contWrap = document.getElementById('json-continue-wrap');
+if (contWrap) contWrap.style.display = 'none';
 const raw = (document.getElementById('json-paste-area').value || '').trim();
 if (!raw) throw new Error(isEn ? 'Please paste JSON text first.' : '請先貼上 AI 產出的 JSON 文字');
-const cleaned = raw.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+const cleaned = cleanDirtyJsonText(raw);
 const s = cleaned.indexOf('{');
 const e = cleaned.lastIndexOf('}');
-if (s === -1 || e <= s) throw new Error(isEn ? 'Could not find a complete JSON object { ... }.' : '找不到完整的 JSON 大括號 { ... }');
-const parsed = JSON.parse(cleaned.slice(s, e + 1));
-if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.itinerary) || !parsed.itinerary.length) {
-throw new Error(isEn ? 'JSON is missing a valid itinerary array.' : 'JSON 缺少有效的 itinerary 每日行程陣列');
+if (s === -1 || e <= s) {
+if (s !== -1 && contWrap) contWrap.style.display = 'block';
+throw new Error(isEn ? 'Content looks truncated — tap the continuation button below.' : '內容似乎未完成或被截斷，可點下方按鈕複製續寫指令。');
+}
+let parsed;
+try {
+parsed = JSON.parse(cleaned.slice(s, e + 1));
+} catch (err) {
+if (contWrap) contWrap.style.display = 'block';
+throw new Error(isEn ? 'JSON syntax error or truncated output.' : 'JSON 格式有誤或內容被截斷，可點下方按鈕複製續寫指令。');
+}
+const hasItin = Array.isArray(parsed && parsed.itinerary) && parsed.itinerary.length > 0;
+const hasPocket = (Array.isArray(parsed && parsed.poi_database) && parsed.poi_database.length > 0)
+|| (Array.isArray(parsed && parsed.theme_guide) && parsed.theme_guide.length > 0);
+if (!parsed || typeof parsed !== 'object' || (!hasItin && !hasPocket)) {
+throw new Error(isEn ? 'JSON needs either itinerary days or pocket spots (poi_database / theme_guide).' : 'JSON 需包含 itinerary 行程或口袋地點（poi_database / theme_guide）');
 }
 return (typeof TripVault !== 'undefined' && TripVault.normalizeTripData)
 ? TripVault.normalizeTripData(parsed)
 : parsed;
+}
+const GUIDE_FAQ_GROUPS = {
+'zh-TW': [
+{ title: '開始使用（3 題）', items: [
+['一定要註冊帳號嗎？', '不用。打開就能直接使用，所有行程與偏好都只保存在你這支手機上。'],
+['沒有排好行程也可以用嗎？', '可以。STEP 02 可選「A. 空白開始」或「B. P 人起步」，旅途中隨時補點。'],
+['如何同時附上機票或訂房截圖？', '開啟「截圖辨識指引」後複製指令，再到外部 AI 自行上傳截圖一起送出即可，圖片不會由本頁自動上傳。']
+]},
+{ title: '資料保存與換手機（3 題）', items: [
+['資料會存在哪裡？', '全部保存在你目前使用的手機瀏覽器本機空間，不經過任何伺服器。'],
+['換新手機怎麼把行程搬過去？', '在主 App 匯出個人完整備份 .json 檔，傳到新手機後再匯入即可。'],
+['清除瀏覽器紀錄會不見嗎？', '可能會。建議把主 App 加到主畫面，並定期傳一份備份檔給自己。']
+]},
+{ title: '地圖、金鑰與費用（5 題）', items: [
+['免金鑰可以使用哪些地圖功能？', '所有景點與美食卡片都能直接跳開外部 Google Maps App 查看最新營業狀態與導航，完全免費。'],
+['什麼情況才需要填寫金鑰？', '只有想在 App 內直接呼叫 AI 翻譯／推薦，或即時搜尋周邊店家時才需選填。'],
+['填了金鑰會不會被扣款？', '金鑰由你自行管理，建議在服務商後台設定每日使用上限，避免超出免費額度。'],
+['這個引導頁會讀取我的金鑰嗎？', '不會。本頁完全不載入、不讀取也不儲存任何金鑰，金鑰僅於主 App 設定頁管理。'],
+['忘記原本的網域限制規則怎麼辦？', '展開上方「選配：進階連線功能」，點「複製網域限制規則」即可重新貼上。']
+]},
+{ title: '隱私與旅伴分享（2 題）', items: [
+['分享行程給旅伴會不會把金鑰傳出去？', '不會。API 金鑰永遠不會包含在分享連結或分享檔中。'],
+['匯入旅伴更新的行程會覆蓋我的行李勾選嗎？', '不會。偵測到同一趟行程時預設智慧合併，並會讓你逐項選擇採用或保留原行程。']
+]},
+{ title: '狀態標示、安全與貼上排錯（4 題）', items: [
+['卡片顯示「依現場為準」是什麼意思？', '代表目前沒有足夠的即時營業資料，出發前建議點地圖按鈕再次確認。'],
+['為什麼長行程的 JSON 貼上會失敗？', '超過 12 天或 45 站時外部 AI 可能截斷輸出，點下方「複製續寫指令」即可接續補完。'],
+['貼上的文字裡有 ```json 或註解怎麼辦？', '直接貼上即可，系統會自動清理常見的圍欄符號與多餘逗號。'],
+['公用電腦可以使用嗎？', '建議僅在個人手機使用；若曾在他人裝置開啟，請於主 App 設定頁清除所有資料與金鑰。']
+]}
+],
+en: [
+{ title: 'Getting Started (3)', items: [
+['Do I need an account?', 'No sign-up needed. Everything stays locally on your phone.'],
+['Can I start without a full plan?', 'Yes. Choose A. Blank Start or B. P-Type Starter in Step 2 and add stops anytime.'],
+['How do screenshots work?', 'Turn on Screenshot Reading Guide, copy the prompt, then attach screenshots inside your external AI app. This page never uploads images.']
+]},
+{ title: 'Saving & Switching Phones (3)', items: [
+['Where is my trip data stored?', 'Only inside your current device browser storage—never sent to any backend server.'],
+['How do I move to a new phone?', 'Export a personal .json backup in the main app, send it to your new phone, and import it.'],
+['Can clearing browser data erase trips?', 'Yes. Add the app to your Home Screen and keep a periodic backup sent to yourself.']
+]},
+{ title: 'Maps, Keys & Cost (5)', items: [
+['What works with zero API keys?', 'Opening external Google Maps App for live hours and directions works free with no keys.'],
+['When do I need an API key?', 'Only if you want in-app AI translation/recommendations or live nearby search inside the app.'],
+['Will a key incur charges?', 'You manage your own key. Set a daily cap in your provider dashboard to stay within free tiers.'],
+['Does this guide page read my API keys?', 'No. This page never loads, reads, or saves any API key. Keys are managed only in main app Settings.'],
+['Where do I copy the website restriction rule?', 'Expand Optional Advanced Connections above and tap Copy Website Restriction Rule.']
+]},
+{ title: 'Privacy & Sharing (2)', items: [
+['Are API keys included when I share a trip?', 'Never. API keys are always excluded from shared links, codes, and exported files.'],
+['Will importing an update overwrite my checklist?', 'No. Same-trip updates use smart merge, preserving your checklist and favorites while letting you review conflicts.']
+]},
+{ title: 'Status, Safety & Paste Help (4)', items: [
+['What does Check On-Site mean?', 'There is not enough verified live opening info—tap Maps to confirm before heading out.'],
+['Why did a long itinerary fail validation?', 'Trips over 12 days or 45 stops may get cut off. Tap the continuation prompt button to finish it.'],
+['What if pasted text includes ```json fences?', 'Just paste it—the validator strips markdown fences and trailing commas automatically.'],
+['Is it safe on shared computers?', 'Use your personal device. If used elsewhere, clear all data and keys in Settings afterward.']
+]}
+]
+};
+function renderGuideFaq() {
+const host = document.getElementById('guide-faq-root');
+if (!host) return;
+const lang = getGuideLang() === 'en' ? 'en' : 'zh-TW';
+const groups = GUIDE_FAQ_GROUPS[lang];
+host.innerHTML = groups.map((g, gi) => `
+<details class="faq-group" ${gi === 0 ? 'open' : ''}>
+<summary><span>${esc(g.title)}</span><span aria-hidden="true">⌄</span></summary>
+<div class="faq-list">
+${g.items.map(([q, a]) => `<div class="faq-item"><strong>${esc(q)}</strong><p>${esc(a)}</p></div>`).join('')}
+</div>
+</details>`).join('');
 }
 function setJsonStatus(ok, msg) {
 const el = document.getElementById('json-status');
@@ -1906,7 +2135,11 @@ dl.innerHTML = TripVault.CURATED_CITIES.map(c => `<option value="${c[0]} (${c[1]
 }
 })();
 loadProfileState();
-renderDnaConsole();</script>
+renderDnaConsole();
+if (profileState && profileState.onboarded) collapseStep1Panel();
+else expandStep1Panel();
+setGuideMode('p');
+renderGuideFaq();</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ba9ee0c4423420d9839e7da64e3fe6b"}'></script>
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
 window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
