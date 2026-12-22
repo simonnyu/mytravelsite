@@ -81,7 +81,8 @@
 <div class="topbar-actions">
 <button type="button" class="icon-pill-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="切換深淺主題" title="切換深淺主題">☀️</button>
 <button type="button" class="icon-pill-btn" id="topbar-lang-btn" onclick="cycleAppLang()" aria-label="切換語言" title="切換語言">EN</button>
-<button type="button" class="icon-pill-btn" id="topbar-action-btn" onclick="handleTopAction()">📂 行程</button>
+<button type="button" class="icon-pill-btn" id="topbar-share-btn" onclick="openShareTripSheet('send')" aria-label="分享與同步" title="分享與同步"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button>
+<button type="button" class="icon-pill-btn" id="topbar-action-btn" onclick="handleTopAction()"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>行程庫</span></button>
 </div>
 </header>
 <main class="app-canvas" id="app-canvas">
@@ -177,7 +178,7 @@
 </div>
 <div class="chk-toolbar">
 <button type="button" id="chk-pending-btn" class="chk-filter-btn" onclick="toggleChecklistPendingOnly()" data-i18n="chkPendingOnly">只看未打包</button>
-<button type="button" id="chk-edit-btn" class="chk-filter-btn" onclick="toggleChecklistEditMode()" title="編輯行李清單">✏️ 編輯</button>
+<button type="button" id="chk-edit-btn" class="chk-filter-btn" onclick="toggleChecklistEditMode()" title="編輯行李清單"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span>編輯</span></button>
 <button type="button" class="chk-filter-btn" style="color:var(--danger);" onclick="resetAllChecklist()" data-i18n="chkReset">重置打勾</button>
 </div>
 </div>
@@ -412,7 +413,9 @@ actionBtn.innerText = st.itineraryOverviewMode
 ? (typeof tcT === 'function' ? tcT('topDaily') : '單日分頁')
 : (typeof tcT === 'function' ? tcT('topOverview') : '全天總覽');
 } else if (tabId === 'dashboard') {
-actionBtn.innerText = typeof tcT === 'function' ? tcT('topTrips') : '📂 行程';
+const rawLbl = typeof tcT === 'function' ? tcT('topTrips') : '行程庫';
+const cleanLbl = String(rawLbl).replace(/^[^\p{L}\p{N}]+/u, '').trim() || '行程庫';
+actionBtn.innerHTML = `${typeof uiSvg === 'function' ? uiSvg('folder') : ''}<span>${cleanLbl}</span>`;
 } else {
 actionBtn.innerText = typeof tcT === 'function' ? tcT('topBackHome') : '回看板';
 }
