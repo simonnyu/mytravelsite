@@ -844,7 +844,7 @@ promptLabel: '📋 即時組裝好的專屬 Prompt（已嵌入你的 30 秒旅�
 copyPrompt: '📋 一鍵複製完整指令（貼給 ChatGPT / Gemini）',
 s3Tag: 'STEP 03 · VALIDATE & LAUNCH',
 s3Title: '貼上 AI 回傳的 JSON，一鍵存入手機開玩',
-s3Sub: '把 ChatGPT 或 Gemini 產出的整段 JSON 貼進下方，系統會自動檢查格式並直接存入你這支手機的 <code>localStorage</code>（100% 本機不經任何伺服器）：',
+s3Sub: '把 ChatGPT 或 Gemini 產出的整段行程內容貼進下方，系統會自動檢查格式並直接保存在這支手機裡（100% 本機不經任何伺服器）：',
 validateOpen: '🚀 驗收並直接開啟隨身旅圖',
 validateDl: '💾 驗收並下載 .json 備份',
 s4Tag: 'OPTIONAL · ZERO-KEY FIRST + AI / PLACES',
@@ -964,7 +964,7 @@ promptLabel: '📋 Live Custom Prompt (Includes Your 30s Traveler DNA):',
 copyPrompt: '📋 Copy Full Prompt (For ChatGPT / Gemini)',
 s3Tag: 'STEP 03 · VALIDATE & LAUNCH',
 s3Title: 'Paste AI JSON & Save Directly to Your Device',
-s3Sub: 'Paste the full JSON from ChatGPT or Gemini below. It validates structure and saves straight into your device <code>localStorage</code> (100% client-side, zero backend):',
+s3Sub: 'Paste the full trip output from ChatGPT or Gemini below. It validates structure and saves straight onto this device (100% client-side, zero backend):',
 validateOpen: '🚀 Validate & Open Travel Compass',
 validateDl: '💾 Validate & Download .json Backup',
 s4Tag: 'OPTIONAL · ZERO-KEY FIRST + AI / PLACES',
@@ -2142,8 +2142,60 @@ else expandStep1Panel();
 setGuideMode('p');
 renderGuideFaq();</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ba9ee0c4423420d9839e7da64e3fe6b"}'></script>
-<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
-}</script>
+<script>(function () {
+if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+const UPDATE_THROTTLE_MS = 15 * 60 * 1000;
+let hadController = Boolean(navigator.serviceWorker.controller);
+let lastUpdateCheckAt = 0;
+function showGuideUpdateBanner() {
+if (window.__tcGuideSwDismissed || document.getElementById('tc-guide-sw-update-bar')) return;
+const isEn = (localStorage.getItem('trip_ui_lang_v1') || 'zh-TW') === 'en';
+const bar = document.createElement('div');
+bar.id = 'tc-guide-sw-update-bar';
+bar.setAttribute('role', 'status');
+bar.style.cssText = 'position:fixed;top:12px;left:12px;right:12px;z-index:2500;max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,0.22);font-size:0.8rem;';
+const msgBtn = document.createElement('button');
+msgBtn.type = 'button';
+msgBtn.style.cssText = 'background:none;border:none;color:var(--accent);font-weight:800;font-size:0.8rem;text-align:left;padding:0;min-height:32px;cursor:pointer;flex:1;';
+msgBtn.textContent = isEn ? 'New version ready — tap to update' : '已有新版本，點此更新';
+msgBtn.addEventListener('click', () => { location.reload(); });
+const closeBtn = document.createElement('button');
+closeBtn.type = 'button';
+closeBtn.setAttribute('aria-label', isEn ? 'Dismiss' : '關閉提示');
+closeBtn.style.cssText = 'background:none;border:none;color:var(--text-muted);font-size:0.9rem;min-width:32px;min-height:32px;cursor:pointer;flex-shrink:0;';
+closeBtn.textContent = '✕';
+closeBtn.addEventListener('click', () => { window.__tcGuideSwDismissed = true; bar.remove(); });
+bar.appendChild(msgBtn);
+bar.appendChild(closeBtn);
+document.body.appendChild(bar);
+}
+function throttledSwUpdate(reg) {
+if (!reg || typeof reg.update !== 'function') return;
+const now = Date.now();
+if (now - lastUpdateCheckAt < UPDATE_THROTTLE_MS) return;
+lastUpdateCheckAt = now;
+reg.update().catch(() => {});
+}
+navigator.serviceWorker.addEventListener('controllerchange', () => {
+if (hadController) showGuideUpdateBanner();
+hadController = true;
+});
+navigator.serviceWorker.addEventListener('message', (ev) => {
+if (ev && ev.data && ev.data.type === 'TC_SW_UPDATED' && hadController) {
+showGuideUpdateBanner();
+}
+});
+window.addEventListener('load', () => {
+navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+.then((reg) => {
+lastUpdateCheckAt = Date.now();
+document.addEventListener('visibilitychange', () => {
+if (document.visibilityState === 'visible') throttledSwUpdate(reg);
+});
+window.addEventListener('online', () => throttledSwUpdate(reg));
+})
+.catch(() => {});
+});
+})();</script>
 </body>
 </html>

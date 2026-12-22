@@ -22,12 +22,14 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 ### Key Features
 
-* **Portable Itinerary, Smart Insertion & Live Tools:** Countdown dashboard, daily timeline with anchor-aware smart spot insertion (suggests the best day and preceding stop, with inline reorder/relocate/delete and editable day notes behind a collapsible edit toggle), flight cards (public route lookup), hotel local-language taxi show cards, weather, live currency converter, **categorized expense ledger** (1-tap log from FX converter), editable packing checklist, trip notes, emergency SOS cards, and a unified **Settings** tab.
-* **Traveler Preferences & Trip Generator (`guide.html`):** Bilingual tap-based setup to capture travel pace, optional per-trip conditions/loyalty overrides, and a screenshot-friendly prompt mode—turning either an existing draft (J-type planners) or a flights-and-hotels outline (P-type flexible travelers) into ` ```json ` fenced trip JSON with a 1-step API setup guide.
-* **Nearby Radar & Swipe Picking:** Temporarily caches scanned nearby spots locally on the device (400m spatial reuse with automatic expiration and 1-tap clear), estimates distance and detour effort, and lets you review candidates in a scenario-anchored swipe deck or grouped list; place drawers also support quick on-demand summaries.
+* **Clean 5-Tab Shell, Warm Paper & Dark Themes:** Frozen 5-tab navigation (**Dashboard → Itinerary → Flights & Hotels → Explore → Tools**) with topbar 1-tap theme & `繁中 / EN` language switchers, single-CTA welcome screen, and a dynamic demo trip (auto-dated to start today) with WCAG 2.1 AA contrast across Paper and Dark themes.
+* **Portable Itinerary, In-Place CRUD & Live Tools:** Countdown dashboard, daily timeline with anchor-aware smart spot insertion, inline reorder/relocate/delete, transit-safe slot cards (preventing late-night transfers from inheriting hotel lounge hours), permanent `+ Add` & `✏️ Edit / Delete` on **Flights, Hotels, Budget (7 standard categories), and Expense Ledger** (1-tap log from FX converter), hotel local-language taxi cards, weather, editable packing checklist, trip notes, emergency SOS cards, and a unified **Settings** sub-tab.
+* **Traveler Preferences & Trip Generator (`guide.html`):** Bilingual tap-based setup to capture travel pace, optional per-trip conditions/loyalty overrides, and a screenshot-friendly prompt mode—turning either an existing draft (J-type planners) or a flights-and-hotels outline (P-type flexible travelers) into structured trip data with a 1-step API setup guide.
+* **Stop-First Explore AI & GPS Radius Guardrails:** Prioritizes specific itinerary stops over day/city fallback, infers post-activity arrival times to filter out closed/closing-soon venues, preserves dish/ingredient terms with typo tolerance and dietary conflict filtering, and strictly isolates Live GPS queries (`<= 1500m` walking / `<= 5000m` general) from trip cities.
+* **Canonical Area Grouping & Nearby Swipe Deck:** Automatically normalizes global trip areas into readable zh-TW/EN district chips with sub-area subtitles, caches nearby scans locally (400m spatial reuse with expiration and 1-tap clear), and supports 0-key pocket swiping with stable card progression.
 * **2-Field Blank Trip & Offline PWA Shell:** Start a blank trip in 2 fields (destination + dates, no AI prompt needed) and reload saved trips offline via the same-origin Service Worker (`sw.js`) and `manifest.webmanifest`.
-* **Device-to-Device Sync & Canvas Share Cards:** Supports in-app QR codes (multi-frame cycling for larger trips), plain-text shortcodes, and pure-Canvas PNG share cards (Daily Boarding Pass / Top Picks) via Web Share API for LINE groups. Also includes lightweight J/P role separation, daytime gap sync reminders, and companion swipe matching.
-* **Bilingual UI & Translation:** Built-in Traditional Chinese and English interfaces, with optional AI translation between Chinese and English before sharing while keeping coordinates, map links, and local taxi cards intact.
+* **Device-to-Device Sync & Canvas Share Cards:** Supports in-app QR codes (multi-frame cycling for larger trips), plain-text shortcodes, and pure-Canvas PNG share cards (**Daily Itinerary / Top Picks**, supporting Compact & Full-Detail modes) via Web Share API for LINE groups, plus J/P companion swipe matching.
+* **Bilingual UI & Translation:** Built-in Traditional Chinese and English interfaces, with optional AI translation between Chinese and English on share cards and spot drawers while keeping coordinates, map links, and local taxi cards intact.
 
 ### Project Structure
 
@@ -41,7 +43,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
   * `tc-i18n.js` — Traditional Chinese / English UI dictionary and AI output language directive.
   * `tc-views.js` — Dashboard, daily itinerary, flights/hotels, explore lists, budget, categorized expense ledger, tools, and unified settings views.
   * `tc-sheet.js` — Native-style bottom sheet, timezone/operating checks, smart schedule insertion/reordering, smart lookup, and 3-second spot briefs.
-  * `tc-ai-engine.js` & `tc-places.js` — Dual-engine AI router (Gemini / OpenAI) and tri-track map BYOK client (Geoapify Places, TomTom Search API v2 & Google Places API (New)).
+  * `tc-ai-engine.js`, `tc-places.js` & `tc-prompts.js` — Dual-engine AI router (Gemini / OpenAI), tri-track map BYOK client (Geoapify Places, TomTom Search API v2 & Google Places API (New)), and centralized AI system prompt templates.
   * `tc-settings.js` — Unified AI/map key setup drawer and local multi-trip workspace / export manager.
   * `tc-radar-dna.js` & `tc-explore-ai.js` — Preference profile, 6-category context-anchored swipe deck, and Explore AI concierge.
   * `tc-qr.js` — Pure-JS offline QR encoder, multi-frame QR player, and in-app camera scanner.
@@ -84,12 +86,14 @@ Planning an independent trip often means bouncing between spreadsheets, map book
 
 ### 主要功能
 
-* **隨身行程、智慧插隊與即時工具**：包含看板倒數、每日時間軸（支援依前情提要自動推薦天數與接續節點插隊，並以鉛筆按鈕收合上／下移、改天、兩段式刪除與每日筆記編輯）、航班資訊（搭配公開航線查詢）、住宿與當地語言司機出示卡、天氣、匯率換算、**分類記帳本**（算完匯率一鍵入帳）、可編輯的行李清單／行前筆記／應變聯絡，以及統一的 **⚙️ 設定** 分頁。
-* **旅人偏好與行程產生（`guide.html`）**：中英雙語點擊式介面記錄旅遊節奏，支援**單趟限定條件／會員權益覆寫**與**截圖免打字模式**，輔助將既有草稿（J 人）或僅有機酒的骨架（P 人）產出 ` ```json ` 程式碼區塊格式 JSON，並內附免綁卡 API 一鍵設定指引。
-* **周邊雷達與滑卡挑選**：本機暫存掃描過的周邊店家（400m 商圈復用，附自動到期與一鍵清除），在前端估算距離與順路程度後，以帶前情提要的滑卡或清單挑選口袋名單；單點抽屜內也提供即時重點整理。
-* **2 欄空白開局與真離線 PWA 外殼**：新增「目的地＋日期」2 欄空白行程起手式（免跑 AI 5 秒進主 App），並透過同源 Service Worker（`sw.js`）與 `manifest.webmanifest` 讓斷網重開主畫面 PWA 仍可正常載入。
-* **裝置間同步與群組分享圖卡**：支援 App 內建 QR Code（長行程採多幀輪播）、純文字短碼傳遞，以及純 Canvas PNG 群組分享圖卡（今日行程登機證／共識榜）一鍵分享至 LINE；亦提供 J/P 分工、空檔同步提醒與旅伴滑卡共識比對。
-* **中英雙語介面與翻譯**：內建繁中與英文介面，分享前可選擇透過 AI 在中英文間翻譯行程文字，同時保留原本的座標、連結與司機字卡。
+* **極簡 5 分頁架構與雙主題高對比**：固定底部 5 分頁（**看板 → 行程 → 票宿 → 探索 → 工具**），頂部列常駐一鍵主題與 `繁中 / EN` 語言切換；歡迎頁採單一主按鈕與動態「今日 Day 1」東京鎌倉示範行程，並確保米色（Paper）與暗黑（Dark）雙主題達 WCAG 2.1 AA 對比度。
+* **隨身行程、原地增修刪與即時工具**：看板倒數與天氣、每日時間軸（智慧插隊、上／下移、改天與交通節點防誤掛飯店營業時間）、**機票／住宿／預算（7 大標準旅行分類）／記帳本**皆支援常駐 `+ 新增` 與單筆 `✏️ 編輯／刪除`、當地語言司機出示卡、匯率一鍵入帳、行李清單／筆記／應變卡，以及工具箱單色 SVG 子分頁。
+* **旅人偏好與行程產生（`guide.html`）**：中英雙語點擊式介面記錄旅遊節奏，支援**單趟限定條件／會員權益覆寫**與**截圖免打字模式**，輔助將既有草稿（J 人）或僅有機酒的骨架（P 人）整理匯入行程，並內附免綁卡 API 一鍵設定指引。
+* **站點優先隨行 AI 與 GPS 距離護欄**：優先鎖定行程具體站點（如「teamLab 後晚餐」）並推算抵達時刻過濾已打烊或快關門店家；保留料理食材詞與拼字容錯、硬過濾葷素衝突，並在 GPS 現地模式下徹底隔離行程城市、強制執行步行 `<= 1500m`／一般 `<= 5000m` 距離上限。
+* **全球地區歸戶與零門檻滑卡**：自動將多國景點與餐廳歸戶為可讀的繁中／EN 標準大區膠囊與微地標副標；本機暫存掃描店家（400m 商圈復用與一鍵清除），支援 0-Key 口袋名單滑卡與穩定頁碼推進。
+* **2 欄空白開局與真離線 PWA 外殼**：支援「目的地＋日期」2 欄空白行程起手式（免跑 AI 5 秒進主 App），並透過同源 Service Worker（`sw.js`）與 `manifest.webmanifest` 讓斷網重開主畫面 PWA 仍可正常載入。
+* **裝置間同步與時間軸分享圖卡**：支援 App 內建 QR Code（長行程多幀輪播）、純文字短碼傳遞，以及純 Canvas PNG 群組分享圖卡（**本日行程／共識榜**，支援精簡與含完整說明切換）一鍵分享至 LINE，並提供 J/P 旅伴滑卡共識比對。
+* **中英雙語介面與翻譯**：內建繁中與英文介面，分享圖卡與單點抽屜可透過 AI 在中英文間翻譯文字，同時保留原本的座標、地圖連結與司機字卡。
 
 ### 檔案與模組結構
 
@@ -103,7 +107,7 @@ Planning an independent trip often means bouncing between spreadsheets, map book
   * `tc-i18n.js`：繁體中文／英文介面辭典與 AI 輸出語言指令。
   * `tc-views.js`：看板、每日行程、票宿憑證、探索清單、預算、分類記帳、工具與統一設定視圖。
   * `tc-sheet.js`：原生感底部抽屜、目的地時區與營業檢查、智慧排程插隊／管理、智慧快查與 3 秒快篩卡。
-  * `tc-ai-engine.js`、`tc-places.js`：雙引擎 AI 路由（Gemini / OpenAI）與三軌圖資 BYOK 客戶端（Geoapify、TomTom Search API v2 與 Google Places API (New)）。
+  * `tc-ai-engine.js`、`tc-places.js`、`tc-prompts.js`：雙引擎 AI 路由（Gemini / OpenAI）、三軌圖資 BYOK 客戶端（Geoapify、TomTom Search API v2 與 Google Places API (New)），以及集中化 AI 系統指令模板。
   * `tc-settings.js`：AI／圖資金鑰設定抽屜與本機多行程工作區／匯出入管理模組。
   * `tc-radar-dna.js`、`tc-explore-ai.js`：口味偏好、6 大類情境錨點滑卡引擎與探索 AI 顧問。
   * `tc-qr.js`：純 JS 離線 QR 產生器、多幀輪播播放器與 App 內建相機掃碼器。
