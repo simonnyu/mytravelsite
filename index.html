@@ -24,9 +24,9 @@
 <div class="welcome-topbar">
 <span class="welcome-brand-pill">✦ TRAVEL COMPASS</span>
 <div style="display:flex; gap:6px; align-items:center;">
-<button type="button" id="welcome-lang-btn" class="icon-pill-btn" onclick="cycleAppLang()">🌐 繁中</button>
-<a href="guide.html" class="icon-pill-btn" style="text-decoration:none;" data-i18n="welcomeGuideTop">📖 教學</a>
-<button type="button" id="welcome-theme-btn" class="icon-pill-btn" onclick="toggleWelcomeTheme()">☀️ 米色</button>
+<button type="button" id="welcome-lang-btn" class="icon-pill-btn" onclick="cycleAppLang()"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span class="wl-label">繁中</span></button>
+<a href="guide.html" class="icon-pill-btn" style="text-decoration:none;"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="welcomeGuideTop">教學</span></a>
+<button type="button" id="welcome-theme-btn" class="icon-pill-btn" onclick="toggleWelcomeTheme()"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="wt-label">米色</span></button>
 </div>
 </div>
 <div id="top-guard-slot" style="display:none; margin-bottom:10px;"></div>
@@ -35,19 +35,19 @@
 <p class="welcome-sub" data-i18n="welcomeSub">免註冊、資料只存這支手機。先逛示範行程體驗手感，或 1 分鐘幫自己建立專屬行程帶著走。</p>
 <div class="welcome-actions">
 <div class="welcome-btn-row" style="grid-template-columns:1fr;">
-<a href="guide.html" class="welcome-btn accent" style="width:100%;" data-i18n="welcomeGuide">✨ 建立我的行程</a>
+<a href="guide.html" class="welcome-btn accent" style="width:100%;"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg><span data-i18n="welcomeGuide">建立我的行程</span></a>
 </div>
 <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; padding-top:4px;">
 <button type="button" style="background:none; border:none; color:var(--hero-sub); font-size:0.8rem; font-weight:700; cursor:pointer; padding:4px 6px; text-decoration:underline; text-underline-offset:3px;" onclick="loadSampleDemoTrip('tokyo_kamakura_sample_demo')" data-i18n="welcomeDemo">先逛示範行程</button>
 </div>
 <div id="welcome-demo-pool" style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding-top:4px;"></div>
 <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; padding-top:4px;">
-<button type="button" style="background:none; border:none; color:var(--text-muted); font-size:0.78rem; font-weight:600; cursor:pointer; padding:4px 6px; text-decoration:underline; text-underline-offset:3px;" onclick="toggleWelcomeBlankTrip()" data-i18n="welcomeBlank">⚡ 直接開空白行程</button>
-<button type="button" style="background:none; border:none; color:var(--text-muted); font-size:0.78rem; font-weight:600; cursor:pointer; padding:4px 6px; text-decoration:underline; text-underline-offset:3px;" onclick="triggerGuestJsonUpload()" data-i18n="welcomeImport">📂 匯入行程檔</button>
-<button type="button" style="background:none; border:none; color:var(--text-muted); font-size:0.78rem; font-weight:600; cursor:pointer; padding:4px 6px; text-decoration:underline; text-underline-offset:3px;" onclick="openShareTripSheet('receive')" data-i18n="welcomeScanSync">📷 接收旅伴傳的行程</button>
+<button type="button" style="display:inline-flex; align-items:center; gap:4px; background:none; border:none; color:var(--text-muted); font-size:0.78rem; font-weight:600; cursor:pointer; padding:4px 6px; text-decoration:underline; text-underline-offset:3px;" onclick="toggleWelcomeBlankTrip()"><svg class="ui-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="welcomeBlank">直接開空白行程</span></button>
+<button type="button" style="display:inline-flex; align-items:center; gap:4px; background:none; border:none; color:var(--text-muted); font-size:0.78rem; font-weight:600; cursor:pointer; padding:4px 6px; text-decoration:underline; text-underline-offset:3px;" onclick="triggerGuestJsonUpload()"><svg class="ui-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span data-i18n="welcomeImport">匯入行程檔</span></button>
+<button type="button" style="display:inline-flex; align-items:center; gap:4px; background:none; border:none; color:var(--text-muted); font-size:0.78rem; font-weight:600; cursor:pointer; padding:4px 6px; text-decoration:underline; text-underline-offset:3px;" onclick="openShareTripSheet('receive')"><svg class="ui-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg><span data-i18n="welcomeScanSync">接收旅伴傳的行程</span></button>
 </div>
 <div id="welcome-blank-box" class="blank-trip-box" style="display:none;">
-<div style="font-size:0.84rem; font-weight:800; color:var(--text-primary); margin-bottom:8px;" data-i18n="blankTitle">⚡ 2 步開空白行程・立刻出發</div>
+<div style="display:inline-flex; align-items:center; gap:5px; font-size:0.84rem; font-weight:800; color:var(--text-primary); margin-bottom:8px;"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="blankTitle">2 步開空白行程・立刻出發</span></div>
 <label for="welcome-blank-dest" style="display:block; font-size:0.74rem; color:var(--text-secondary); margin-bottom:4px;" data-i18n="blankDestLabel">目的地城市／國家</label>
 <input type="text" id="welcome-blank-dest" list="tc-curated-cities" class="blank-date-input" style="margin-bottom:8px;" placeholder="例：東京、曼谷、倫敦" data-i18n-placeholder="blankDestPh">
 <datalist id="tc-curated-cities"></datalist>
@@ -56,19 +56,19 @@
 <input type="date" id="welcome-blank-start" class="blank-date-input" aria-label="出發日期">
 <input type="date" id="welcome-blank-end" class="blank-date-input" aria-label="回程日期">
 </div>
-<button type="button" class="welcome-btn accent" style="width:100%; margin-top:10px; min-height:42px;" onclick="createAndOpenBlankTrip()" data-i18n="blankStartBtn">🚀 立即建立並進入主畫面</button>
+<button type="button" class="welcome-btn accent" style="width:100%; margin-top:10px; min-height:42px;" onclick="createAndOpenBlankTrip()" data-i18n="blankStartBtn">立即建立並進入主畫面</button>
 </div>
 </div>
 </section>
 <section id="welcome-saved-section" class="welcome-saved-box" style="display:none;">
 <div class="panel-head" style="margin-bottom:8px;">
-<span class="panel-title" data-i18n="welcomeSavedTitle">📱 這支手機已儲存的行程</span>
+<span class="panel-title"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span data-i18n="welcomeSavedTitle">這支手機已儲存的行程</span></span>
 <span id="welcome-saved-count" class="panel-link" style="cursor:default;">0 趟</span>
 </div>
 <div id="welcome-saved-list"></div>
 </section>
-<section class="welcome-privacy-card" data-i18n-html="welcomePrivacyHtml">
-🔒 <strong>隱私承諾</strong>：免註冊，你的行程、收藏與設定 <strong>100% 只留在這支手機</strong>，不經過任何伺服器。出發前建議點選地圖確認最新營業狀態。
+<section class="welcome-privacy-card">
+<svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:4px; flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n-html="welcomePrivacyHtml"><strong>隱私承諾</strong>：免註冊，你的行程、收藏與設定 <strong>100% 只留在這支手機</strong>，不經過任何伺服器。出發前建議點選地圖確認最新營業狀態。</span>
 </section>
 </div>
 </div>
@@ -79,10 +79,10 @@
 <div class="topbar-heading" id="topbar-title">隨身旅圖</div>
 </div>
 <div class="topbar-actions">
-<button type="button" class="icon-pill-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="切換深淺主題" title="切換深淺主題">☀️</button>
+<button type="button" class="icon-pill-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="切換深淺主題" title="切換深淺主題"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
 <button type="button" class="icon-pill-btn" id="topbar-lang-btn" onclick="cycleAppLang()" aria-label="切換語言" title="切換語言">EN</button>
-<button type="button" class="icon-pill-btn" id="topbar-share-btn" onclick="openShareTripSheet('send')" aria-label="分享與同步" title="分享與同步"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button>
-<button type="button" class="icon-pill-btn" id="topbar-action-btn" onclick="handleTopAction()"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>行程庫</span></button>
+<button type="button" class="icon-pill-btn" id="topbar-share-btn" onclick="openShareTripSheet('send')" aria-label="分享與同步" title="分享與同步"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button>
+<button type="button" class="icon-pill-btn" id="topbar-action-btn" onclick="handleTopAction()"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>行程庫</span></button>
 </div>
 </header>
 <main class="app-canvas" id="app-canvas">
@@ -92,10 +92,10 @@
 <section id="explore" class="view">
 <div class="sticky-subbar-wrap explore-sticky-wrap">
 <div class="explore-cmd-bar">
-<span class="explore-cmd-icon" aria-hidden="true">🔍</span>
+<span class="explore-cmd-icon" aria-hidden="true"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
 <input type="text" id="explore-search-input" class="explore-cmd-input" placeholder="搜口袋地點，或直接問 AI（例：附近安靜咖啡、雨天備案）" data-i18n-placeholder="explorePlaceholder" oninput="onExploreQueryInput()" onkeydown="handleExploreQueryKeydown(event)">
-<button type="button" id="explore-clear-btn" class="explore-cmd-clear" style="display:none;" onclick="clearExploreQuery()" aria-label="清除搜尋">✕</button>
-<button type="button" class="explore-ai-trigger" onclick="triggerExploreAiSearch(false)" data-i18n="askAi">✨ 問 AI</button>
+<button type="button" id="explore-clear-btn" class="explore-cmd-clear" style="display:none;" onclick="clearExploreQuery()" aria-label="清除搜尋"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<button type="button" class="explore-ai-trigger" onclick="triggerExploreAiSearch(false)"><svg class="ui-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg><span data-i18n="askAi">問 AI</span></button>
 </div>
 <div class="segmented-bar">
 <button type="button" id="seg-theme" class="seg-btn active" onclick="switchSubPane('explore','theme')">絕景</button>
@@ -126,18 +126,18 @@
 <button type="button" id="seg-checklist" class="seg-btn" onclick="switchSubPane('tools','checklist')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg><span class="seg-label" data-i18n="segChecklist">行李</span></button>
 <button type="button" id="seg-logistics" class="seg-btn" onclick="switchSubPane('tools','logistics')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span class="seg-label" data-i18n="segLogistics">筆記</span></button>
 <button type="button" id="seg-emergency" class="seg-btn" onclick="switchSubPane('tools','emergency')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/></svg><span class="seg-label" data-i18n="segEmergency">應變</span></button>
-<button type="button" id="seg-settings" class="seg-btn" onclick="switchSubPane('tools','settings')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg><span class="seg-label" data-i18n="segSettings">設定</span></button>
+<button type="button" id="seg-settings" class="seg-btn" onclick="switchSubPane('tools','settings')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.64 5.34L10.6 2.6A9.5 9.5 0 0 1 13.4 2.6L13.36 5.34A6.8 6.8 0 0 1 15.75 6.33L17.65 4.36A9.5 9.5 0 0 1 19.64 6.35L17.67 8.25A6.8 6.8 0 0 1 18.66 10.64L21.4 10.6A9.5 9.5 0 0 1 21.4 13.4L18.66 13.36A6.8 6.8 0 0 1 17.67 15.75L19.64 17.65A9.5 9.5 0 0 1 17.65 19.64L15.75 17.67A6.8 6.8 0 0 1 13.36 18.66L13.4 21.4A9.5 9.5 0 0 1 10.6 21.4L10.64 18.66A6.8 6.8 0 0 1 8.25 17.67L6.35 19.64A9.5 9.5 0 0 1 4.36 17.65L6.33 15.75A6.8 6.8 0 0 1 5.34 13.36L2.6 13.4A9.5 9.5 0 0 1 2.6 10.6L5.34 10.64A6.8 6.8 0 0 1 6.33 8.25L4.36 6.35A9.5 9.5 0 0 1 6.35 4.36L8.25 6.33A6.8 6.8 0 0 1 10.64 5.34Z"/></svg><span class="seg-label" data-i18n="segSettings">設定</span></button>
 </div>
 </div>
 <div id="money" class="sub-pane active">
 <div class="fx-card">
 <div class="fx-card-head">
-<span class="panel-title" data-i18n="fxTitle">💱 即時匯率換算</span>
+<span class="panel-title"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span data-i18n="fxTitle">即時匯率換算</span></span>
 <span id="rate-status" class="fx-rate-pill tabular-nums">更新中...</span>
 </div>
 <div class="fx-well">
 <input type="hidden" id="currency-selector" value="jpy">
-<button type="button" id="currency-picker-btn" class="fx-cur-select tc-picker-trigger" style="width:auto; min-width:96px; flex-shrink:0;" onclick="openCurrencyPickerSheet()" aria-label="選擇幣別"><span class="tc-picker-trigger-label">🇯🇵 JPY</span><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<button type="button" id="currency-picker-btn" class="fx-cur-select tc-picker-trigger" style="width:auto; min-width:96px; flex-shrink:0;" onclick="openCurrencyPickerSheet()" aria-label="選擇幣別"><span class="tc-picker-trigger-label">🇯🇵 JPY</span><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
 <input type="number" id="foreign-amount" class="fx-num-input tabular-nums" inputmode="decimal" placeholder="輸入金額" data-i18n-placeholder="fxInputPh">
 </div>
 <div class="quick-add-grid">
@@ -161,7 +161,7 @@
 <div id="checklist" class="sub-pane">
 <div class="panel-card">
 <div class="panel-head" style="margin-bottom:6px;">
-<span class="panel-title" data-i18n="chkTitle">✅ 行前打包進度</span>
+<span class="panel-title"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="chkTitle">行前打包進度</span></span>
 <span id="chk-label" class="mini-pill accent tabular-nums">0/0 (0%)</span>
 </div>
 <div class="progress-track">
@@ -169,7 +169,7 @@
 </div>
 <div class="chk-toolbar">
 <button type="button" id="chk-pending-btn" class="chk-filter-btn" onclick="toggleChecklistPendingOnly()" data-i18n="chkPendingOnly">只看未打包</button>
-<button type="button" id="chk-edit-btn" class="chk-filter-btn" onclick="toggleChecklistEditMode()" title="編輯行李清單"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span>編輯</span></button>
+<button type="button" id="chk-edit-btn" class="chk-filter-btn" onclick="toggleChecklistEditMode()" title="編輯行李清單"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span>編輯</span></button>
 <button type="button" class="chk-filter-btn" style="color:var(--danger);" onclick="resetAllChecklist()" data-i18n="chkReset">重置打勾</button>
 </div>
 </div>
@@ -293,13 +293,19 @@ return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g
 function syncWelcomeThemeBtn() {
 const cur = document.documentElement.getAttribute('data-theme') || 'dark';
 const btn = document.getElementById('welcome-theme-btn');
-if (btn) btn.innerText = cur === 'dark'
-? `☀️ ${typeof tcT === 'function' ? tcT('themePaper') : '米色'}`
-: `🌙 ${typeof tcT === 'function' ? tcT('themeDark') : '暗黑'}`;
+if (btn) {
+const lbl = cur === 'dark'
+? (typeof tcT === 'function' ? tcT('themePaper') : '米色')
+: (typeof tcT === 'function' ? tcT('themeDark') : '暗黑');
+const ico = cur === 'dark'
+? '<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+: '<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+btn.innerHTML = `${ico}<span class="wt-label">${escapeWelcomeText(lbl)}</span>`;
+}
 const lBtn = document.getElementById('welcome-lang-btn');
 if (lBtn && window.TCI18n) {
 const lm = window.TCI18n.LANG_META[window.TCI18n.getAppLang()];
-lBtn.innerText = `🌐 ${(lm && lm.short) || '繁中'}`;
+lBtn.innerHTML = `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span class="wl-label">${escapeWelcomeText((lm && lm.short) || '繁中')}</span>`;
 }
 }
 function toggleWelcomeTheme() {
