@@ -608,11 +608,11 @@ letter-spacing: -0.02em;
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<a href="index.html" class="brand" id="g-brand"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span class="brand-main">隨身旅圖</span><span class="brand-extra"> · 新手與行程產生器</span></a>
+<a href="index.html" class="brand" id="g-brand" onclick="event.preventDefault(); location.replace(this.getAttribute('href'));"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span class="brand-main">隨身旅圖</span><span class="brand-extra"> · 新手與行程產生器</span></a>
 <div class="topbar-actions">
 <button type="button" id="g-lang-btn" class="pill-btn" onclick="cycleGuideLang()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>EN</span></button>
 <button type="button" id="theme-btn" class="pill-btn" onclick="toggleGuideTheme()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>米色</span></button>
-<a href="index.html" id="g-open-app" class="pill-btn primary">開啟主 App ›</a>
+<a href="index.html" id="g-open-app" class="pill-btn primary" onclick="event.preventDefault(); location.replace(this.getAttribute('href'));">開啟主 App ›</a>
 </div>
 </div>
 </header>
@@ -789,7 +789,7 @@ letter-spacing: -0.02em;
 <div id="g-opt-lv2"><strong>Lv.2 選配 AI 翻譯與推薦（可跳過）</strong>：可於主 App 設定頁填入自己的 Gemini 金鑰，本引導頁不讀取也不儲存任何金鑰。</div>
 <div id="g-opt-lv3"><strong>Lv.3 選配 App 內查周邊店家（可跳過）</strong>：若想在 App 內即時搜尋周邊店家，可前往設定頁填寫地圖服務金鑰，並建議在後台設定每日上限。</div>
 <div class="btn-row" style="margin-top:4px;">
-<a href="index.html#tools/settings" class="btn" id="g-goto-settings-btn" style="text-decoration:none;">前往設定頁（#tools/settings）↗</a>
+<a href="index.html#tools/settings" class="btn" id="g-goto-settings-btn" style="text-decoration:none;" onclick="event.preventDefault(); location.replace(this.getAttribute('href'));">前往設定頁（#tools/settings）↗</a>
 <button type="button" class="btn" id="g-copy-origin-btn" onclick="copyOriginForApi(true)">複製網域限制規則</button>
 </div>
 </div>
@@ -1357,7 +1357,7 @@ return;
 const blankObj = TripVault.buildBlankTripTemplate(dest, sEl ? sEl.value : '', eEl ? eEl.value : '', isEn);
 const entry = TripVault.saveLocalTrip(blankObj, `${blankObj.trip_meta.trip_id}.json`);
 if (TripVault.setActiveGuestTripId) TripVault.setActiveGuestTripId(entry.id);
-window.location.href = 'index.html';
+window.location.replace('index.html');
 }
 function applyGuideLocaleUI() {
 const lang = getGuideLang();
@@ -2099,7 +2099,7 @@ TripVault.setActiveGuestTripId(entry.id);
 setJsonStatus(true, isEn
 ? `✓ Validated! Saved "${title}" (${norm.itinerary.length} days) locally. Opening app...`
 : `✓ 格式驗證通過！已將「${title}」（共 ${norm.itinerary.length} 天）存入這支手機，正在開啟主 App...`);
-setTimeout(() => { window.location.href = 'index.html'; }, 650);
+setTimeout(() => { window.location.replace('index.html'); }, 650);
 } else {
 setJsonStatus(true, isEn
 ? `✓ Validated "${title}" (${norm.itinerary.length} days). Download trip backup to import.`
