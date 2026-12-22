@@ -136,17 +136,8 @@
 <span id="rate-status" class="fx-rate-pill tabular-nums">更新中...</span>
 </div>
 <div class="fx-well">
-<select id="currency-selector" class="fx-cur-select" aria-label="選擇幣別">
-<option value="jpy">🇯🇵 JPY</option>
-<option value="usd">🇺🇸 USD</option>
-<option value="eur">🇪🇺 EUR</option>
-<option value="gbp">🇬🇧 GBP</option>
-<option value="thb">🇹🇭 THB</option>
-<option value="sgd">🇸🇬 SGD</option>
-<option value="myr">🇲🇾 MYR</option>
-<option value="idr">🇮🇩 IDR</option>
-<option value="isk">🇮🇸 ISK</option>
-</select>
+<input type="hidden" id="currency-selector" value="jpy">
+<button type="button" id="currency-picker-btn" class="fx-cur-select tc-picker-trigger" style="width:auto; min-width:96px; flex-shrink:0;" onclick="openCurrencyPickerSheet()" aria-label="選擇幣別"><span class="tc-picker-trigger-label">🇯🇵 JPY</span><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
 <input type="number" id="foreign-amount" class="fx-num-input tabular-nums" inputmode="decimal" placeholder="輸入金額" data-i18n-placeholder="fxInputPh">
 </div>
 <div class="quick-add-grid">
