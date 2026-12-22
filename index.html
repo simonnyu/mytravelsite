@@ -369,11 +369,15 @@ if (cntEl) cntEl.innerText = (typeof tcL === 'function') ? tcL(`${trips.length} 
 listEl.innerHTML = trips.slice(0, 6).map(t => {
 const safeIdAttr = escapeWelcomeText(t.id || '');
 const dStr = new Date(t.updatedAt || Date.now()).toLocaleDateString('zh-TW');
+const isDemo = /demo|sample|範例|示範/i.test(`${t.id || ''} ${t.fileName || ''} ${t.title || ''}`);
+const kindLbl = (typeof tcL === 'function')
+? (isDemo ? tcL('示範行程', 'Demo Trip') : tcL('自訂行程', 'Custom Trip'))
+: (isDemo ? '示範行程' : '自訂行程');
 return `
 <div class="trip-ws-card" data-guest-trip-id="${safeIdAttr}" role="button" tabindex="0">
 <div style="min-width:0; flex:1;">
-<div class="trip-ws-title">📱 ${escapeWelcomeText(t.title)}</div>
-<div class="trip-ws-meta tabular-nums">${t.daysCount || 0} ${(typeof tcL === 'function') ? tcL('天', 'days') : '天'} · ${escapeWelcomeText(t.fileName || '')} · ${(typeof tcL === 'function') ? tcL('更新於', 'Updated') : '更新於'} ${dStr}</div>
+<div class="trip-ws-title" style="display:flex; align-items:center; gap:6px;"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>${escapeWelcomeText(t.title)}</span></div>
+<div class="trip-ws-meta tabular-nums">${t.daysCount || 0} ${(typeof tcL === 'function') ? tcL('天', 'days') : '天'} · ${escapeWelcomeText(kindLbl)} · ${(typeof tcL === 'function') ? tcL('更新於', 'Updated') : '更新於'} ${dStr}</div>
 </div>
 <span class="mini-pill accent" style="flex-shrink:0;">${(typeof tcL === 'function') ? tcL('開啟 ›', 'Open ›') : '開啟 ›'}</span>
 </div>`;

@@ -381,6 +381,13 @@ border-color: var(--accent);
 color: var(--on-accent);
 font-weight: 900;
 }
+.chip.active .chip-sub,
+.chip.active svg {
+color: var(--on-accent);
+}
+.chip.active .chip-sub {
+opacity: 0.92;
+}
 .chip:active { transform: scale(0.96); }
 .mode-tabs {
 display: grid;
@@ -601,10 +608,10 @@ letter-spacing: -0.02em;
 <body>
 <header class="topbar">
 <div class="topbar-in">
-<a href="index.html" class="brand" id="g-brand">🧭 <span class="brand-main">隨身旅圖</span><span class="brand-extra"> · 新手與行程產生器</span></a>
+<a href="index.html" class="brand" id="g-brand"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span class="brand-main">隨身旅圖</span><span class="brand-extra"> · 新手與行程產生器</span></a>
 <div class="topbar-actions">
-<button type="button" id="g-lang-btn" class="pill-btn" onclick="cycleGuideLang()">🌐 EN</button>
-<button type="button" id="theme-btn" class="pill-btn" onclick="toggleGuideTheme()">☀️ 米色</button>
+<button type="button" id="g-lang-btn" class="pill-btn" onclick="cycleGuideLang()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>EN</span></button>
+<button type="button" id="theme-btn" class="pill-btn" onclick="toggleGuideTheme()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>米色</span></button>
 <a href="index.html" id="g-open-app" class="pill-btn primary">開啟主 App ›</a>
 </div>
 </div>
@@ -741,7 +748,7 @@ letter-spacing: -0.02em;
 </div>
 <div class="btn-row" style="margin-bottom:12px;">
 <button type="button" class="btn" id="g-dl-csv-btn" onclick="downloadExcelCsvTemplate()">📊 下載 Excel 空白範本 (.csv)</button>
-<button type="button" class="btn" id="g-dl-json-btn" onclick="downloadSampleJson()">📄 下載完成品 JSON 範例</button>
+<button type="button" class="btn" id="g-dl-json-btn" onclick="downloadSampleJson()">下載完成品範例</button>
 </div>
 </div>
 <div id="guide-prompt-area">
@@ -791,7 +798,7 @@ letter-spacing: -0.02em;
 <button type="button" class="btn primary" id="g-validate-open-btn" style="width:100%; justify-content:center;" onclick="validateAndOpenInApp()">完成設定並進入主 App →</button>
 </div>
 <div style="text-align:center; margin-top:8px;">
-<button type="button" id="g-validate-dl-btn" onclick="validateAndDownloadJson()" style="background:none; border:none; color:var(--text-muted); font-size:0.82rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:44px;">下載 .json 備份檔</button>
+<button type="button" id="g-validate-dl-btn" onclick="validateAndDownloadJson()" style="background:none; border:none; color:var(--text-muted); font-size:0.82rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:44px;">下載行程備份檔</button>
 </div>
 </section>
 <section class="faq-section" id="faq" aria-label="常見問題">
@@ -804,11 +811,11 @@ letter-spacing: -0.02em;
 const GUIDE_COPY = {
 'zh-TW': {
 docTitle: '隨身旅圖 Travel Compass — 旅遊口味設定與行程建立頁',
-brand: '🧭 隨身旅圖 · 新手與行程產生器',
-langBtn: '🌐 EN',
+brand: '隨身旅圖 · 新手與行程產生器',
+langBtn: 'EN',
 openApp: '開啟主 App ›',
-themePaper: '☀️ 米色',
-themeDark: '🌙 暗黑',
+themePaper: '米色',
+themeDark: '暗黑',
 heroKicker: '免註冊・資料存本機・J／P 人適用',
 heroTitle: '3 分鐘把 AI 變成你的專屬旅遊助理',
 heroSub: '先設定你的長期旅遊偏好（自動同步主 App），再選擇從空白開始、P 人起步或 J 人匯入。',
@@ -837,27 +844,27 @@ lblPHotels: '下榻飯店與住宿晚數（以飯店為圓心排順路動線）'
 lblPMust: '0–3 個一定要去或想吃的口袋點（選填，可留空）',
 jIntro: '無論你的行程目前在 <strong>Excel、Google 試算表、Notion 或備忘錄</strong>，直接把原稿貼在下方指令最後面送給 ChatGPT／Gemini 即可一鍵轉成標準 JSON：',
 lblJCur: '目的地主要幣別',
-lblTripExtra: '🎯 這趟特別條件／會員偏好（選填・只在這一趟生效，不改「30 秒認識我」）',
-dlCsv: '📊 下載 Excel 空白範本 (.csv)',
-dlJson: '📄 下載完成品 JSON 範例',
+lblTripExtra: '這趟特別條件／會員偏好（選填・只在這一趟生效，不改「30 秒認識我」）',
+dlCsv: '下載 Excel 空白範本 (.csv)',
+dlJson: '下載完成品範例',
 promptLabel: '📋 即時組裝好的專屬 Prompt（已嵌入你的 30 秒旅人 DNA）：',
 copyPrompt: '📋 一鍵複製完整指令（貼給 ChatGPT / Gemini）',
 s3Tag: 'STEP 03 · VALIDATE & LAUNCH',
 s3Title: '貼上 AI 回傳的 JSON，一鍵存入手機開玩',
 s3Sub: '把 ChatGPT 或 Gemini 產出的整段行程內容貼進下方，系統會自動檢查格式並直接保存在這支手機裡（100% 本機不經任何伺服器）：',
 validateOpen: '🚀 驗收並直接開啟隨身旅圖',
-validateDl: '💾 驗收並下載 .json 備份',
+validateDl: '驗收並下載完整備份',
 s4Tag: 'OPTIONAL · ZERO-KEY FIRST + AI / PLACES',
 s4Title: '免綁任何 Key 就能出發（進階再選配免費 AI／Places）',
 s4Sub: '普通使用者只要在上方 <strong>STEP 02</strong> 複製指令給網頁版 ChatGPT／Gemini 產出 JSON 就能開玩！想進一步在旅途中即時策展再依需求選配（<strong>工具 ➔ 筆記設定 ➔ AI 隨行顧問設定</strong>）：',
-callout1: '<strong>Lv.1 免 Key 立即用（100% 免費、免申請帳號）</strong><br>• <strong>預載備案＋離線雷達</strong>：匯入 JSON 後，本機演算法直接計算順路距離、打烊預警與天氣穿搭。<br>• <strong>Google Maps 找附近＋一鍵跳轉</strong>：不需任何 API Key，在「探索」分頁與每張行程卡都能一鍵帶入座標與關鍵字開啟 Google Maps 找真實店家。',
+callout1: '<strong>Lv.1 免金鑰立即用（100% 免費、免申請帳號）</strong><br>• <strong>預載備案＋離線雷達</strong>：匯入行程後，本機演算法直接計算順路距離、打烊預警與天氣穿搭。<br>• <strong>Google Maps 找附近＋一鍵跳轉</strong>：不需任何專屬金鑰，在「探索」分頁與每張行程卡都能一鍵帶入座標與關鍵字開啟 Google Maps 找真實店家。',
 callout2: `<strong>Lv.2 免綁卡推薦：2 分鐘開通免費 AI ＋ 商業實店圖資</strong>
 <div class="api-card-grid">
 <div class="api-mini-card">
 <strong>✨ 免費 Gemini AI</strong>
 <ol class="api-step-list">
 <li>點下方按鈕進入 Google AI Studio</li>
-<li>點 <strong>Create API key</strong> 並複製金鑰</li>
+<li>點 <strong>Create key</strong> 並複製專屬金鑰</li>
 <li>貼入主 App「工具 ➔ 筆記設定 ➔ AI 隨行顧問」</li>
 </ol>
 <div class="api-link-row">
@@ -868,7 +875,7 @@ callout2: `<strong>Lv.2 免綁卡推薦：2 分鐘開通免費 AI ＋ 商業實�
 <strong>🌿 免費 Geoapify 圖資（免綁卡・推薦首選）</strong>
 <ol class="api-step-list">
 <li>點下方按鈕用 Google／GitHub 一鍵登入（<strong>免信用卡</strong>）</li>
-<li>按 <strong>Add a new project</strong> ➔ 複製自動產生的 <strong>API Key</strong></li>
+<li>按 <strong>Add a new project</strong> ➔ 複製自動產生的 <strong>專屬金鑰</strong></li>
 <li>貼入主 App「圖資 ➔ Geoapify」分頁實測（每日 <strong>3,000 次</strong>免費）</li>
 </ol>
 <div class="api-link-row">
@@ -907,7 +914,7 @@ callout2: `<strong>Lv.2 免綁卡推薦：2 分鐘開通免費 AI ＋ 商業實�
 • <strong>只綁 Gemini Key（無圖資 Key）</strong>：為避免 AI 猜錯「店公休卻說有營業」，系統會強制標示 <code>⚠️ 未驗證今日公休</code>，出發前請點卡片上的地圖按鈕確認。<br>
 • <strong>免卡圖資（Geoapify）</strong>：免綁信用卡、各用各的免費額度，但<strong>不含 Google 星等／評論數</strong>，亞洲巷弄小店亦可能缺即時營業時間，請搭配地圖按鈕複查。
 </div>`,
-callout3: '🔒 <strong>隱私與風險透明度</strong>：本站無後端、無資料庫、無廣告追蹤碼，並於 HTML 層級啟用嚴格 <strong>Content Security Policy (CSP)</strong> 連線白名單。請勿在公用電腦綁定個人 API Key；AI 產出之攻略文字僅供決策參考，現場營業與排隊狀況請以 Google Maps 最新公告為準。',
+callout3: '🔒 <strong>隱私與風險透明度</strong>：本站無後端、無資料庫、無廣告追蹤碼，並於 HTML 層級啟用嚴格 <strong>Content Security Policy (CSP)</strong> 連線白名單。請勿在公用電腦綁定個人金鑰；AI 產出之攻略文字僅供決策參考，現場營業與排隊狀況請以 Google Maps 最新公告為準。',
 q1: '1. 這趟的身分與同行者',
 q2a: '2A. 規劃習慣（J / P 風格）',
 q2b: '2B. 每天想排多滿？',
@@ -919,16 +926,16 @@ notePh: '選填：例「不吃香菜、喜歡老建築與獨立書店、晚上�
 planMap: { j_plan: '精密策劃型', balanced: '骨幹留白型', p_free: '隨興探索型' },
 paceMap: { packed: '高效率行軍', moderate: '順遊平衡', flexible: '彈性機動', slow: '慢活細品' },
 discMap: { popular: '名店派', balanced: '混搭派', gems: '潛力探店派' },
-recipeTpl: (label, _radius, count) => `<span>✨ 找店偏好：<strong>${esc(label)}</strong></span><span>🎯 已選興趣：<strong>${count} 項</strong></span>`,
+recipeTpl: (label, _radius, count) => `<span style="display:inline-flex;align-items:center;gap:4px;">${guideSvg('sparkle')}找店偏好：<strong>${esc(label)}</strong></span><span style="display:inline-flex;align-items:center;gap:4px;">${guideSvg('target')}已選興趣：<strong>${count} 項</strong></span>`,
 aiLangRule: '全部使用台灣繁體中文（zh-TW）'
 },
 en: {
 docTitle: 'Travel Compass — 30-Sec Traveler DNA & J/P Itinerary Generator',
-brand: '🧭 Travel Compass · Setup & JSON Builder',
-langBtn: '🌐 繁中',
+brand: 'Travel Compass · Setup & Trip Builder',
+langBtn: '繁中',
 openApp: 'Open App ›',
-themePaper: '☀️ Paper',
-themeDark: '🌙 Dark',
+themePaper: 'Paper',
+themeDark: 'Dark',
 heroKicker: 'NO SIGN-UP · STORED ON YOUR PHONE · FOR ALL TRAVELERS',
 heroTitle: 'Turn AI into Your Personal Trip Copilot in 3 Minutes',
 heroSub: 'Set your Travel Preferences once (synced across trips), then choose Blank Start, P-Type Starter, or J-Type Draft Import.',
@@ -957,27 +964,27 @@ lblPHotels: 'Hotels & Nights (Anchor Route Around Stay)',
 lblPMust: '0–3 Must-Visit / Must-Eat Spots (Optional)',
 jIntro: 'Whether your draft is in <strong>Excel, Google Sheets, Notion, or notes</strong>, paste it at the bottom of the prompt below and send to ChatGPT or Gemini to convert into valid JSON:',
 lblJCur: 'Destination Primary Currency',
-lblTripExtra: '🎯 This-Trip Conditions & Loyalty Overrides (Optional · Does not alter Step 1 DNA)',
-dlCsv: '📊 Download Blank CSV Template',
-dlJson: '📄 Download Sample Trip JSON',
+lblTripExtra: 'This-Trip Conditions & Loyalty Overrides (Optional · Does not alter Step 1 DNA)',
+dlCsv: 'Download Blank CSV Template',
+dlJson: 'Download Sample Trip',
 promptLabel: '📋 Live Custom Prompt (Includes Your 30s Traveler DNA):',
 copyPrompt: '📋 Copy Full Prompt (For ChatGPT / Gemini)',
 s3Tag: 'STEP 03 · VALIDATE & LAUNCH',
 s3Title: 'Paste AI JSON & Save Directly to Your Device',
 s3Sub: 'Paste the full trip output from ChatGPT or Gemini below. It validates structure and saves straight onto this device (100% client-side, zero backend):',
 validateOpen: '🚀 Validate & Open Travel Compass',
-validateDl: '💾 Validate & Download .json Backup',
+validateDl: 'Validate & Download Full Backup',
 s4Tag: 'OPTIONAL · ZERO-KEY FIRST + AI / PLACES',
-s4Title: 'Works With Zero API Keys (Optional Upgrades Later)',
+s4Title: 'Works With Zero Keys (Optional Upgrades Later)',
 s4Sub: 'Regular travelers only need <strong>STEP 02</strong> to generate a rich JSON and go! Optional keys can be added anytime in <strong>Tools ➔ Notes & Settings ➔ AI Companion Settings</strong>:',
-callout1: '<strong>Lv.1 Zero-Key Mode (100% Free, No Sign-up)</strong><br>• <strong>Pre-loaded Backup Pool & Offline Engine</strong>: Bayesian score, closing alerts, detour math & weather tips run locally.<br>• <strong>Google Maps Search Handoff</strong>: Every card and the Explore tab can open nearby real spots directly in Google Maps with pre-filled area keywords—no API key required.',
+callout1: '<strong>Lv.1 Zero-Key Mode (100% Free, No Sign-up)</strong><br>• <strong>Pre-loaded Backup Pool & Offline Engine</strong>: Bayesian score, closing alerts, detour math & weather tips run locally.<br>• <strong>Google Maps Search Handoff</strong>: Every card and the Explore tab can open nearby real spots directly in Google Maps with pre-filled area keywords—no key required.',
 callout2: `<strong>Lv.2 Free &amp; No Credit Card: 2-Min AI + Commercial POI Setup</strong>
 <div class="api-card-grid">
 <div class="api-mini-card">
 <strong>✨ Free Gemini AI</strong>
 <ol class="api-step-list">
 <li>Tap below to open Google AI Studio</li>
-<li>Click <strong>Create API key</strong> and copy it</li>
+<li>Click <strong>Create key</strong> and copy it</li>
 <li>Paste into App <strong>Tools ➔ Notes &amp; Settings</strong></li>
 </ol>
 <div class="api-link-row">
@@ -988,7 +995,7 @@ callout2: `<strong>Lv.2 Free &amp; No Credit Card: 2-Min AI + Commercial POI Set
 <strong>🌿 Free Geoapify POIs (No Card · Recommended)</strong>
 <ol class="api-step-list">
 <li>Tap below to sign in with Google / GitHub (<strong>no credit card</strong>)</li>
-<li>Click <strong>Add a new project</strong> ➔ copy your <strong>API Key</strong></li>
+<li>Click <strong>Add a new project</strong> ➔ copy your <strong>personal key</strong></li>
 <li>Paste in App <strong>Maps ➔ Geoapify</strong> &amp; test (<strong>3,000 req/day</strong> free)</li>
 </ol>
 <div class="api-link-row">
@@ -1012,7 +1019,7 @@ callout2: `<strong>Lv.2 Free &amp; No Credit Card: 2-Min AI + Commercial POI Set
 <ol class="api-step-list" style="margin-top:6px;">
 <li>Enable <code>Places API (New)</code> via the link below</li>
 <li>Set a daily cap of <code>30–50 requests</code> in <strong>Quotas</strong> to stay at <strong>$0</strong></li>
-<li>Create an API key and paste the domain restriction rule below</li>
+<li>Create a personal key and paste the domain restriction rule below</li>
 </ol>
 <div class="api-link-row" style="margin-top:6px;">
 <a href="https://console.cloud.google.com/apis/library/places-backend.googleapis.com" target="_blank" rel="noopener" class="api-link-btn">🔗 Enable Places API (New) ↗</a>
@@ -1023,11 +1030,11 @@ callout2: `<strong>Lv.2 Free &amp; No Credit Card: 2-Min AI + Commercial POI Set
 </details>
 <div style="margin-top:8px; padding:9px 11px; border-radius:10px; background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.28); font-size:0.74rem; line-height:1.55; color:var(--text-secondary);">
 🛡️ <strong>Expectation &amp; Honesty Notes</strong>:<br>
-• <strong>0 Keys Needed to Start</strong>: Without any API keys, you can still swipe unscheduled backup spots in your trip JSON and use the Context Rescue card to check live status in Google Maps.<br>
+• <strong>0 Keys Needed to Start</strong>: Without any keys, you can still swipe unscheduled backup spots in your trip and use the Context Rescue card to check live status in Google Maps.<br>
 • <strong>Gemini-Only (No Map Key)</strong>: To prevent AI from guessing a closed shop is open, hours are locked as <code>⚠️ Hours Unverified</code>—tap the Maps button before heading out.<br>
 • <strong>No-Card Map APIs (Geoapify)</strong>: Free per-user quotas with zero credit card, but <strong>no Google star ratings</strong> and occasional missing hours for small local shops—confirm via Maps.
 </div>`,
-callout3: '🔒 <strong>Privacy & Transparency</strong>: Zero backend servers, zero databases, zero ad trackers, and strict HTML <strong>Content Security Policy (CSP)</strong>. Never enter personal API keys on shared computers; AI travel tips are for reference—check Google Maps for live hours and closures.',
+callout3: '🔒 <strong>Privacy & Transparency</strong>: Zero backend servers, zero databases, zero ad trackers, and strict HTML <strong>Content Security Policy (CSP)</strong>. Never enter personal keys on shared computers; AI travel tips are for reference—check Google Maps for live hours and closures.',
 q1: '1. Travel Role & Companions',
 q2a: '2A. Planning Style (J / P)',
 q2b: '2B. How Packed Each Day?',
@@ -1039,63 +1046,63 @@ notePh: 'Optional: e.g. No cilantro, love historic architecture & indie bookstor
 planMap: { j_plan: 'Structured Planner', balanced: 'Anchor + Flex', p_free: 'Spontaneous Explorer' },
 paceMap: { packed: 'High-Pace Packed', moderate: 'Balanced Flow', flexible: 'Flexible Open', slow: 'Slow & Unhurried' },
 discMap: { popular: 'Classic Favorites', balanced: 'Balanced Mix', gems: 'Hidden Gems' },
-recipeTpl: (label, _radius, count) => `<span>✨ Style: <strong>${esc(label)}</strong></span><span>🎯 Interests: <strong>${count}</strong></span>`,
+recipeTpl: (label, _radius, count) => `<span style="display:inline-flex;align-items:center;gap:4px;">${guideSvg('sparkle')}Style: <strong>${esc(label)}</strong></span><span style="display:inline-flex;align-items:center;gap:4px;">${guideSvg('target')}Interests: <strong>${count}</strong></span>`,
 aiLangRule: 'Write all JSON titles, descriptions, and tips in clear, natural English'
 }
 };
 const DNA_OPTS_BY_LANG = {
 'zh-TW': {
 companions: [
-{ id: 'solo', label: '🧍 獨旅自由行', prompt: '獨旅（偏好吧台／一人友善）' },
-{ id: 'couple', label: '💑 情侶／伴侶', prompt: '情侶／伴侶同行（重視氣氛與質感）' },
-{ id: 'friends', label: '👯 好友吃喝團', prompt: '好友同行（適合分食、聚餐與熱鬧探險）' },
-{ id: 'family', label: '👨‍👩‍👧 親子家庭', prompt: '親子家庭（需親子友善空間、動線平緩）' },
-{ id: 'elders', label: '🧓 帶長輩同行', prompt: '帶長輩孝親（少爬坡、座位舒適、節奏舒緩）' },
-{ id: 'workation', label: '💻 邊玩邊遠距工作', prompt: '遠距工作旅人（重視安靜、Wi-Fi／插座與午休快閃）' }
+{ id: 'solo', label: '獨旅自由行', prompt: '獨旅（偏好吧台／一人友善）' },
+{ id: 'couple', label: '情侶／伴侶', prompt: '情侶／伴侶同行（重視氣氛與質感）' },
+{ id: 'friends', label: '好友吃喝團', prompt: '好友同行（適合分食、聚餐與熱鬧探險）' },
+{ id: 'family', label: '親子家庭', prompt: '親子家庭（需親子友善空間、動線平緩）' },
+{ id: 'elders', label: '帶長輩同行', prompt: '帶長輩孝親（少爬坡、座位舒適、節奏舒緩）' },
+{ id: 'workation', label: '邊玩邊遠距工作', prompt: '遠距工作旅人（重視安靜、Wi-Fi／插座與午休快閃）' }
 ],
 planningStyles: [
-{ id: 'j_plan', label: '📋 事前排定（偏 J）', prompt: '偏 J 人：重視順路動線、提前訂位與明確備案' },
-{ id: 'balanced', label: '⚖️ 定骨幹留彈性', prompt: '混合型：每天保留主軸重點，其餘依天氣體力彈性微調' },
-{ id: 'p_free', label: '🎲 隨興探索（偏 P）', prompt: '偏 P 人：不愛被預約綁死，偏好免預約、現場可隨時走進的去處' }
+{ id: 'j_plan', label: '事前排定（偏 J）', prompt: '偏 J 人：重視順路動線、提前訂位與明確備案' },
+{ id: 'balanced', label: '定骨幹留彈性', prompt: '混合型：每天保留主軸重點，其餘依天氣體力彈性微調' },
+{ id: 'p_free', label: '隨興探索（偏 P）', prompt: '偏 P 人：不愛被預約綁死，偏好免預約、現場可隨時走進的去處' }
 ],
 tripPaces: [
-{ id: 'packed', label: '🏃 行軍充實版', sub: '一天 5+ 點・拚效率', prompt: '行軍充實版（一天 5+ 節點，早出晚歸拚效率，優先順路好串）' },
-{ id: 'moderate', label: '🚶 適中順遊版', sub: '一天 3–4 點・有喘息', prompt: '適中順遊版（一天 3–4 節點，保留咖啡或歇腳空檔）' },
-{ id: 'flexible', label: '🌊 彈性機動版', sub: '1–2 主軸・看心情加減', prompt: '彈性機動版（每天 1–2 主軸，刻意保留空白讓旅客現場用雷達挖寶）' },
-{ id: 'slow', label: '🛋️ 慢活放空版', sub: '睡飽出門・深度細品', prompt: '慢活放空版（睡飽出門，一天 1–2 個質感地點深度細品）' }
+{ id: 'packed', label: '行軍充實版', sub: '一天 5+ 點・拚效率', prompt: '行軍充實版（一天 5+ 節點，早出晚歸拚效率，優先順路好串）' },
+{ id: 'moderate', label: '適中順遊版', sub: '一天 3–4 點・有喘息', prompt: '適中順遊版（一天 3–4 節點，保留咖啡或歇腳空檔）' },
+{ id: 'flexible', label: '彈性機動版', sub: '1–2 主軸・看心情加減', prompt: '彈性機動版（每天 1–2 主軸，刻意保留空白讓旅客現場用雷達挖寶）' },
+{ id: 'slow', label: '慢活放空版', sub: '睡飽出門・深度細品', prompt: '慢活放空版（睡飽出門，一天 1–2 個質感地點深度細品）' }
 ],
 interests: [
-{ id: '街頭小吃／市集美食', label: '🍽️ 街頭小吃／市集美食', cat: 'dining' },
+{ id: '街頭小吃／市集美食', label: '街頭小吃／市集美食', cat: 'dining' },
 { id: '職人料理／口碑名店', label: '⭐ 職人料理／口碑名店', cat: 'dining' },
-{ id: '精品咖啡／茶館', label: '☕ 精品咖啡／茶館', cat: 'cafe' },
-{ id: '甜點／烘焙／伴手', label: '🥐 甜點／烘焙／伴手', cat: 'sweet' },
-{ id: '酒吧／餐酒館／微醺', label: '🍷 酒吧／餐酒館／微醺', cat: 'bar' },
-{ id: '逛街購物／市集／古著', label: '🛍️ 逛街購物／市集／古著', cat: 'dining' },
-{ id: '建築／美術館／古蹟', label: '🏛️ 建築／美術館／古蹟', cat: 'culture' },
-{ id: '自然風景／海景／步道', label: '🌿 自然風景／海景／步道', cat: 'view' },
-{ id: '樂園／體驗活動', label: '🎢 樂園／體驗活動', cat: 'view' },
-{ id: '療癒放鬆／SPA／海灘', label: '🧘 療癒放鬆／SPA／海灘', cat: 'view' },
-{ id: '獨立書店／唱片／潮流次文化', label: '🎵 獨立書店／唱片／潮流次文化', cat: 'culture' }
+{ id: '精品咖啡／茶館', label: '精品咖啡／茶館', cat: 'cafe' },
+{ id: '甜點／烘焙／伴手', label: '甜點／烘焙／伴手', cat: 'sweet' },
+{ id: '酒吧／餐酒館／微醺', label: '酒吧／餐酒館／微醺', cat: 'bar' },
+{ id: '逛街購物／市集／古著', label: '逛街購物／市集／古著', cat: 'dining' },
+{ id: '建築／美術館／古蹟', label: '建築／美術館／古蹟', cat: 'culture' },
+{ id: '自然風景／海景／步道', label: '自然風景／海景／步道', cat: 'view' },
+{ id: '樂園／體驗活動', label: '樂園／體驗活動', cat: 'view' },
+{ id: '療癒放鬆／SPA／海灘', label: '療癒放鬆／SPA／海灘', cat: 'view' },
+{ id: '獨立書店／唱片／潮流次文化', label: '獨立書店／唱片／潮流次文化', cat: 'culture' }
 ],
 discoveryStyles: [
-{ id: 'popular', label: '🔥 經典名店派', sub: 'Places 人氣排序', prompt: '偏經典口碑名店（Places 採 POPULARITY 排序）' },
-{ id: 'balanced', label: '⚖️ 均衡混搭', sub: '名店與小店並行', prompt: '經典名店與在地小店混搭' },
-{ id: 'gems', label: '🌱 探店挖潛力股', sub: 'Places 距離排序', prompt: '反觀光團打卡店，偏好巷弄新開與低調實力小店（Places 採 DISTANCE 排序）' }
+{ id: 'popular', label: '經典名店派', sub: 'Places 人氣排序', prompt: '偏經典口碑名店（Places 採 POPULARITY 排序）' },
+{ id: 'balanced', label: '均衡混搭', sub: '名店與小店並行', prompt: '經典名店與在地小店混搭' },
+{ id: 'gems', label: '探店挖潛力股', sub: 'Places 距離排序', prompt: '反觀光團打卡店，偏好巷弄新開與低調實力小店（Places 採 DISTANCE 排序）' }
 ],
 budgets: [
-{ id: 'budget', label: '🪙 平價高 CP', prompt: '偏平價高 CP 值' },
-{ id: 'mid', label: '💳 質感中價', prompt: '中等價位講究質感' },
-{ id: 'splurge', label: '🥂 偶爾犒賞', prompt: '願意為高質感料理或體驗提高預算' }
+{ id: 'budget', label: '平價高 CP', prompt: '偏平價高 CP 值' },
+{ id: 'mid', label: '質感中價', prompt: '中等價位講究質感' },
+{ id: 'splurge', label: '偶爾犒賞', prompt: '願意為高質感料理或體驗提高預算' }
 ],
 queues: [
-{ id: 'no_queue', label: '🚫 絕不排隊', prompt: '排斥排隊（避開大排長龍名店）' },
+{ id: 'no_queue', label: '絕不排隊', prompt: '排斥排隊（避開大排長龍名店）' },
 { id: 'short_queue', label: '⏳ 30 分內可', prompt: '可接受 20–30 分鐘內排隊' },
-{ id: 'any_queue', label: '🔥 名店照排', prompt: '只要夠經典，名店願意排隊' }
+{ id: 'any_queue', label: '名店照排', prompt: '只要夠經典，名店願意排隊' }
 ],
 walks: [
-{ id: 'love_walk', label: '👟 愛散步暴走', prompt: '喜歡步行探索街區（15 分鐘內皆可）' },
-{ id: 'transit_mix', label: '🚇 搭車為主', prompt: '大眾運輸為主、步行 10 分鐘內佳' },
-{ id: 'save_energy', label: '🚕 少走省體力', prompt: '盡量減少走路與爬坡（近車站／計程車優先）' }
+{ id: 'love_walk', label: '愛散步暴走', prompt: '喜歡步行探索街區（15 分鐘內皆可）' },
+{ id: 'transit_mix', label: '搭車為主', prompt: '大眾運輸為主、步行 10 分鐘內佳' },
+{ id: 'save_energy', label: '少走省體力', prompt: '盡量減少走路與爬坡（近車站／計程車優先）' }
 ],
 avoids: [
 '避開觀光團打卡店', '避開連鎖速食', '不排 10:00 前早鳥', '下雨室內優先', '不愛預約綁死',
@@ -1104,56 +1111,56 @@ avoids: [
 },
 en: {
 companions: [
-{ id: 'solo', label: '🧍 Solo Traveler', prompt: 'Solo traveler (counter seats / solo-friendly spots)' },
-{ id: 'couple', label: '💑 Couple', prompt: 'Couple (atmosphere, design & intimate spots)' },
-{ id: 'friends', label: '👯 Friends Food & Fun', prompt: 'Friends group (shareable plates, lively spots)' },
-{ id: 'family', label: '👨‍👩‍👧 Family w/ Kids', prompt: 'Family with kids (kid-friendly, easy routes)' },
-{ id: 'elders', label: '🧓 Senior-Friendly', prompt: 'With older adults (minimal stairs/hills, comfortable seating)' },
-{ id: 'workation', label: '💻 Workation', prompt: 'Remote work + travel (quiet spots, Wi-Fi/outlets, mid-day breaks)' }
+{ id: 'solo', label: 'Solo Traveler', prompt: 'Solo traveler (counter seats / solo-friendly spots)' },
+{ id: 'couple', label: 'Couple', prompt: 'Couple (atmosphere, design & intimate spots)' },
+{ id: 'friends', label: 'Friends Food & Fun', prompt: 'Friends group (shareable plates, lively spots)' },
+{ id: 'family', label: 'Family w/ Kids', prompt: 'Family with kids (kid-friendly, easy routes)' },
+{ id: 'elders', label: 'Senior-Friendly', prompt: 'With older adults (minimal stairs/hills, comfortable seating)' },
+{ id: 'workation', label: 'Workation', prompt: 'Remote work + travel (quiet spots, Wi-Fi/outlets, mid-day breaks)' }
 ],
 planningStyles: [
-{ id: 'j_plan', label: '📋 Structured (J)', prompt: 'J-style: logical route clustering, reservations & clear backups' },
-{ id: 'balanced', label: '⚖️ Anchors + Flex', prompt: 'Balanced: 1–2 daily anchors with flexible time blocks' },
-{ id: 'p_free', label: '🎲 Spontaneous (P)', prompt: 'P-style: walk-in friendly, minimal rigid bookings, open slots' }
+{ id: 'j_plan', label: 'Structured (J)', prompt: 'J-style: logical route clustering, reservations & clear backups' },
+{ id: 'balanced', label: 'Anchors + Flex', prompt: 'Balanced: 1–2 daily anchors with flexible time blocks' },
+{ id: 'p_free', label: 'Spontaneous (P)', prompt: 'P-style: walk-in friendly, minimal rigid bookings, open slots' }
 ],
 tripPaces: [
-{ id: 'packed', label: '🏃 Packed Pace', sub: '5+ stops/day · Efficient', prompt: 'Packed pace (5+ stops/day, efficient transit loop)' },
-{ id: 'moderate', label: '🚶 Balanced Pace', sub: '3–4 stops/day · Breathing room', prompt: 'Balanced pace (3–4 stops/day with coffee/rest breaks)' },
-{ id: 'flexible', label: '🌊 Flexible Open', sub: '1–2 anchors · On-the-fly', prompt: 'Flexible pace (1–2 anchors/day, open windows for live radar)' },
-{ id: 'slow', label: '🛋️ Slow & Unhurried', sub: 'Late start · Deep immersion', prompt: 'Slow pace (unhurried mornings, 1–2 deep-dive spots/day)' }
+{ id: 'packed', label: 'Packed Pace', sub: '5+ stops/day · Efficient', prompt: 'Packed pace (5+ stops/day, efficient transit loop)' },
+{ id: 'moderate', label: 'Balanced Pace', sub: '3–4 stops/day · Breathing room', prompt: 'Balanced pace (3–4 stops/day with coffee/rest breaks)' },
+{ id: 'flexible', label: 'Flexible Open', sub: '1–2 anchors · On-the-fly', prompt: 'Flexible pace (1–2 anchors/day, open windows for live radar)' },
+{ id: 'slow', label: 'Slow & Unhurried', sub: 'Late start · Deep immersion', prompt: 'Slow pace (unhurried mornings, 1–2 deep-dive spots/day)' }
 ],
 interests: [
-{ id: '街頭小吃／市集美食', label: '🍽️ Street Food & Markets', cat: 'dining' },
+{ id: '街頭小吃／市集美食', label: 'Street Food & Markets', cat: 'dining' },
 { id: '職人料理／口碑名店', label: '⭐ Craft & Acclaimed Dining', cat: 'dining' },
-{ id: '精品咖啡／茶館', label: '☕ Specialty Coffee & Tea', cat: 'cafe' },
-{ id: '甜點／烘焙／伴手', label: '🥐 Bakery, Pastry & Gifts', cat: 'sweet' },
-{ id: '酒吧／餐酒館／微醺', label: '🍷 Wine, Cocktail & Craft Bars', cat: 'bar' },
-{ id: '逛街購物／市集／古著', label: '🛍️ Shopping, Markets & Vintage', cat: 'dining' },
-{ id: '建築／美術館／古蹟', label: '🏛️ Architecture, Museums & Heritage', cat: 'culture' },
-{ id: '自然風景／海景／步道', label: '🌿 Scenery, Coast & Trails', cat: 'view' },
-{ id: '樂園／體驗活動', label: '🎢 Theme Parks & Activities', cat: 'view' },
-{ id: '療癒放鬆／SPA／海灘', label: '🧘 Wellness, Spa & Beaches', cat: 'view' },
-{ id: '獨立書店／唱片／潮流次文化', label: '🎵 Bookstores, Records & Subculture', cat: 'culture' }
+{ id: '精品咖啡／茶館', label: 'Specialty Coffee & Tea', cat: 'cafe' },
+{ id: '甜點／烘焙／伴手', label: 'Bakery, Pastry & Gifts', cat: 'sweet' },
+{ id: '酒吧／餐酒館／微醺', label: 'Wine, Cocktail & Craft Bars', cat: 'bar' },
+{ id: '逛街購物／市集／古著', label: 'Shopping, Markets & Vintage', cat: 'dining' },
+{ id: '建築／美術館／古蹟', label: 'Architecture, Museums & Heritage', cat: 'culture' },
+{ id: '自然風景／海景／步道', label: 'Scenery, Coast & Trails', cat: 'view' },
+{ id: '樂園／體驗活動', label: 'Theme Parks & Activities', cat: 'view' },
+{ id: '療癒放鬆／SPA／海灘', label: 'Wellness, Spa & Beaches', cat: 'view' },
+{ id: '獨立書店／唱片／潮流次文化', label: 'Bookstores, Records & Subculture', cat: 'culture' }
 ],
 discoveryStyles: [
-{ id: 'popular', label: '🔥 Classic Favorites', sub: 'Places POPULARITY', prompt: 'Classic well-known spots (Places POPULARITY)' },
-{ id: 'balanced', label: '⚖️ Balanced Mix', sub: 'Classics + Local Spots', prompt: 'Balanced mix of classics and local spots' },
-{ id: 'gems', label: '🌱 Hidden Gems', sub: 'Places DISTANCE', prompt: 'Anti-touristy, independent neighborhood gems (Places DISTANCE)' }
+{ id: 'popular', label: 'Classic Favorites', sub: 'Places POPULARITY', prompt: 'Classic well-known spots (Places POPULARITY)' },
+{ id: 'balanced', label: 'Balanced Mix', sub: 'Classics + Local Spots', prompt: 'Balanced mix of classics and local spots' },
+{ id: 'gems', label: 'Hidden Gems', sub: 'Places DISTANCE', prompt: 'Anti-touristy, independent neighborhood gems (Places DISTANCE)' }
 ],
 budgets: [
-{ id: 'budget', label: '🪙 Value Focus', prompt: 'Budget-conscious & high value' },
-{ id: 'mid', label: '💳 Mid-Range Quality', prompt: 'Mid-range quality & craft' },
-{ id: 'splurge', label: '🥂 Occasional Splurge', prompt: 'Willing to splurge on standout meals/experiences' }
+{ id: 'budget', label: 'Value Focus', prompt: 'Budget-conscious & high value' },
+{ id: 'mid', label: 'Mid-Range Quality', prompt: 'Mid-range quality & craft' },
+{ id: 'splurge', label: 'Occasional Splurge', prompt: 'Willing to splurge on standout meals/experiences' }
 ],
 queues: [
-{ id: 'no_queue', label: '🚫 No Long Lines', prompt: 'Avoid long queues' },
+{ id: 'no_queue', label: 'No Long Lines', prompt: 'Avoid long queues' },
 { id: 'short_queue', label: '⏳ Up to 20–30m Wait', prompt: 'Okay with up to 20–30 min wait' },
-{ id: 'any_queue', label: '🔥 Worth the Wait', prompt: 'Willing to queue for iconic spots' }
+{ id: 'any_queue', label: 'Worth the Wait', prompt: 'Willing to queue for iconic spots' }
 ],
 walks: [
-{ id: 'love_walk', label: '👟 Love Walking', prompt: 'Happy walking 10–15 min between stops' },
-{ id: 'transit_mix', label: '🚇 Transit + Short Walk', prompt: 'Public transit + short walks (under 10 min)' },
-{ id: 'save_energy', label: '🚕 Low-Walk / Easy', prompt: 'Minimal walking/hills (near stations or taxi)' }
+{ id: 'love_walk', label: 'Love Walking', prompt: 'Happy walking 10–15 min between stops' },
+{ id: 'transit_mix', label: 'Transit + Short Walk', prompt: 'Public transit + short walks (under 10 min)' },
+{ id: 'save_energy', label: 'Low-Walk / Easy', prompt: 'Minimal walking/hills (near stations or taxi)' }
 ],
 avoids: [
 '避開觀光團打卡店', '避開連鎖速食', '不排 10:00 前早鳥', '下雨室內優先', '不愛預約綁死',
@@ -1313,6 +1320,20 @@ el.classList.add('show');
 if (toastTimer) clearTimeout(toastTimer);
 toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
+const GUIDE_SVG_PATHS = {
+compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+sparkle: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>'
+};
+function guideSvg(name, size = 14) {
+const p = GUIDE_SVG_PATHS[name] || GUIDE_SVG_PATHS.compass;
+return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0;" aria-hidden="true">${p}</svg>`;
+}
 function applyGuideTheme() {
 const lang = getGuideLang();
 const cp = GUIDE_COPY[lang] || GUIDE_COPY['zh-TW'];
@@ -1322,7 +1343,7 @@ document.documentElement.setAttribute('lang', lang);
 const meta = document.getElementById('meta-theme-color');
 if (meta) meta.setAttribute('content', saved === 'dark' ? '#0c0d10' : '#f4f3ef');
 const btn = document.getElementById('theme-btn');
-if (btn) btn.innerText = saved === 'dark' ? cp.themePaper : cp.themeDark;
+if (btn) btn.innerHTML = `${guideSvg(saved === 'dark' ? 'sun' : 'moon', 14)}<span style="margin-left:3px;">${saved === 'dark' ? cp.themePaper : cp.themeDark}</span>`;
 }
 function createBlankTripFromGuide() {
 const dest = (document.getElementById('guide-blank-dest') || {}).value || '';
@@ -1346,16 +1367,16 @@ document.documentElement.setAttribute('lang', lang);
 const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
 const setHtml = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h; };
 setHtml('g-brand', lang === 'en'
-? '🧭 <span class="brand-main">Travel Compass</span><span class="brand-extra"> · Setup &amp; JSON Builder</span>'
-: '🧭 <span class="brand-main">隨身旅圖</span><span class="brand-extra"> · 新手與行程產生器</span>');
-setText('guide-blank-summary', lang === 'en' ? '⚡ Skip AI? Start a 2-Field Blank Trip Now' : '⚡ 不想先跑 AI？點此 2 欄直接開空白行程進主 App');
+? `${guideSvg('compass', 16)}<span class="brand-main" style="margin-left:4px;">Travel Compass</span><span class="brand-extra"> · Setup &amp; Trip Builder</span>`
+: `${guideSvg('compass', 16)}<span class="brand-main" style="margin-left:4px;">隨身旅圖</span><span class="brand-extra"> · 新手與行程產生器</span>`);
+setText('guide-blank-summary', lang === 'en' ? 'Skip AI? Start a 2-Field Blank Trip Now' : '不想先跑 AI？點此 2 欄直接開空白行程進主 App');
 setText('lbl-g-blank-dest', lang === 'en' ? 'Destination City / Country' : '目的地城市／國家');
 setText('lbl-g-blank-dates', lang === 'en' ? 'Start – End Dates' : '出發 ～ 回程日期');
-setText('btn-g-blank-start', lang === 'en' ? '🚀 Create & Open App' : '🚀 立即建立並開啟主 App');
+setText('btn-g-blank-start', lang === 'en' ? 'Create & Open App' : '立即建立並開啟主 App');
 const gBlankDest = document.getElementById('guide-blank-dest');
 if (gBlankDest) gBlankDest.placeholder = lang === 'en' ? 'e.g. Tokyo, Bangkok, London' : '例：東京、曼谷、倫敦';
 renderGuidePwaTip();
-setText('g-lang-btn', cp.langBtn);
+setHtml('g-lang-btn', `${guideSvg('globe', 14)}<span style="margin-left:3px;">${cp.langBtn}</span>`);
 setText('g-open-app', cp.openApp);
 setText('g-hero-kicker', cp.heroKicker);
 setText('g-hero-title', cp.heroTitle);
@@ -1409,7 +1430,7 @@ setText('g-s3-tag', cp.s3Tag);
 setText('g-s3-title', cp.s3Title);
 setHtml('g-s3-sub', cp.s3Sub);
 setText('g-validate-open-btn', lang === 'en' ? 'Finish Setup & Open App →' : '完成設定並進入主 App →');
-setText('g-validate-dl-btn', lang === 'en' ? 'Download .json backup' : '下載 .json 備份檔');
+setText('g-validate-dl-btn', lang === 'en' ? 'Download trip backup' : '下載行程備份檔');
 setText('g-copy-prompt-btn', lang === 'en' ? '① Copy Custom Prompt' : '① 複製專屬指令');
 setText('g-open-ai-lbl', lang === 'en' ? '② Open external AI (paste your copied prompt, and attach screenshots yourself if needed)' : '② 開啟外部 AI（貼上剛複製的指令，若有需要再自行附上截圖）');
 setText('g-open-chatgpt-btn', lang === 'en' ? 'Open ChatGPT ↗' : '開啟 ChatGPT ↗');
@@ -1535,7 +1556,7 @@ document.getElementById('dna-form-root').innerHTML = `
 <div class="chip-wrap">${opts.interests.map(o => mkChip(d.interests.includes(o.id), `toggleDna('interests','${esc(o.id)}')`, o.label)).join('')}</div>
 </div>
 <details style="margin-top:10px; border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:var(--bg-card-alt);">
-<summary style="cursor:pointer; font-size:0.84rem; font-weight:800; color:var(--text-main);">${lang === 'en' ? '⚙️ More Preferences (Optional: Budget, Queues, Walking & Dietary)' : '⚙️ 更多細節偏好（選填：預算、排隊、步數與飲食禁忌）'}</summary>
+<summary style="cursor:pointer; font-size:0.84rem; font-weight:800; color:var(--text-main); display:inline-flex; align-items:center; gap:6px;">${guideSvg('sliders', 14)}<span>${lang === 'en' ? 'More Preferences (Optional: Budget, Queues, Walking & Dietary)' : '更多細節偏好（選填：預算、排隊、步數與飲食禁忌）'}</span></summary>
 <div class="q-block" style="margin-top:10px;">
 <div class="q-label">${esc(cp.q4a)}</div>
 <div class="grid-3 grid-stack-xs">${opts.discoveryStyles.map(o => mkChip(d.discoveryStyle === o.id, `pickDna('discoveryStyle','${o.id}')`, o.label, o.sub)).join('')}</div>
@@ -1805,7 +1826,7 @@ ${overrideBlockEn}${screenshotRulesEn}[TRIP SKELETON]
 [RULES]
 1. Group stops geographically around each night's hotel coordinates; do not jump across distant districts on the same day.
 2. Respect my pace and J/P style; leave open exploration windows if flexible/P-style, with accurate lat/lon and coords.
-3. Use real places only and pre-populate 12–20 nearby backup spots across poi_database & theme_guide (with lat, lon, hours, closed, signature) around each night's hotel so travelers can browse offline without any API key.
+3. Use real places only and pre-populate 12–20 nearby backup spots across poi_database & theme_guide (with lat, lon, hours, closed, signature) around each night's hotel so travelers can browse offline without any key.
 4. Write all text in natural, concise English with lat/lon, area, and map_url. Output inside one \`\`\`json code block only (never raw inline prose).
 [JSON SCHEMA]
 ${buildJsonSchemaSkeleton(cur)}`;
@@ -1822,7 +1843,7 @@ ${overrideBlockZh}${screenshotRulesZh}【本趟行程骨架】
 【反公版生行程鐵律】
 1. 以每日下榻飯店座標為圓心安排順路分區，絕不把不同區域的熱門打卡點硬塞同一天。
 2. 嚴格遵守我的「行程緊湊度」與「J/P 規劃習慣」：若偏 P 或彈性版，每天刻意保留 1–2 段「自由探索／現地雷達挖寶」彈性時段，並預填精準經緯度 lat/lon 與 coords，方便我到當地直接用 App 滑卡補點。
-3. 嚴格遵守「探店傾向」與「排隊／禁忌底線」，所有地點皆須為真實存在的店家或景點，並於 poi_database 與 theme_guide 預先收錄 12–20 間飯店／動線周邊順路備案（含 lat、lon、hours、closed、signature），讓旅人無須綁定任何 API Key 也能直接在 App 內離線滑卡探店！
+3. 嚴格遵守「探店傾向」與「排隊／禁忌底線」，所有地點皆須為真實存在的店家或景點，並於 poi_database 與 theme_guide 預先收錄 12–20 間飯店／動線周邊順路備案（含 lat、lon、hours、closed、signature），讓旅人無須綁定任何專屬金鑰也能直接在 App 內離線滑卡探店！
 4. 全部使用台灣繁體中文（zh-TW），每一天與每個站點務必填寫正確經緯度 coords / lat / lon 與 Google Maps 搜尋連結 map_url；務必整段包在 \`\`\`json ... \`\`\` 程式碼框內回覆。
 【嚴格輸出 JSON 結構範本】
 ${buildJsonSchemaSkeleton(cur)}`;
@@ -1996,7 +2017,7 @@ const GUIDE_FAQ_GROUPS = {
 ]},
 { title: '資料保存與換手機（3 題）', items: [
 ['資料會存在哪裡？', '全部保存在你目前使用的手機瀏覽器本機空間，不經過任何伺服器。'],
-['換新手機怎麼把行程搬過去？', '在主 App 匯出個人完整備份 .json 檔，傳到新手機後再匯入即可。'],
+['換新手機怎麼把行程搬過去？', '在主 App 匯出完整備份檔，傳到新手機後再匯入即可。'],
 ['清除瀏覽器紀錄會不見嗎？', '可能會。建議把主 App 加到主畫面，並定期傳一份備份檔給自己。']
 ]},
 { title: '地圖、金鑰與費用（5 題）', items: [
@@ -2025,18 +2046,18 @@ en: [
 ]},
 { title: 'Saving & Switching Phones (3)', items: [
 ['Where is my trip data stored?', 'Only inside your current device browser storage—never sent to any backend server.'],
-['How do I move to a new phone?', 'Export a personal .json backup in the main app, send it to your new phone, and import it.'],
+['How do I move to a new phone?', 'Export a full trip backup in the main app, send it to your new phone, and import it.'],
 ['Can clearing browser data erase trips?', 'Yes. Add the app to your Home Screen and keep a periodic backup sent to yourself.']
 ]},
 { title: 'Maps, Keys & Cost (5)', items: [
-['What works with zero API keys?', 'Opening external Google Maps App for live hours and directions works free with no keys.'],
-['When do I need an API key?', 'Only if you want in-app AI translation/recommendations or live nearby search inside the app.'],
+['What works with zero keys?', 'Opening external Google Maps App for live hours and directions works free with no keys.'],
+['When do I need a personal key?', 'Only if you want in-app AI translation/recommendations or live nearby search inside the app.'],
 ['Will a key incur charges?', 'You manage your own key. Set a daily cap in your provider dashboard to stay within free tiers.'],
-['Does this guide page read my API keys?', 'No. This page never loads, reads, or saves any API key. Keys are managed only in main app Settings.'],
+['Does this guide page read my keys?', 'No. This page never loads, reads, or saves any key. Keys are managed only in main app Settings.'],
 ['Where do I copy the website restriction rule?', 'Expand Optional Advanced Connections above and tap Copy Website Restriction Rule.']
 ]},
 { title: 'Privacy & Sharing (2)', items: [
-['Are API keys included when I share a trip?', 'Never. API keys are always excluded from shared links, codes, and exported files.'],
+['Are personal keys included when I share a trip?', 'Never. Personal keys are always excluded from shared links, codes, and exported files.'],
 ['Will importing an update overwrite my checklist?', 'No. Same-trip updates use smart merge, preserving your checklist and favorites while letting you review conflicts.']
 ]},
 { title: 'Status, Safety & Paste Help (4)', items: [
@@ -2081,8 +2102,8 @@ setJsonStatus(true, isEn
 setTimeout(() => { window.location.href = 'index.html'; }, 650);
 } else {
 setJsonStatus(true, isEn
-? `✓ Validated "${title}" (${norm.itinerary.length} days). Download .json backup to import.`
-: `✓ 格式驗證通過！「${title}」共 ${norm.itinerary.length} 天（請改點「下載 .json 備份」再匯入主 App）。`);
+? `✓ Validated "${title}" (${norm.itinerary.length} days). Download trip backup to import.`
+: `✓ 格式驗證通過！「${title}」共 ${norm.itinerary.length} 天（請改點「下載行程備份檔」再匯入主 App）。`);
 }
 } catch (err) {
 setJsonStatus(false, (isEn ? '⚠️ Validation failed: ' : '⚠️ 驗證失敗：') + (err.message || err));
@@ -2095,8 +2116,8 @@ const norm = parsePastedTripJson();
 const slug = String((norm.trip_meta && norm.trip_meta.trip_id) || 'my_trip').replace(/[^a-zA-Z0-9_-]/g, '') || 'my_trip';
 downloadBlob(JSON.stringify(norm, null, 2), `${slug}.json`, 'application/json;charset=utf-8');
 setJsonStatus(true, isEn
-? `✓ Validated! Downloaded ${slug}.json (${norm.itinerary.length} days).`
-: `✓ 格式驗證通過！已下載 ${slug}.json（共 ${norm.itinerary.length} 天）。`);
+? `✓ Validated! Downloaded trip backup (${norm.itinerary.length} days).`
+: `✓ 格式驗證通過！已下載行程備份檔（共 ${norm.itinerary.length} 天）。`);
 } catch (err) {
 setJsonStatus(false, (isEn ? '⚠️ Validation failed: ' : '⚠️ 驗證失敗：') + (err.message || err));
 }
@@ -2118,8 +2139,8 @@ return;
 }
 const isEn = getGuideLang() === 'en';
 body.innerHTML = isEn
-? '<strong>📱 Best in PWA Home Screen Mode (iPhone / Android)</strong>In Safari, tap <strong>Share ⎙ ➔ Add to Home Screen</strong> to hide the browser bar so cards, radar swipe &amp; QR scanner render cleaner.'
-: '<strong>📱 iPhone 推薦「加到主畫面」用 PWA 全螢幕，畫面更乾淨！</strong>在 Safari 點底部 <strong>「分享」圖示 ⎙ ➔「加入主畫面」</strong>，可隱藏網址列，滑卡、掃碼與編輯體驗最完整、離線也能用。';
+? `<strong>${guideSvg('smartphone', 14)} <span style="margin-left:3px;">Best in PWA Home Screen Mode (iPhone / Android)</span></strong>In Safari, tap <strong>Share → Add to Home Screen</strong> to hide the browser bar so cards, radar swipe &amp; QR scanner render cleaner.`
+: `<strong>${guideSvg('smartphone', 14)} <span style="margin-left:3px;">iPhone 推薦「加到主畫面」用 PWA 全螢幕，畫面更乾淨！</span></strong>在 Safari 點底部 <strong>「分享」圖示 →「加入主畫面」</strong>，可隱藏網址列，滑卡、掃碼與編輯體驗最完整、離線也能用。`;
 if (closeBtn) closeBtn.innerText = isEn ? 'Got it ✕' : '知道了 ✕';
 box.style.display = 'flex';
 }
