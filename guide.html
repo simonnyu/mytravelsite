@@ -11,8 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="core/tc-storage.js?v=19"></script>
-<script src="core/tc-i18n.js?v=23"></script>
+<script src="core/tc-storage.js?v=20"></script>
+<script src="core/tc-i18n.js?v=24"></script>
+<script src="core/tc-prompts.js?v=1"></script>
 <script src="core/crypto-vault.js?v=26"></script>
 <style>
 :root, [data-theme="dark"] {
@@ -28,8 +29,8 @@
 --accent: #e59a5c;
 --on-accent: #0b0e14;
 --accent-soft: rgba(229, 154, 92, 0.14);
---sky: #38bdf8;
---sky-soft: rgba(56, 189, 248, 0.13);
+--sky: #e59a5c;
+--sky-soft: rgba(229, 154, 92, 0.14);
 --emerald: #6ee7b7;
 --on-emerald: #0b0e14;
 --emerald-soft: #133124;
@@ -148,7 +149,7 @@ align-items: flex-start;
 justify-content: space-between;
 gap: 10px;
 background: var(--sky-soft);
-border: 1px solid rgba(56, 189, 248, 0.34);
+border: 1px solid rgba(229, 154, 92, 0.34);
 border-left: 3px solid var(--sky);
 border-radius: 16px;
 padding: 11px 13px;
@@ -847,12 +848,12 @@ lblJCur: '目的地主要幣別',
 lblTripExtra: '這趟特別條件／會員偏好（選填・只在這一趟生效，不改「30 秒認識我」）',
 dlCsv: '下載 Excel 空白範本 (.csv)',
 dlJson: '下載完成品範例',
-promptLabel: '📋 即時組裝好的專屬 Prompt（已嵌入你的 30 秒旅人 DNA）：',
-copyPrompt: '📋 一鍵複製完整指令（貼給 ChatGPT / Gemini）',
+promptLabel: '即時組裝好的專屬指令（已套用你的旅遊口味偏好）：',
+copyPrompt: '一鍵複製完整指令（貼給 ChatGPT / Gemini）',
 s3Tag: 'STEP 03 · VALIDATE & LAUNCH',
 s3Title: '貼上 AI 回傳的 JSON，一鍵存入手機開玩',
 s3Sub: '把 ChatGPT 或 Gemini 產出的整段行程內容貼進下方，系統會自動檢查格式並直接保存在這支手機裡（100% 本機不經任何伺服器）：',
-validateOpen: '🚀 驗收並直接開啟隨身旅圖',
+validateOpen: '驗收並直接開啟隨身旅圖',
 validateDl: '驗收並下載完整備份',
 s4Tag: 'OPTIONAL · ZERO-KEY FIRST + AI / PLACES',
 s4Title: '免綁任何 Key 就能出發（進階再選配免費 AI／Places）',
@@ -930,7 +931,7 @@ recipeTpl: (label, _radius, count) => `<span style="display:inline-flex;align-it
 aiLangRule: '全部使用台灣繁體中文（zh-TW）'
 },
 en: {
-docTitle: 'Travel Compass — 30-Sec Traveler DNA & J/P Itinerary Generator',
+docTitle: 'Travel Compass — 30-Sec Taste Profile & Itinerary Generator',
 brand: 'Travel Compass · Setup & Trip Builder',
 langBtn: '繁中',
 openApp: 'Open App ›',
@@ -967,12 +968,12 @@ lblJCur: 'Destination Primary Currency',
 lblTripExtra: 'This-Trip Conditions & Loyalty Overrides (Optional · Does not alter Step 1 DNA)',
 dlCsv: 'Download Blank CSV Template',
 dlJson: 'Download Sample Trip',
-promptLabel: '📋 Live Custom Prompt (Includes Your 30s Traveler DNA):',
-copyPrompt: '📋 Copy Full Prompt (For ChatGPT / Gemini)',
+promptLabel: 'Live Custom Prompt (Includes Your Taste Profile):',
+copyPrompt: 'Copy Full Prompt (For ChatGPT / Gemini)',
 s3Tag: 'STEP 03 · VALIDATE & LAUNCH',
 s3Title: 'Paste AI JSON & Save Directly to Your Device',
 s3Sub: 'Paste the full trip output from ChatGPT or Gemini below. It validates structure and saves straight onto this device (100% client-side, zero backend):',
-validateOpen: '🚀 Validate & Open Travel Compass',
+validateOpen: 'Validate & Open Travel Compass',
 validateDl: 'Validate & Download Full Backup',
 s4Tag: 'OPTIONAL · ZERO-KEY FIRST + AI / PLACES',
 s4Title: 'Works With Zero Keys (Optional Upgrades Later)',
@@ -1597,13 +1598,13 @@ refreshPromptPreview();
 }
 function saveProfileManual() {
 persistProfile(true);
-showToast(getGuideLang() === 'en' ? '✓ DNA saved & synced with main app!' : '✓ 已壓縮儲存旅人 DNA，主 App 已即時同步！');
+showToast(getGuideLang() === 'en' ? '✓ Taste Profile saved & synced with main app!' : '✓ 已儲存旅遊口味偏好，主 App 已即時同步！');
 }
 function resetProfileGuide() {
 localStorage.removeItem(USER_TASTE_PROFILE_KEY);
 loadProfileState();
 renderDnaConsole();
-showToast(getGuideLang() === 'en' ? 'Reset Traveler DNA' : '已重置旅人 DNA');
+showToast(getGuideLang() === 'en' ? 'Taste Profile reset' : '已重置旅遊口味偏好');
 }
 function syncGuideCurrency(from) {
 const pEl = document.getElementById('p-cur');
@@ -1780,111 +1781,33 @@ return `{
 function buildConversionPrompt() {
 const dnaText = buildDnaSummaryLines();
 const isEn = getGuideLang() === 'en';
+const lang = isEn ? 'en' : 'zh-TW';
 const extraRules = (document.getElementById('trip-extra-rules') && document.getElementById('trip-extra-rules').value || '').trim();
-const overrideBlockZh = extraRules ? `\n【這趟特別條件與例外調整（遇衝突時優先於平時常態畫像）】\n${extraRules}\n` : '';
-const overrideBlockEn = extraRules ? `\n[THIS-TRIP CONDITIONS & OVERRIDES — Takes priority over default Traveler DNA when conflicting]\n${extraRules}\n` : '';
-const screenshotRulesZh = screenshotMode ? `
-【圖片／截圖自動辨識規則（我會在對話中隨附截圖給你）】
-- 我會在對話中一併上傳「機票／行程確認信、訂房明細（Agoda／Booking／飯店官網）、IG 美食或別人分享的行程截圖」。任何下方標註為「請直接從截圖讀取」或未填的項目，請直接從圖片精準萃取，切勿憑空捏造圖片上沒有的班次或確認碼！
-- 從機票截圖抓取：航空公司、班機代號 code、出發／抵達機場與航廈 (from / to)、起降時間，並推算每日起終點與日期 (date_full: YYYY-MM-DD)。
-- 從訂房截圖抓取：飯店原名、當地語言官方全名 (local_name，供計程車司機辨識)、當地完整地址 (local_address)、電話、入住／退房日期 (date_str)，並推算經緯度 lat/lon 作為當日圓心。
-- 若截圖內包含想吃的店、景點或地圖清單：全部萃取出真實店名與座標，依順路邏輯排入行程或收進 poi_database / theme_guide。
-` : '';
-const screenshotRulesEn = screenshotMode ? `
-[SCREENSHOT READING GUIDE — READ UPLOADED IMAGES CAREFULLY]
-- I am attaching screenshots (flight confirmations, hotel bookings, Instagram/Maps spots, or itinerary notes) alongside this prompt. For any field below marked "Read from my attached screenshots" or left blank, extract real facts directly from the images—never fabricate flight numbers or confirmation details not shown.
-- From flight screenshots: extract airline, flight code, departure/arrival airports & terminals (from/to), times, and align Day 1 / final day dates (YYYY-MM-DD).
-- From hotel booking screenshots: extract hotel name, official local-language name (local_name for taxi drivers), full local address (local_address), phone, check-in/out date_str, and lat/lon coordinates as each day's route anchor.
-- From spot/map screenshots: extract real venues and place them into the schedule or poi_database / theme_guide.
-` : '';
-if (guideMode === 'p') {
-const rawDest = (document.getElementById('p-dest').value || '').trim();
-const cur = document.getElementById('p-cur').value || 'usd';
-const rawDates = (document.getElementById('p-dates').value || '').trim();
-const rawFlights = (document.getElementById('p-flights').value || '').trim();
-const rawHotels = (document.getElementById('p-hotels').value || '').trim();
-const rawMust = (document.getElementById('p-must').value || '').trim();
-const fallbackShotZh = '（請直接從我隨附的截圖讀取；若圖中未提供再依目的地與畫像補充）';
-const fallbackShotEn = '(Read directly from my attached screenshots; infer only if omitted in images)';
-const dest = rawDest || (screenshotMode ? (isEn ? fallbackShotEn : fallbackShotZh) : (isEn ? 'Destination City' : '目的地城市'));
-const dates = rawDates || (screenshotMode ? (isEn ? fallbackShotEn : fallbackShotZh) : (isEn ? 'Not specified' : '尚未填寫'));
-const flights = rawFlights || (screenshotMode ? (isEn ? fallbackShotEn : fallbackShotZh) : (isEn ? 'Not specified' : '尚未填寫'));
-const hotels = rawHotels || (screenshotMode ? (isEn ? fallbackShotEn : fallbackShotZh) : (isEn ? 'Not specified' : '尚未填寫'));
-const must = rawMust || (screenshotMode
-? (isEn ? 'Extract from attached spot/note screenshots if any, otherwise curate from Traveler DNA' : '若有附美食或景點截圖請優先納入；否則依我的畫像自由嚴選')
-: (isEn ? 'None, curate from my Traveler DNA' : '無，請依我的畫像自由嚴選'));
-if (isEn) {
-return `You are a seasoned independent travel planner. I only have flights/hotels (or booking screenshots) so far. Build a tailored, non-touristy itinerary strictly matching my Traveler DNA and output valid JSON inside a single \`\`\`json ... \`\`\` Markdown code block (for 1-tap Copy button; NO extra prose outside the code block).
-[TRAVELER DNA]
-${dnaText}
-${overrideBlockEn}${screenshotRulesEn}[TRIP SKELETON]
-- Destination: ${dest} (currency: ${cur})
-- Dates: ${dates}
-- Flights: ${flights}
-- Hotels: ${hotels}
-- Must-visit / must-eat: ${must}
-[RULES]
-1. Group stops geographically around each night's hotel coordinates; do not jump across distant districts on the same day.
-2. Respect my pace and J/P style; leave open exploration windows if flexible/P-style, with accurate lat/lon and coords.
-3. Use real places only and pre-populate 12–20 nearby backup spots across poi_database & theme_guide (with lat, lon, hours, closed, signature) around each night's hotel so travelers can browse offline without any key.
-4. Write all text in natural, concise English with lat/lon, area, and map_url. Output inside one \`\`\`json code block only (never raw inline prose).
-[JSON SCHEMA]
-${buildJsonSchemaSkeleton(cur)}`;
+const curEl = document.getElementById(guideMode === 'p' ? 'p-cur' : 'j-cur');
+const cur = (curEl && curEl.value) || (isEn ? 'usd' : 'jpy');
+const rawDest = (document.getElementById('p-dest') && document.getElementById('p-dest').value || '').trim();
+const rawDates = (document.getElementById('p-dates') && document.getElementById('p-dates').value || '').trim();
+const rawFlights = (document.getElementById('p-flights') && document.getElementById('p-flights').value || '').trim();
+const rawHotels = (document.getElementById('p-hotels') && document.getElementById('p-hotels').value || '').trim();
+const rawMust = (document.getElementById('p-must') && document.getElementById('p-must').value || '').trim();
+const rawDraft = (guideMode === 'j' && document.getElementById('j-raw')) ? (document.getElementById('j-raw').value || '').trim() : '';
+if (window.TCPrompts && typeof window.TCPrompts.buildGuideTripBuilderPrompt === 'function') {
+const built = window.TCPrompts.buildGuideTripBuilderPrompt({
+mode: guideMode === 'j' ? 'j' : 'p',
+lang,
+currency: cur,
+destination: rawDest,
+dates: rawDates,
+flights: rawFlights,
+hotels: rawHotels,
+mustVisit: rawMust,
+rawDraft,
+preferencesText: [dnaText, extraRules].filter(Boolean).join('\n'),
+includeScreenshotGuide: Boolean(screenshotMode)
+});
+return [built.systemPrompt, built.userPrompt].filter(Boolean).join('\n\n');
 }
-return `你是資深自由行規劃總監。我目前只有機票與飯店${screenshotMode ? '（與訂位／參考截圖）' : '骨架'}，尚未排詳細行程。請嚴格依據我的【30 秒旅人畫像】為我規劃一版「去觀光團公版、真正貼合我個性」的初版行程，並務必將最終合法 JSON 包在單一個 \`\`\`json ... \`\`\` 程式碼區塊內輸出（方便手機一鍵複製，不要輸出成一般內文，程式碼區塊外也不要任何前言或解說）。
-【我的 30 秒旅人畫像（最高指導原則）】
-${dnaText}
-${overrideBlockZh}${screenshotRulesZh}【本趟行程骨架】
-- 目的地：${dest}（主要幣別：${cur}）
-- 日期天數：${dates}
-- 航班資訊：${flights}
-- 下榻飯店：${hotels}
-- 必去口袋點：${must}
-【反公版生行程鐵律】
-1. 以每日下榻飯店座標為圓心安排順路分區，絕不把不同區域的熱門打卡點硬塞同一天。
-2. 嚴格遵守我的「行程緊湊度」與「J/P 規劃習慣」：若偏 P 或彈性版，每天刻意保留 1–2 段「自由探索／現地雷達挖寶」彈性時段，並預填精準經緯度 lat/lon 與 coords，方便我到當地直接用 App 滑卡補點。
-3. 嚴格遵守「探店傾向」與「排隊／禁忌底線」，所有地點皆須為真實存在的店家或景點，並於 poi_database 與 theme_guide 預先收錄 12–20 間飯店／動線周邊順路備案（含 lat、lon、hours、closed、signature），讓旅人無須綁定任何專屬金鑰也能直接在 App 內離線滑卡探店！
-4. 全部使用台灣繁體中文（zh-TW），每一天與每個站點務必填寫正確經緯度 coords / lat / lon 與 Google Maps 搜尋連結 map_url；務必整段包在 \`\`\`json ... \`\`\` 程式碼框內回覆。
-【嚴格輸出 JSON 結構範本】
-${buildJsonSchemaSkeleton(cur)}`;
-}
-const cur = document.getElementById('j-cur').value || 'jpy';
-const carriedLines = window._guideSkelDirty ? [
-(document.getElementById('p-dest').value || '').trim() ? `- ${isEn ? 'Destination' : '目的地'}：${document.getElementById('p-dest').value.trim()}` : '',
-(document.getElementById('p-dates').value || '').trim() ? `- ${isEn ? 'Dates' : '日期天數'}：${document.getElementById('p-dates').value.trim()}` : '',
-(document.getElementById('p-flights').value || '').trim() ? `- ${isEn ? 'Flights' : '航班資訊'}：${document.getElementById('p-flights').value.trim()}` : '',
-(document.getElementById('p-hotels').value || '').trim() ? `- ${isEn ? 'Hotels' : '下榻飯店'}：${document.getElementById('p-hotels').value.trim()}` : ''
-].filter(Boolean).join('\n') : '';
-if (isEn) {
-return `Convert my raw travel itinerary (${screenshotMode ? 'uploaded screenshots and/or notes' : 'spreadsheet/notes'}) into a valid JSON object for Travel Compass, wrapped inside a single \`\`\`json ... \`\`\` Markdown code block (for 1-tap Copy; NO raw inline prose or extra commentary outside the code block).
-[TRAVELER DNA]
-${dnaText}
-${overrideBlockEn}${screenshotRulesEn}${carriedLines ? `\n[TRIP SKELETON CONTEXT]\n${carriedLines}` : ''}
-[RULES]
-1. Preserve all days, dates (YYYY-MM-DD), flights, hotels, and schedule items.
-2. Add accurate "coords" ("lat,lon"), "lat", "lon", "area", and "map_url".
-3. Organize dining/cafes/spots into "poi_database" and "theme_guide" with opening/closure notes.
-4. Write all output in clear, natural English with currency "${cur}", wrapped inside one \`\`\`json code block only.
-[JSON SCHEMA]
-${buildJsonSchemaSkeleton(cur)}
-${screenshotMode ? 'Read the itinerary / booking screenshots attached in this chat (plus any extra text below):' : 'Paste raw itinerary below:'}
----
-${screenshotMode ? '[Optional extra notes if any — otherwise read directly from attached images]' : '[Paste your spreadsheet or notes here]'}`;
-}
-return `請將我提供的原始旅遊行程（${screenshotMode ? '對話中上傳的行程表／訂房／機票截圖與補充筆記' : 'Excel／表格／文字筆記'}），完整轉換為「隨身旅圖」專用的合法 JSON 格式，務必包在單一個 \`\`\`json ... \`\`\` 程式碼區塊內輸出（方便手機一鍵複製，不要輸出成一般內文，區塊外不要前言與解說）。
-【我的 30 秒旅人畫像（請依此補齊貼士、雨天備案與 poi_database 口袋建議）】
-${dnaText}
-${overrideBlockZh}${screenshotRulesZh}${carriedLines ? `\n【本趟行程骨架背景】\n${carriedLines}` : ''}
-【轉換規則】
-1. 完整保留我原本的每日天數、日期 (YYYY-MM-DD)、航班、飯店與時間軸節點，不可擅自刪減。
-2. 自動為每一天補上正確的 "coords": "緯度,經度"、為每個景點與店家補上精準 "lat"、"lon"、"area" 與 "map_url"。
-3. 將原稿中的口袋美食、咖啡與備案整理進 "poi_database" 與 "theme_guide"，並檢查是否標註公休日。
-4. 全程使用台灣繁體中文（zh-TW），主要幣別設為 "${cur}"；務必整段包在 \`\`\`json ... \`\`\` 程式碼框內回覆。
-【嚴格輸出 JSON 結構範本】
-${buildJsonSchemaSkeleton(cur)}
-${screenshotMode ? '以下是我在對話中隨附的行程／訂房／機票截圖（若有補充文字也寫在下方，沒有文字也沒關係，請直接看圖轉換）：' : '以下是我的原始行程內容（請直接開始轉換）：'}
----
-${screenshotMode ? '【此區可留空 — 請直接辨識我附上的圖片並輸出 JSON】' : '【把你的 Excel 表格或文字行程貼在這裡】'}`;
+return [dnaText, extraRules, rawDest, rawDates, rawFlights, rawHotels, rawMust, rawDraft].filter(Boolean).join('\n');
 }
 function refreshPromptPreview() {
 const el = document.getElementById('prompt-preview');
